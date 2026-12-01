@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小海螺英语">
+<title>小海螺英语</title>
+<style>
+/* 布局：单栏，手机优先；四年级用珊瑚色，初二用深海蓝，同一套海岛配色 */
+:root{
+  --bg:#f2f7f8; --surface:#ffffff; --ink:#15262b; --muted:#5b6f75; --line:#d6e4e7;
+  --sea:#0d7a86; --sea-soft:#dcf0f2; --coral:#f0694a; --coral-soft:#fde6df; --navy:#1f4e79; --navy-soft:#e1ebf5;
+  --sun:#f5b400; --sun-soft:#fff4cf; --good:#1f8a4c; --good-soft:#e0f3e8; --bad:#c9432f; --bad-soft:#fbe4df;
+  --accent:var(--coral); --accent-soft:var(--coral-soft); --accent-ink:#ffffff;
+  --font:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --en:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0d1719; --surface:#16252a; --ink:#e3eef0; --muted:#97adb3; --line:#27393f;
+  --sea:#4fc3cf; --sea-soft:#163338; --coral:#ff8a6e; --coral-soft:#3a221c; --navy:#7fb2e5; --navy-soft:#1a2b3d;
+  --sun:#ffcb45; --sun-soft:#3a3115; --good:#6fd39b; --good-soft:#173324; --bad:#ff8b78; --bad-soft:#3d201b; --accent-ink:#10191b; color-scheme:dark}}
+body.g8{--accent:var(--navy); --accent-soft:var(--navy-soft)}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:14px 10px}
+header h1{margin:0;font-size:20px;letter-spacing:.02em}
+header h1 span{color:var(--accent)}
+.who{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer}
+main{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{margin:0;font-size:18px;text-wrap:balance}
+.card h3{margin:0;font-size:16px}
+.muted{color:var(--muted)} .small{font-size:14px}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.en{font-family:var(--en)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-size:17px;font-weight:700;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.block{width:100%}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.say{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--accent-soft);color:var(--accent);cursor:pointer;padding:0}
+.say svg{width:20px;height:20px}
+.say.slow{width:auto;padding:0 12px;border-radius:20px;font-size:13px;font-weight:700}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pickme{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:22px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.pickme b{font-size:20px}
+.pickme .big{font-size:44px;line-height:1}
+.pickme.g4{border-color:var(--coral)} .pickme.g8{border-color:var(--navy)}
+@media (max-width:420px){.pick2{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.stat b{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.sun b{color:var(--sun)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checks li{display:flex;gap:10px;align-items:center}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:transparent;background:transparent;cursor:pointer;padding:0}
+.tick.on{background:var(--good);border-color:var(--good);color:#fff}
+.checks .t{flex:1;min-width:0}
+.world{display:flex;flex-direction:column;gap:8px}
+.world-head{padding:4px 2px}
+.world-head h2{margin:0;font-size:17px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.lv{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
+.lv .pic{font-size:30px;line-height:1.1}
+.lv b{font-size:15px}
+.lv .stars{color:var(--sun);font-size:15px;letter-spacing:2px}
+.lv .stars i{color:var(--line);font-style:normal}
+.lv.next{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu button{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.menu button b{font-size:16px}
+.menu button span{font-size:13px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%}
+.item .no{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.item.done .no{background:var(--good);color:#fff}
+.item .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.item .t span{font-size:13px;color:var(--muted)}
+.pill{flex:none;font-size:12px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:8px;transition:width .3s}
+.flash{align-items:center;text-align:center;gap:8px;padding:24px 16px}
+.flash .pic{font-size:88px;line-height:1.1}
+.flash .word{font-family:var(--en);font-size:44px;font-weight:600;letter-spacing:.02em}
+.flash .word mark{background:transparent;color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.flash .zh{font-size:20px}
+.flash .sent{font-family:var(--en);font-size:24px;font-weight:600}
+.q{font-size:18px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--surface);padding:12px 14px;border-radius:12px;cursor:pointer;font-size:17px}
+.opt.en{font-family:var(--en);font-size:19px}
+.opts.pics .opt{font-size:52px;text-align:center;padding:14px 4px;line-height:1.1}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tray{min-height:60px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--en);font-size:20px;border:2px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:10px;cursor:pointer;min-width:44px}
+.chip.used{visibility:hidden}
+.cutline{display:flex;flex-wrap:wrap;gap:6px 4px}
+.cutline .chip{font-size:18px;padding:6px 10px}
+.cutline .chip.slash{border-color:var(--accent)}
+.cutline .chip.slash::before{content:"/ ";color:var(--accent);font-weight:700}
+.cutline .chip.miss{border-color:var(--bad);border-style:dashed}
+.fb{border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb .why{color:var(--ink)}
+.rule{border-left:4px solid var(--accent);padding:2px 0 2px 12px;display:flex;flex-direction:column;gap:6px}
+.ex{display:flex;gap:10px;align-items:flex-start}
+.ex .tx{display:flex;flex-direction:column;min-width:0}
+.ex .tx .en{font-size:17px}
+.ex .tx .zh{font-size:14px;color:var(--muted)}
+.passage p{margin:0 0 10px;font-family:var(--en);font-size:17px;line-height:1.75}
+.passage p:last-child{margin:0}
+.model{font-family:var(--en);font-size:16.5px;line-height:1.75;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.bigstar{font-size:46px;color:var(--sun);letter-spacing:6px}
+.bigstar i{color:var(--line);font-style:normal}
+.tip{background:var(--sun-soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>小海螺<span>英语</span></h1><button class="who" id="who" hidden></button></header>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ======================= 四年级：拼读闯关 ======================= */
+const G4=[
+ {name:"第一站 · 字母的声音",desc:"a e i o u 在短单词里发短音。听准一个字母的声音，很多单词就会读了。",levels:[
+  {id:"a",title:"字母 a",pic:"🐱",tip:"a 在短单词里嘴巴张大，声音短促。",cards:[["cat","🐱","猫","a"],["hat","🎩","帽子","a"],["bag","🎒","书包","a"],["map","🗺️","地图","a"],["van","🚐","面包车","a"],["man","👨","男人","a"]]},
+  {id:"e",title:"字母 e",pic:"🛏️",tip:"e 在短单词里嘴巴半张，声音短。",cards:[["bed","🛏️","床","e"],["pen","🖊️","钢笔","e"],["red","🔴","红色","e"],["ten","🔟","十","e"],["hen","🐔","母鸡","e"],["egg","🥚","鸡蛋","e"]]},
+  {id:"i",title:"字母 i",pic:"🐷",tip:"i 在短单词里嘴角向两边，声音很短。",cards:[["pig","🐷","猪","i"],["six","6️⃣","六","i"],["fish","🐟","鱼","i"],["milk","🥛","牛奶","i"],["lip","👄","嘴唇","i"],["kid","🧒","小孩","i"]]},
+  {id:"o",title:"字母 o",pic:"🐶",tip:"o 在短单词里嘴巴张圆，声音短。",cards:[["dog","🐶","狗","o"],["box","📦","盒子","o"],["fox","🦊","狐狸","o"],["hot","🔥","热的","o"],["frog","🐸","青蛙","o"],["sock","🧦","袜子","o"]]},
+  {id:"u",title:"字母 u",pic:"☀️",tip:"u 在短单词里嘴巴放松，声音短。",cards:[["sun","☀️","太阳","u"],["cup","☕","杯子","u"],["bus","🚌","公交车","u"],["duck","🦆","鸭子","u"],["bug","🐛","虫子","u"],["run","🏃","跑","u"]]}
+ ]},
+ {name:"第二站 · 字母组合",desc:"两个字母站在一起，会合成一个新声音。",levels:[
+  {id:"sh",title:"sh 和 ch",pic:"🚢",tip:"sh 像让人安静的「嘘」；ch 接近「吃」的开头。",cards:[["ship","🚢","船","sh"],["shell","🐚","贝壳","sh"],["shoe","👟","鞋","sh"],["chick","🐥","小鸡","ch"],["chair","🪑","椅子","ch"],["cheese","🧀","奶酪","ch"]]},
+  {id:"th",title:"th 和 ck",pic:"👍",tip:"th 要把舌尖轻轻放在上下牙中间；ck 就读 k。",cards:[["three","3️⃣","三","th"],["thumb","👍","大拇指","th"],["bath","🛁","洗澡","th"],["duck","🦆","鸭子","ck"],["clock","🕐","钟","ck"],["rock","🪨","石头","ck"]]},
+  {id:"ee",title:"ee 和 ea",pic:"🐝",tip:"ee 和 ea 常常读拉长的「衣」。",cards:[["bee","🐝","蜜蜂","ee"],["tree","🌳","树","ee"],["sheep","🐑","绵羊","ee"],["tea","🍵","茶","ea"],["sea","🌊","大海","ea"],["eat","🍽️","吃","ea"]]},
+  {id:"oo",title:"oo",pic:"🌙",tip:"oo 有长短两种读法：moon 拉长，book 短促。多听几遍感受区别。",cards:[["moon","🌙","月亮","oo"],["spoon","🥄","勺子","oo"],["school","🏫","学校","oo"],["book","📖","书","oo"],["foot","🦶","脚","oo"],["cook","🧑‍🍳","厨师；做饭","oo"]]},
+  {id:"ai",title:"ai 和 ay",pic:"🚆",tip:"ai 和 ay 读字母 A 本身的名字。",cards:[["rain","🌧️","雨","ai"],["train","🚆","火车","ai"],["snail","🐌","蜗牛","ai"],["paint","🎨","画画","ai"],["play","⚽","玩","ay"],["day","📅","天","ay"]]},
+  {id:"me",title:"魔法 e",pic:"🎂",tip:"单词结尾的 e 不发音，但它有魔法：让前面的元音读字母本身的名字。cake 里的 a 就读 A。",cards:[["cake","🎂","蛋糕","a_e"],["game","🎮","游戏","a_e"],["bike","🚲","自行车","i_e"],["kite","🪁","风筝","i_e"],["rose","🌹","玫瑰","o_e"],["nose","👃","鼻子","o_e"]]}
+ ]},
+ {name:"第三站 · 生活单词",desc:"身边常见的东西，看图就能记住。",levels:[
+  {id:"ani",title:"动物",pic:"🐼",cards:[["panda","🐼","熊猫"],["tiger","🐯","老虎"],["monkey","🐒","猴子"],["elephant","🐘","大象"],["rabbit","🐰","兔子"],["bird","🐦","鸟"],["horse","🐴","马"],["mouse","🐭","老鼠"]]},
+  {id:"col",title:"颜色",pic:"🎨",cards:[["blue","🔵","蓝色"],["green","🟢","绿色"],["yellow","🟡","黄色"],["black","⚫","黑色"],["white","⚪","白色"],["orange","🟠","橙色"],["purple","🟣","紫色"],["brown","🟤","棕色"]]},
+  {id:"num",title:"数字",pic:"🔢",cards:[["one","1️⃣","一"],["two","2️⃣","二"],["three","3️⃣","三"],["four","4️⃣","四"],["five","5️⃣","五"],["seven","7️⃣","七"],["eight","8️⃣","八"],["nine","9️⃣","九"]]},
+  {id:"food",title:"食物",pic:"🍎",cards:[["apple","🍎","苹果"],["banana","🍌","香蕉"],["bread","🍞","面包"],["rice","🍚","米饭"],["noodles","🍜","面条"],["chicken","🍗","鸡肉"],["juice","🧃","果汁"],["water","💧","水"]]},
+  {id:"fam",title:"家人",pic:"👨‍👩‍👧",cards:[["father","👨","爸爸"],["mother","👩","妈妈"],["brother","👦","兄弟"],["sister","👧","姐妹"],["grandpa","👴","爷爷；外公"],["grandma","👵","奶奶；外婆"],["baby","👶","婴儿"],["family","👨‍👩‍👧","家庭"]]},
+  {id:"sch",title:"学校",pic:"✏️",cards:[["pencil","✏️","铅笔"],["ruler","📏","尺子"],["crayon","🖍️","蜡笔"],["notebook","📓","笔记本"],["scissors","✂️","剪刀"],["teacher","🧑‍🏫","老师"],["desk","🪑","课桌"],["schoolbag","🎒","书包"]]},
+  {id:"body",title:"身体",pic:"✋",cards:[["eye","👁️","眼睛"],["ear","👂","耳朵"],["mouth","👄","嘴"],["hand","✋","手"],["arm","💪","胳膊"],["leg","🦵","腿"],["foot","🦶","脚"],["face","🙂","脸"]]},
+  {id:"wea",title:"天气",pic:"🌤️",cards:[["sunny","☀️","晴天的"],["rainy","🌧️","下雨的"],["cloudy","☁️","多云的"],["windy","🌬️","刮风的"],["snowy","❄️","下雪的"],["hot","🥵","热的"],["cold","🥶","冷的"],["warm","🌤️","暖和的"]]},
+  {id:"clo",title:"衣服",pic:"👕",cards:[["shirt","👕","衬衫"],["dress","👗","连衣裙"],["pants","👖","裤子"],["shoes","👟","鞋子"],["coat","🧥","外套"],["socks","🧦","袜子"],["gloves","🧤","手套"],["scarf","🧣","围巾"]]},
+  {id:"hn",title:"我的海南",pic:"🌴",cards:[["beach","🏖️","海滩"],["sea","🌊","大海"],["coconut","🥥","椰子"],["mango","🥭","芒果"],["palm tree","🌴","棕榈树"],["boat","⛵","船"],["swim","🏊","游泳"],["island","🏝️","岛"]]}
+ ]},
+ {name:"第四站 · 高频词和句子",desc:"最常用的小词要一眼认出来，再把单词连成句子。",levels:[
+  {id:"sw1",title:"高频词 1",pic:"👆",sight:true,cards:[["I","","我"],["you","","你"],["he","","他"],["she","","她"],["we","","我们"],["they","","他们"],["my","","我的"],["your","","你的"]]},
+  {id:"sw2",title:"高频词 2",pic:"✨",sight:true,cards:[["is","","是（一个）"],["are","","是（多个）"],["have","","有"],["can","","能；会"],["like","","喜欢"],["this","","这个"],["that","","那个"],["the","","这；那"]]},
+  {id:"sw3",title:"高频词 3",pic:"❓",sight:true,cards:[["what","","什么"],["where","","哪里"],["who","","谁"],["how","","怎么样"],["here","","这里"],["there","","那里"],["yes","","是的"],["no","","不"]]},
+  {id:"s1",title:"介绍自己",pic:"🙋",sent:true,cards:[["Hello, I'm Lily.","🙋‍♀️","你好，我是莉莉。"],["I'm ten years old.","🔟","我十岁。"],["I like pandas.","🐼","我喜欢熊猫。"],["I have a cat.","🐱","我有一只猫。"],["I live in Haikou.","🏙️","我住在海口。"]]},
+  {id:"s2",title:"问问题",pic:"💬",sent:true,cards:[["What's this? It's an apple.","🍎","这是什么？是一个苹果。"],["Where is my bag?","🎒","我的书包在哪里？"],["Can you swim? Yes, I can.","🏊","你会游泳吗？是的，我会。"],["Do you like mangoes?","🥭","你喜欢芒果吗？"],["How are you? I'm fine.","😊","你好吗？我很好。"]]},
+  {id:"s3",title:"我的一天",pic:"⏰",sent:true,cards:[["I get up at seven.","⏰","我七点起床。"],["I go to school by bus.","🚌","我坐公交车上学。"],["I have lunch at school.","🍱","我在学校吃午饭。"],["I do my homework.","📝","我做作业。"],["I go to bed at nine.","🛏️","我九点睡觉。"]]}
+ ]}
+];
+
+/* ======================= 初二：语法 · 阅读 · 写作 ======================= */
+const VOCAB=[
+ {id:"v1",title:"学校生活",words:[["subject","科目"],["exam","考试"],["homework","作业"],["practice","练习"],["improve","提高"],["mistake","错误"],["solve","解决"],["explain","解释"],["attention","注意"],["progress","进步"]]},
+ {id:"v2",title:"健康",words:[["healthy","健康的"],["exercise","锻炼"],["habit","习惯"],["diet","饮食"],["fever","发烧"],["cough","咳嗽"],["stomachache","胃痛"],["rest","休息"],["medicine","药"],["energy","精力"]]},
+ {id:"v3",title:"爱好与活动",words:[["hobby","爱好"],["collect","收集"],["volunteer","志愿者"],["competition","比赛"],["prize","奖品"],["join","加入"],["club","俱乐部"],["interest","兴趣"],["perform","表演"],["invite","邀请"]]},
+ {id:"v4",title:"旅行",words:[["trip","旅行"],["visit","参观"],["island","岛"],["beach","海滩"],["culture","文化"],["famous","著名的"],["traffic","交通"],["ticket","票"],["scenery","风景"],["local","当地的"]]},
+ {id:"v5",title:"环境",words:[["environment","环境"],["pollution","污染"],["protect","保护"],["recycle","回收利用"],["waste","浪费"],["plastic","塑料"],["resource","资源"],["nature","自然"],["plant","种植；植物"],["rubbish","垃圾"]]},
+ {id:"v6",title:"情感与相处",words:[["nervous","紧张的"],["proud","骄傲的"],["upset","难过的"],["friendly","友好的"],["honest","诚实的"],["patient","耐心的"],["advice","建议"],["argue","争吵"],["share","分享"],["encourage","鼓励"]]},
+ {id:"v7",title:"科技",words:[["invent","发明"],["online","在线的"],["information","信息"],["robot","机器人"],["future","未来"],["develop","发展"],["connect","连接"],["search","搜索"],["screen","屏幕"],["replace","代替"]]},
+ {id:"v8",title:"节日与传统",words:[["festival","节日"],["traditional","传统的"],["celebrate","庆祝"],["lantern","灯笼"],["dumpling","饺子"],["mooncake","月饼"],["firework","烟花"],["custom","习俗"],["wish","愿望"],["gather","聚集"]]}
+];
+const GRAMMAR=[
+ {id:"g1",title:"一般现在时和现在进行时",sub:"经常做 vs 正在做",
+  rule:"经常、习惯做的事用一般现在时，主语是 he / she / it 时动词加 s。此刻正在做的事用 am / is / are + 动词ing。看信号词：every day、usually、always → 一般现在时；now、Look!、Listen! → 现在进行时。",
+  ex:[["She usually walks to school.","她通常走路上学。"],["Look! She is running.","看！她正在跑步。"],["Water boils at 100°C.","水在 100 度沸腾。（客观事实用一般现在时）"]],
+  q:[{q:"My father ___ to work by bus every day.",opts:["go","goes","is going"],a:1,tip:"every day 是习惯，主语 my father 是第三人称单数，动词加 es。"},
+     {q:"Listen! Someone ___ in the next room.",opts:["sings","is singing","sang"],a:1,tip:"Listen! 提示此刻正在发生，用现在进行时。"},
+     {q:"Water ___ at 100°C.",opts:["boils","is boiling","boiled"],a:0,tip:"客观事实用一般现在时。"},
+     {q:"—Where is Tom? —He ___ basketball on the playground.",opts:["plays","is playing","played"],a:1,tip:"问他现在在哪，回答他此刻在做什么。"},
+     {q:"They ___ to the cinema once a month.",opts:["go","goes","are going"],a:0,tip:"once a month 是习惯；主语 they 是复数，动词不加 s。"},
+     {q:"Look! The children ___ kites in the park.",opts:["fly","are flying","flies"],a:1,tip:"Look! 提示正在发生。"}]},
+ {id:"g2",title:"一般过去时",sub:"过去发生的事",
+  rule:"过去某个时间发生的事，动词用过去式。规则动词加 ed；不规则动词要单独记：go-went，see-saw，buy-bought，have-had，eat-ate，take-took。否定用 didn't + 动词原形，提问用 Did + 主语 + 动词原形。",
+  ex:[["I visited my grandparents last weekend.","上周末我去看了爷爷奶奶。"],["We didn't go to the beach yesterday.","我们昨天没去海滩。"],["Did you see the film?","你看那部电影了吗？"]],
+  q:[{q:"I ___ a great time at the party last night.",opts:["have","had","has"],a:1,tip:"last night 是过去，have 的过去式是 had。"},
+     {q:"She didn't ___ breakfast this morning.",opts:["eat","ate","eats"],a:0,tip:"didn't 后面用动词原形。"},
+     {q:"—___ you go to Sanya last summer? —Yes, I did.",opts:["Do","Did","Are"],a:1,tip:"last summer 是过去，用 Did 提问。"},
+     {q:"We ___ a lot of photos in the park two days ago.",opts:["take","took","taken"],a:1,tip:"two days ago 是过去，take 的过去式是 took。"},
+     {q:"Tom ___ his homework at nine last night.",opts:["finish","finished","finishes"],a:1,tip:"规则动词过去式加 ed。"},
+     {q:"My mother ___ me a new bike yesterday.",opts:["buys","bought","buyed"],a:1,tip:"buy 是不规则动词，过去式是 bought，没有 buyed。"}]},
+ {id:"g3",title:"一般将来时",sub:"will 和 be going to",
+  rule:"will + 动词原形：预测将来、说话时临时决定。be going to + 动词原形：事先计划好的事，或者有迹象马上要发生。",
+  ex:[["It will rain tomorrow.","明天会下雨。"],["I'm going to visit Haikou Museum this weekend.","这周末我打算去海口博物馆。"],["Look at the clouds! It's going to rain.","看那些云！要下雨了。"]],
+  q:[{q:"There ___ a football match next Sunday.",opts:["will be","will have","is going to have"],a:0,tip:"「有」用 there be，将来时是 there will be。"},
+     {q:"—The phone is ringing. —I ___ answer it.",opts:["will","am going to","am"],a:0,tip:"电话响了才决定去接，是临时决定，用 will。"},
+     {q:"We ___ visit our grandparents this weekend. We planned it last week.",opts:["are going to","will be","are"],a:0,tip:"上周就计划好了，用 be going to。"},
+     {q:"I think robots ___ do more housework in the future.",opts:["will","are","did"],a:0,tip:"对将来的预测，用 will。"},
+     {q:"Look at those black clouds. It ___ rain.",opts:["is going to","will is","was"],a:0,tip:"有乌云这个迹象，用 be going to。"},
+     {q:"She ___ be a doctor when she grows up.",opts:["will","is","does"],a:0,tip:"长大以后是将来，will + be。"}]},
+ {id:"g4",title:"过去进行时",sub:"过去某一刻正在做",
+  rule:"was / were + 动词ing，表示过去某个时刻正在做的事。常和 when、while 一起用：一个长动作正在进行时，被一个短动作打断。",
+  ex:[["I was doing my homework at eight last night.","昨晚八点我正在写作业。"],["When the phone rang, I was taking a shower.","电话响的时候，我正在洗澡。"],["While Mom was cooking, Dad was reading.","妈妈做饭的时候，爸爸在看书。"]],
+  q:[{q:"What ___ you doing at this time yesterday?",opts:["are","were","did"],a:1,tip:"at this time yesterday 是过去某一刻，you 用 were。"},
+     {q:"I ___ TV when my mother came home.",opts:["watched","was watching","am watching"],a:1,tip:"妈妈回家时，我正在看电视：长动作用过去进行时。"},
+     {q:"While she ___ the street, she saw an old friend.",opts:["crossed","was crossing","crosses"],a:1,tip:"while 后面接正在进行的长动作。"},
+     {q:"They ___ basketball from three to five yesterday afternoon.",opts:["were playing","are playing","play"],a:0,tip:"昨天下午三点到五点这段时间里正在打球。"},
+     {q:"It ___ heavily when I left school.",opts:["rains","was raining","is raining"],a:1,tip:"我离开学校时，雨正在下。"},
+     {q:"—I called you last night, but nobody answered. —Sorry, I ___ a shower.",opts:["took","was taking","take"],a:1,tip:"你打电话那一刻，我正在洗澡。"}]},
+ {id:"g5",title:"现在完成时",sub:"have / has + 过去分词",
+  rule:"过去发生、对现在有影响的事，或者从过去一直持续到现在的事。形式是 have / has + 过去分词。常见信号词：already、yet、ever、never、just；for + 一段时间，since + 一个时间点。",
+  ex:[["I have already finished my homework.","我已经写完作业了。"],["Have you ever been to Beijing?","你去过北京吗？"],["She has lived in Haikou for five years.","她在海口住了五年了。"],["We have known each other since 2020.","我们从 2020 年就认识了。"]],
+  q:[{q:"—Have you ever ___ to Sanya? —Yes, I have.",opts:["go","been","went"],a:1,tip:"「去过某地」用 have been to。"},
+     {q:"She has lived here ___ 2018.",opts:["for","since","in"],a:1,tip:"2018 是时间点，用 since。"},
+     {q:"We have learned English ___ five years.",opts:["for","since","ago"],a:0,tip:"five years 是一段时间，用 for。"},
+     {q:"My father ___ just come back from work.",opts:["have","has","is"],a:1,tip:"主语 my father 是第三人称单数，用 has。"},
+     {q:"—Have you finished your homework ___? —Not yet.",opts:["already","yet","ever"],a:1,tip:"疑问句和否定句里「已经」用 yet。"},
+     {q:"I ___ this book twice. It's very interesting.",opts:["read","have read","am reading"],a:1,tip:"读过两次，强调经历，用现在完成时。"}]},
+ {id:"g6",title:"比较级和最高级",sub:"两个比 · 三个以上比",
+  rule:"两者比较：比较级 + than。三者或更多比较：the + 最高级 + in / of。短词加 er / est，长词前面加 more / most。不规则的要单独记：good-better-best，bad-worse-worst，many / much-more-most。",
+  ex:[["Haikou is warmer than Beijing in winter.","冬天海口比北京暖和。"],["This is the most interesting book I have ever read.","这是我读过最有趣的书。"],["He runs faster than me.","他跑得比我快。"]],
+  q:[{q:"Hainan is ___ than Heilongjiang in winter.",opts:["warm","warmer","warmest"],a:1,tip:"有 than，用比较级。"},
+     {q:"This is the ___ day of the year.",opts:["hot","hotter","hottest"],a:2,tip:"一年中最热，用最高级；hot 要双写 t。"},
+     {q:"English is ___ than math for me.",opts:["easyer","easier","more easy"],a:1,tip:"辅音 + y 结尾，把 y 改成 i 再加 er。"},
+     {q:"Lucy is the ___ student in our class.",opts:["most careful","more careful","carefuller"],a:0,tip:"全班中最，用最高级；careful 是长词，用 most。"},
+     {q:"My English is bad, but his is even ___.",opts:["bad","worse","worst"],a:1,tip:"bad 的比较级是 worse；even 修饰比较级。"},
+     {q:"Which do you like ___, apples or mangoes?",opts:["better","best","good"],a:0,tip:"两样东西里选，用比较级 better。"}]},
+ {id:"g7",title:"情态动词",sub:"can · must · should · may",
+  rule:"can 能、会；must 必须；should 应该；may 可以、可能。它们后面都接动词原形。回答 Must I...? 的否定用 No, you needn't / don't have to（不必）；mustn't 是「禁止」。",
+  ex:[["You should drink more water.","你应该多喝水。"],["Students must wear school uniforms.","学生必须穿校服。"],["May I use your pen?","我可以用你的笔吗？"],["He can speak three languages.","他会说三种语言。"]],
+  q:[{q:"You look tired. You ___ have a rest.",opts:["should","can't","mustn't"],a:0,tip:"给建议用 should。"},
+     {q:"—Must I finish it today? —No, you ___.",opts:["mustn't","needn't","can't"],a:1,tip:"Must 问句的否定回答用 needn't（不必）。"},
+     {q:"You ___ play with fire. It's dangerous.",opts:["mustn't","needn't","can"],a:0,tip:"危险的事「禁止」，用 mustn't。"},
+     {q:"—___ I borrow your bike? —Sure, here you are.",opts:["May","Must","Should"],a:0,tip:"礼貌地请求允许，用 May。"},
+     {q:"He can ___ the piano very well.",opts:["play","plays","playing"],a:0,tip:"情态动词后面用动词原形。"},
+     {q:"That ___ be Tom. He is in Beijing now.",opts:["can't","must","should"],a:0,tip:"他人在北京，所以「不可能」是他，用 can't。"}]},
+ {id:"g8",title:"被动语态",sub:"东西「被」做",
+  rule:"主语是被做的那个东西时，用 be + 过去分词。现在：am / is / are + done；过去：was / were + done；情态动词：can / should + be + done。做事的人用 by 引出。",
+  ex:[["English is spoken in many countries.","很多国家说英语。"],["This bridge was built in 2010.","这座桥建于 2010 年。"],["Rubbish should be put in the bin.","垃圾应该放进垃圾桶。"]],
+  q:[{q:"Coconuts ___ in Hainan.",opts:["grow","are grown","is grown"],a:1,tip:"椰子被种植；coconuts 是复数，用 are。"},
+     {q:"This photo ___ by my father last year.",opts:["took","was taken","is taken"],a:1,tip:"照片被拍，last year 是过去，用 was taken。"},
+     {q:"Plastic bags should ___ again and again.",opts:["use","be used","used"],a:1,tip:"情态动词的被动：should be + 过去分词。"},
+     {q:"The classroom ___ every day.",opts:["cleans","is cleaned","cleaned"],a:1,tip:"教室被打扫，every day 用一般现在时的被动。"},
+     {q:"The Great Wall ___ by the ancient Chinese.",opts:["built","was built","is building"],a:1,tip:"长城是被古人建造的，用过去时的被动。"},
+     {q:"A lot of trees ___ last spring.",opts:["planted","were planted","are planted"],a:1,tip:"树被种下，last spring 是过去，trees 是复数，用 were。"}]},
+ {id:"g9",title:"宾语从句",sub:"I know + 一个完整的句子",
+  rule:"一个句子放在 know、think、wonder、tell me 等后面当宾语。引导词用 that（可省略）、if / whether（是否）、what / where / when 等。从句必须用陈述语序：主语在前，动词在后。主句是过去时，从句一般也用过去的时态，但客观真理仍用一般现在时。",
+  ex:[["I think (that) he is right.","我认为他是对的。"],["Can you tell me where the library is?","你能告诉我图书馆在哪吗？"],["I don't know if he will come.","我不知道他会不会来。"]],
+  q:[{q:"Can you tell me where ___?",opts:["is the station","the station is","does the station"],a:1,tip:"从句用陈述语序：主语 the station 在前。"},
+     {q:"I wonder ___ he will come to the party.",opts:["if","what","that"],a:0,tip:"wonder「想知道是否」，用 if。"},
+     {q:"Do you know what time ___?",opts:["does the film start","the film starts","starts the film"],a:1,tip:"陈述语序，不用 does。"},
+     {q:"He said that he ___ busy.",opts:["is","was","be"],a:1,tip:"主句 said 是过去时，从句也用过去时。"},
+     {q:"The teacher told us that the earth ___ around the sun.",opts:["moved","moves","moving"],a:1,tip:"地球绕太阳转是客观真理，永远用一般现在时。"},
+     {q:"I'm not sure whether she ___ tomorrow.",opts:["comes","will come","came"],a:1,tip:"whether 引导的宾语从句里，将来的事用 will。"}]},
+ {id:"g10",title:"状语从句",sub:"if · because · although · until",
+  rule:"状语从句说明条件、原因、让步、时间。读的时候在连接词前面切开。两个重要规则：if 条件句「主将从现」，主句用 will，if 从句用一般现在时；although 不能和 but 同时用，because 不能和 so 同时用。",
+  ex:[["If it rains tomorrow, we will stay at home.","如果明天下雨，我们就待在家里。"],["I didn't go out because it was too hot.","我没出门，因为太热了。"],["Although he is young, he knows a lot.","虽然他年纪小，但懂得很多。"],["Wait here until I come back.","在这儿等我回来。"]],
+  q:[{q:"If it ___ tomorrow, we will go to the beach.",opts:["is sunny","will be sunny","was sunny"],a:0,tip:"主将从现：if 从句用一般现在时。"},
+     {q:"___ he is only twelve, he can speak three languages.",opts:["Because","Although","If"],a:1,tip:"「虽然才十二岁，却会三种语言」，表示转折让步。"},
+     {q:"I was late ___ I missed the bus.",opts:["because","although","until"],a:0,tip:"迟到的原因是没赶上公交。"},
+     {q:"Although it was raining, ___ we still went out.",opts:["but","and","（不填）"],a:2,tip:"although 和 but 不能同时用。"},
+     {q:"Don't leave ___ I come back.",opts:["until","because","though"],a:0,tip:"「直到我回来再走」用 until。"},
+     {t:"cut",s:"We will stay at home if it rains tomorrow",cuts:[5],tip:"在 if 前面切开：如果明天下雨，我们就待在家里。"}]},
+ {id:"g11",title:"不定式和动名词",sub:"to do 还是 doing",
+  rule:"want、decide、hope、plan、would like 后面接 to do；enjoy、finish、mind、practice、keep 后面接 doing；介词（at、for、of 等）后面接 doing。stop doing 是停止正在做的事，stop to do 是停下来去做另一件事。",
+  ex:[["I want to be a doctor.","我想当医生。"],["She enjoys reading.","她喜欢读书。"],["Thank you for helping me.","谢谢你帮我。"],["He stopped to have a rest.","他停下来休息一下。"]],
+  q:[{q:"I decided ___ harder this term.",opts:["study","to study","studying"],a:1,tip:"decide to do。"},
+     {q:"Do you mind ___ the window?",opts:["open","to open","opening"],a:2,tip:"mind doing。"},
+     {q:"She is good at ___.",opts:["swim","swimming","to swim"],a:1,tip:"介词 at 后面接 doing。"},
+     {q:"Have you finished ___ the book?",opts:["read","reading","to read"],a:1,tip:"finish doing。"},
+     {q:"We hope ___ Sanya this summer.",opts:["visit","to visit","visiting"],a:1,tip:"hope to do。"},
+     {q:"The students stopped ___ when the teacher came in.",opts:["talking","to talk","talk"],a:0,tip:"老师进来，学生停止说话：stop doing。"}]}
+];
+const READING=[
+ {id:"r1",title:"My Summer in Sanya",zh:"三亚的暑假",p:[
+  "Last summer, my family went to Sanya for a week. Sanya is a beautiful city in the south of Hainan. The weather was hot, but the sea wind made us feel comfortable.",
+  "On the first day, we went to the beach. My little brother built a big sandcastle, and I swam in the clear blue sea. In the evening, we ate seafood at a local restaurant. The fish was so fresh that I ate three bowls of rice.",
+  "On the third day, it rained heavily, so we stayed in the hotel. Although we could not go out, we had a good time playing card games together.",
+  "Before we left, my mother bought some coconut candy for our friends. I think it was the best holiday I have ever had. I hope to visit Sanya again next year."],
+  q:[{q:"How long did the family stay in Sanya?",opts:["One day","Three days","A week"],a:2,tip:"第一句：went to Sanya for a week。"},
+     {q:"What did they do on the rainy day?",opts:["They swam in the sea.","They played card games in the hotel.","They ate seafood."],a:1,tip:"第三段：stayed in the hotel ... playing card games。"},
+     {q:"Why did the writer eat three bowls of rice?",opts:["Because the fish was very fresh.","Because he was very hungry.","Because the rice was free."],a:0,tip:"so fresh that ...：鱼太新鲜了，以至于吃了三碗饭。"},
+     {q:"How did the writer feel about the trip?",opts:["Bored","Very happy","Tired"],a:1,tip:"the best holiday I have ever had。"},
+     {t:"cut",s:"Although we could not go out, we had a good time playing card games together.",cuts:[6],tip:"在第二个 we 前切开：虽然不能出门，我们一起打牌玩得很开心。"}]},
+ {id:"r2",title:"Plastic Bags",zh:"塑料袋",p:[
+  "Every day, people around the world use millions of plastic bags. They are cheap and easy to carry, but they cause serious problems.",
+  "Most plastic bags are used for only a few minutes, but they take hundreds of years to break down. Many of them end up in the sea. Sea animals such as turtles often think the bags are food. When they eat the bags, they can get sick and even die.",
+  "What can we do? First, we can take our own cloth bags when we go shopping. Second, we should reuse plastic bags instead of throwing them away after one use. Third, we can tell our family and friends about the problem.",
+  "If everyone does a little, our earth will become cleaner and more beautiful."],
+  q:[{q:"Why do people like plastic bags?",opts:["They are cheap and easy to carry.","They are beautiful.","They break down quickly."],a:0,tip:"第一段第二句。"},
+     {q:"How long do plastic bags take to break down?",opts:["A few minutes","A few years","Hundreds of years"],a:2,tip:"take hundreds of years to break down。"},
+     {q:"Which is NOT mentioned as a way to solve the problem?",opts:["Taking cloth bags","Reusing plastic bags","Burning plastic bags"],a:2,tip:"文中只提到带布袋、重复使用、告诉别人，没有提到焚烧。"},
+     {q:"What is the best title for the passage?",opts:["Plastic Bags: A Big Problem","How to Make Plastic Bags","Food for Sea Animals"],a:0,tip:"全文讲塑料袋的问题和解决办法。"},
+     {t:"cut",s:"Most plastic bags are used for only a few minutes, but they take hundreds of years to break down.",cuts:[10],tip:"在 but 前切开：大多数塑料袋只用几分钟，却要几百年才能分解。"}]},
+ {id:"r3",title:"A Letter of Advice",zh:"一封建议信",p:[
+  "Dear Amy,",
+  "I'm sorry to hear that you had an argument with your best friend. I know you feel upset, but don't worry. Friends often argue, and it doesn't mean the end of a friendship.",
+  "Here is my advice. First, wait until you both feel calm. People often say things they don't mean when they are angry. Then, talk to her face to face and listen to her carefully. Try to understand why she was unhappy. If you made a mistake, say sorry. Saying sorry is not a sign of weakness. It shows that you value the friendship.",
+  "I'm sure you two will be good friends again soon.",
+  "Yours, Ms. Wang"],
+  q:[{q:"What is Amy's problem?",opts:["She argued with her best friend.","She failed an exam.","She lost her bag."],a:0,tip:"had an argument with your best friend。"},
+     {q:"What should Amy do first?",opts:["Say sorry at once.","Wait until they both feel calm.","Find a new friend."],a:1,tip:"First, wait until you both feel calm。"},
+     {q:"What does the word 「value」 mean in the letter?",opts:["重视","忘记","害怕"],a:0,tip:"value the friendship：重视这段友谊。"},
+     {q:"Ms. Wang thinks saying sorry ___.",opts:["is a sign of weakness","shows you care about the friendship","is not necessary"],a:1,tip:"It shows that you value the friendship。"},
+     {t:"cut",s:"People often say things they don't mean when they are angry.",cuts:[4,7],tip:"两刀：things 后省略了 that，they don't mean 补充说明 things；when 前再切一刀。意思：人在生气时常说些言不由衷的话。"}]},
+ {id:"r4",title:"Robots in Our Life",zh:"生活中的机器人",p:[
+  "Fifty years ago, robots appeared only in films. Today, they are everywhere. In factories, robots work day and night without getting tired. In hospitals, they help doctors carry medicine. Some restaurants even have robots that bring food to the tables.",
+  "Will robots take the place of people one day? Some people think so. They believe robots will do most of the jobs in the future, and many people will lose their jobs.",
+  "However, others don't agree. They say robots can only do what people tell them to do. Robots can't think like humans, and they don't have feelings.",
+  "In my opinion, robots will make our life easier, but they will never replace people completely."],
+  q:[{q:"Where do robots work today according to the passage?",opts:["Only in films","In factories, hospitals and restaurants","Only in schools"],a:1,tip:"第一段提到了工厂、医院和餐馆。"},
+     {q:"Why do some people worry about robots?",opts:["Robots are too expensive.","Many people may lose their jobs.","Robots are dangerous."],a:1,tip:"many people will lose their jobs。"},
+     {q:"What does the word 「replace」 mean?",opts:["代替","修理","发明"],a:0,tip:"replace = take the place of，代替。"},
+     {q:"What is the writer's opinion?",opts:["Robots will replace people completely.","Robots will make life easier but won't replace people.","Robots are useless."],a:1,tip:"最后一段 In my opinion 后面就是作者观点。"},
+     {t:"cut",s:"Some restaurants even have robots that bring food to the tables.",cuts:[5],tip:"在 that 前切开：有些餐馆甚至有给餐桌送菜的机器人。"}]}
+];
+const WRITING=[
+ {id:"w1",title:"My Favorite Festival",zh:"我最喜欢的节日",
+  task:"用 80–100 词介绍你最喜欢的节日：在什么时候、人们做什么、你为什么喜欢它。",
+  plan:["开头：我最喜欢的节日是什么、在什么时候","中间：节前做什么、当天做什么、吃什么（用一般现在时）","结尾：为什么喜欢它"],
+  useful:[["My favorite festival is ...","我最喜欢的节日是……"],["It usually comes in ...","它通常在……月"],["Before the festival, we ...","节日前，我们……"],["I love it because ...","我喜欢它是因为……"]],
+  model:"My favorite festival is the Spring Festival. It usually comes in January or February. Before the festival, we clean our house and put up red couplets. On the eve of the festival, my whole family gets together and has a big dinner. We eat dumplings and watch the Spring Festival Gala on TV. At midnight, people set off fireworks to welcome the new year. During the festival, children get red packets from their parents and grandparents. I love the Spring Festival because it is a time for family. I hope it comes soon!"},
+ {id:"w2",title:"How to Keep Healthy",zh:"如何保持健康",
+  task:"用 80–100 词谈谈保持健康的方法，至少写三条建议。",
+  plan:["开头：健康很重要","中间：用 First / Second / Third 列出三条建议，用 should","结尾：照做就会更健康、更快乐"],
+  useful:[["Health is very important to everyone.","健康对每个人都很重要。"],["First, we should ...","首先，我们应该……"],["It is necessary to ...","……是必要的。"],["If we follow this advice, ...","如果我们听从这些建议，……"]],
+  model:"Health is very important to everyone. Here are some ways to keep healthy. First, we should eat more fruit and vegetables and less junk food. Second, it is necessary to exercise for at least one hour every day, such as running or playing basketball. Third, we must go to bed early and get enough sleep. Besides, we should keep a happy mood. If we follow this advice, we will be healthier and happier."},
+ {id:"w3",title:"My Weekend",zh:"我的周末",
+  task:"用 80–100 词写写你上个周末做了什么、心情怎么样。",
+  plan:["开头：总的感受（忙碌、有意义）","中间：按时间顺序写周六、周日做了什么（全部用一般过去时）","结尾：心情和希望"],
+  useful:[["Last weekend was busy but meaningful.","上个周末忙碌但有意义。"],["On Saturday morning, I ...","周六上午，我……"],["In the afternoon, ...","下午，……"],["I was tired, but I felt very happy.","我很累，但很开心。"]],
+  model:"Last weekend was busy but meaningful. On Saturday morning, I finished my homework and then helped my mother clean the house. In the afternoon, I went to the library with my classmates and read some interesting books. On Sunday, my family went to Holiday Beach in Haikou. We walked along the beach and flew kites. In the evening, I practiced the piano for an hour. I was tired, but I felt very happy. I hope every weekend can be like this."}
+];
+const CHECKLIST=["时态对吗？（写过去的事用过去式）","主语是 he / she / it 时，动词加 s 了吗？","每句话第一个字母大写、末尾有句号了吗？","用了 First / Second / Besides 这类连接词吗？","有没有至少一个从句（because / when / if）？"];
+
+/* ======================= 存储 ======================= */
+const INTERVAL=[0,1,2,4,7,15,30];
+function today(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return today(d)}
+function weekKey(){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return today(d)}
+function blank(){return {stars:{},days:{},words:{},done:{},wrong:{},writes:{}}}
+let who=null, S=blank();
+function load(){try{who=localStorage.getItem("kids-who")}catch(e){} if(who)loadS()}
+function loadS(){S=blank();try{const s=JSON.parse(localStorage.getItem("kids-"+who)||"null");if(s)S=Object.assign(blank(),s)}catch(e){}}
+function save(){try{localStorage.setItem("kids-"+who,JSON.stringify(S))}catch(e){}}
+function mark(k){const d=today();S.days[d]=Object.assign({},S.days[d],{[k]:true});save()}
+function streak(){let n=0;const d=new Date();if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* ======================= 发音 ======================= */
+let voice=null;
+function pickVoice(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aria|Jenny/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0]||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,slow){
+  if(!("speechSynthesis" in window)){toast("这个浏览器不能发音，请用 Safari 或 Chrome 打开");return}
+  if(!voice)pickVoice();
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";
+  u.rate=slow?0.55:(who==="g4"?0.8:0.9);speechSynthesis.speak(u);
+}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function sayBtn(t,slow){return `<button class="say${slow?" slow":""}" data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="朗读">${SPK}${slow?"慢速":""}</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say,!!b.dataset.slow)}},true);
+let tT;function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>el.hidden=true,2600)}
+
+/* ======================= 页面 ======================= */
+const main=document.getElementById("main"), whoBtn=document.getElementById("who");
+let view="home";
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){
+  document.body.className=who||"";
+  whoBtn.hidden=!who;
+  if(who)whoBtn.textContent=(who==="g4"?"四年级":"初二")+" · 切换";
+  if(!who)return renderPick();
+  ({home:who==="g4"?homeG4:homeG8,quiz:renderQuiz,learn:renderLearn,words:renderVocab,grammar:renderGrammarList,reading:renderReadingList,writing:renderWritingList,wrong:renderWrong,rule:renderRule,passage:renderPassage,write:renderWrite,review:renderReview})[view]();
+}
+whoBtn.onclick=()=>{who=null;try{localStorage.removeItem("kids-who")}catch(e){}go("home")};
+function renderPick(){
+  main.innerHTML=`<section class="card"><h2>谁来学英语？</h2><p class="muted" style="margin:0">选一下，两个人的进度分开保存。以后打开会直接进入。</p></section>
+  <div class="pick2">
+    <button class="pickme g4" data-w="g4"><span class="big">🐚</span><b>小学四年级</b><span class="muted small">拼读闯关：看图、听音、拼单词，每关拿星星</span></button>
+    <button class="pickme g8" data-w="g8"><span class="big">📘</span><b>初中二年级</b><span class="muted small">单词复习、语法、阅读、写作，配错题本</span></button>
+  </div>
+  <section class="card"><span class="label">给家长</span><p class="small" style="margin:0">发音由手机自动朗读，家长不用会英语。你只要每天看一眼孩子有没有完成今天的任务，完成了就夸一句。坚持比学多少更重要。</p></section>`;
+  main.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=b.dataset.w;try{localStorage.setItem("kids-who",who)}catch(e){}loadS();go("home")});
+}
+function back(label){return `<div class="spread"><button class="btn ghost sm" id="back">← ${label||"返回"}</button></div>`}
+function bindBack(to){const b=document.getElementById("back");if(b)b.onclick=()=>go(to||"home")}
+function taskRow(key,title,desc,auto){const d=S.days[today()]||{};return `<li><button class="tick ${d[key]?"on":""}" ${auto?"disabled":""} data-task="${key}" aria-label="完成 ${esc(title)}">✓</button><div class="t"><b>${title}</b><br><span class="muted small">${desc}</span></div></li>`}
+function bindTasks(){main.querySelectorAll("[data-task]:not([disabled])").forEach(b=>b.onclick=()=>{const d=S.days[today()]||{};const k=b.dataset.task;S.days[today()]=Object.assign({},d,{[k]:!d[k]});save();render()})}
+
+/* ---------- 四年级首页 ---------- */
+const G4L=G4.flatMap(w=>w.levels);
+function starsOf(id){return S.stars[id]||0}
+function starStr(n){return "★".repeat(n)+`<i>${"★".repeat(3-n)}</i>`}
+function homeG4(){
+  const total=G4L.reduce((s,l)=>s+starsOf(l.id),0), next=G4L.find(l=>!S.stars[l.id]);
+  main.innerHTML=`
+  <section class="stats"><div class="stat sun"><b>${total}</b><span>星星 / ${G4L.length*3}</span></div><div class="stat"><b>${streak()}</b><span>连续天数</span></div><div class="stat"><b>${G4L.filter(l=>S.stars[l.id]).length}</b><span>已过关卡</span></div></section>
+  <section class="card"><h2>今天的任务</h2><ul class="checks">
+   ${taskRow("listen","磨耳朵 15 分钟","看一集英文动画或听英文儿歌，比如小猪佩奇英文版、Super Simple Songs。听不全懂也没关系。")}
+   ${taskRow("book","读绘本 10 分钟","跟着音频读一本分级绘本，比如牛津树、海尼曼，从最简单的开始。")}
+   ${taskRow("level","闯一关","下面的关卡，学完拿星星。",true)}
+  </ul>${next?`<button class="btn block" id="goNext">去闯关：${esc(next.title)}</button>`:`<p style="margin:0">全部关卡都过了，太棒了！可以回去把没拿满三颗星的关卡再玩一遍。</p>`}</section>
+  ${G4.map(w=>`<section class="world"><div class="world-head"><h2>${w.name}</h2><span class="muted small">${w.desc}</span></div><div class="levels">${w.levels.map(l=>`<button class="lv ${next===l?"next":""}" data-l="${l.id}"><span class="pic">${l.pic}</span><b>${esc(l.title)}</b><span class="stars">${starStr(starsOf(l.id))}</span></button>`).join("")}</div></section>`).join("")}`;
+  bindTasks();
+  const gn=document.getElementById("goNext");if(gn)gn.onclick=()=>startLevel(next.id);
+  main.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>startLevel(b.dataset.l));
+}
+function hl(word,focus){
+  if(!focus)return esc(word);
+  if(focus.includes("_")){const [x,y]=focus.split("_");const i=word.indexOf(x),j=word.lastIndexOf(y);if(i<0||j<=i)return esc(word);return esc(word.slice(0,i))+"<mark>"+esc(x)+"</mark>"+esc(word.slice(i+1,j))+"<mark>"+esc(y)+"</mark>"+esc(word.slice(j+1))}
+  const i=word.indexOf(focus);if(i<0)return esc(word);
+  return esc(word.slice(0,i))+"<mark>"+esc(focus)+"</mark>"+esc(word.slice(i+focus.length));
+}
+let LV=null;
+function startLevel(id){const l=G4L.find(x=>x.id===id);LV={l,i:0};go("learn")}
+function renderLearn(){
+  const l=LV.l, c=l.cards[LV.i], n=l.cards.length;
+  main.innerHTML=`${back()}<div class="bar"><i style="width:${Math.round(LV.i/n*100)}%"></i></div>
+   ${LV.i===0&&l.tip?`<div class="tip">${esc(l.tip)}</div>`:""}
+   <section class="card flash">
+     ${c[1]?`<div class="pic">${c[1]}</div>`:""}
+     <div class="${l.sent?"sent":"word"}">${l.sent?esc(c[0]):hl(c[0],c[3])}</div>
+     <div class="zh">${esc(c[2])}</div>
+     <div class="row" style="justify-content:center">${sayBtn(c[0])}${sayBtn(c[0],true)}</div>
+     <span class="muted small">听两遍，跟着读三遍</span>
+   </section>
+   <div class="pick2" style="grid-template-columns:1fr 1fr">
+     <button class="btn ghost" id="prev" ${LV.i===0?"disabled":""}>上一个</button>
+     <button class="btn" id="nx">${LV.i===n-1?"开始闯关！":"下一个"}</button>
+   </div>`;
+  bindBack();
+  setTimeout(()=>speak(c[0]),250);
+  document.getElementById("prev").onclick=()=>{LV.i--;renderLearn()};
+  document.getElementById("nx").onclick=()=>{if(LV.i<n-1){LV.i++;renderLearn()}else startQuiz(buildG4Quiz(l),{title:l.title,onDone:r=>{const s=r.wrong===0?3:r.wrong<=2?2:1;S.stars[l.id]=Math.max(s,starsOf(l.id));mark("level");save();return s},back:"home"})};
+}
+function buildG4Quiz(l){
+  const cs=l.cards, qs=[];
+  const others=(c,f)=>shuffle(cs.filter(x=>x!==c)).slice(0,2).map(f);
+  shuffle(cs).forEach((c,k)=>{
+    if(l.sent){
+      if(k%2===0){const o=shuffle([c[2],...others(c,x=>x[2])]);qs.push({t:"pick",q:"听一听，这句话是什么意思？",say:c[0],opts:o,a:o.indexOf(c[2]),tip:c[0]+" = "+c[2]})}
+      else{const w=c[0].replace(/[.?!]/g,"").split(" ");qs.push({t:"order",zh:c[2],w,tip:"正确的句子："+c[0]})}
+    }else if(l.sight){
+      if(k%2===0){const o=shuffle([c[0],...others(c,x=>x[0])]);qs.push({t:"pick",q:"听一听，是哪个词？",say:c[0],opts:o,a:o.indexOf(c[0]),en:true,tip:c[0]+" = "+c[2]})}
+      else{const o=shuffle([c[2],...others(c,x=>x[2])]);qs.push({t:"pick",q:`${c[0]} 是什么意思？`,say:c[0],opts:o,a:o.indexOf(c[2]),tip:c[0]+" = "+c[2]})}
+    }else{
+      const m=k%3;
+      if(m===0){const o=shuffle([c[1],...others(c,x=>x[1])]);qs.push({t:"pick",q:"听一听，选出对的图",say:c[0],opts:o,a:o.indexOf(c[1]),pics:true,tip:c[0]+" = "+c[2]})}
+      else if(m===1){const o=shuffle([c[0],...others(c,x=>x[0])]);qs.push({t:"pick",q:"这是什么？",pic:c[1],opts:o,a:o.indexOf(c[0]),en:true,tip:c[0]+" = "+c[2]})}
+      else if(c[0].length<=7&&!c[0].includes(" ")){qs.push({t:"spell",word:c[0],pic:c[1],zh:c[2],tip:"拆开读："+c[0].split("").join(" · ")})}
+      else{const o=shuffle([c[2],...others(c,x=>x[2])]);qs.push({t:"pick",q:"听一听，是什么意思？",say:c[0],opts:o,a:o.indexOf(c[2]),tip:c[0]+" = "+c[2]})}
+    }
+  });
+  return qs.slice(0,6);
+}
+
+/* ---------- 初二首页 ---------- */
+function dueWords(){const t=today();return Object.keys(S.words).filter(w=>S.words[w].due<=t)}
+function homeG8(){
+  const due=dueWords().length, wrongN=Object.keys(S.wrong).length, wk=weekKey(), wrote=Object.values(S.writes).some(d=>d>=wk);
+  const gNext=GRAMMAR.find(g=>!S.done[g.id]), rNext=READING.find(r=>!S.done[r.id]);
+  main.innerHTML=`
+  <section class="stats"><div class="stat sun"><b>${streak()}</b><span>连续天数</span></div><div class="stat"><b>${Object.keys(S.words).length}</b><span>已学单词</span></div><div class="stat"><b>${wrongN}</b><span>错题待重做</span></div></section>
+  <section class="card"><h2>今天的任务 · 约 30 分钟</h2><ul class="checks">
+   ${taskRow("words","单词 10 分钟",due?`有 ${due} 个单词今天该复习`:(Object.keys(S.words).length?"今天没有要复习的，可以学一组新词":"先学第一组单词"),true)}
+   ${taskRow("grammar","语法 10 分钟",gNext?`下一课：${esc(gNext.title)}`:"语法课都学完了，去错题本巩固",true)}
+   ${taskRow("reading","阅读 15 分钟",rNext?`下一篇：${esc(rNext.title)}`:"阅读都做完了，可以重读一遍",true)}
+  </ul>
+  <div class="row">${due?`<button class="btn" id="rv">复习 ${due} 个单词</button>`:""}${wrongN?`<button class="btn ghost" id="wr">重做 ${wrongN} 道错题</button>`:""}</div></section>
+  <section class="card"><div class="spread"><h3>本周作文</h3>${wrote?'<span class="pill good">本周已完成</span>':'<span class="pill">还没写</span>'}</div><span class="muted small">每周写一篇，先读范文，再照着仿写。</span></section>
+  <div class="menu">
+    <button data-go="words"><b>单词</b><span>${VOCAB.length} 组，按遗忘规律复习</span></button>
+    <button data-go="grammar"><b>语法</b><span>${GRAMMAR.length} 个重点，规则加练习</span></button>
+    <button data-go="reading"><b>阅读</b><span>${READING.length} 篇短文，练拆长句</span></button>
+    <button data-go="writing"><b>写作</b><span>${WRITING.length} 篇范文，照着仿写</span></button>
+    <button data-go="wrong" style="grid-column:1/-1"><b>错题本 ${wrongN?`<span class="pill bad">${wrongN}</span>`:""}</b><span>做错的题自动收进来，重做答对就移出。每周至少清一次。</span></button>
+  </div>`;
+  const rv=document.getElementById("rv");if(rv)rv.onclick=startReview;
+  const wr=document.getElementById("wr");if(wr)wr.onclick=startWrong;
+  main.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+/* 单词 */
+function renderVocab(){
+  main.innerHTML=`${back()}<section class="card"><h2>单词</h2><p class="muted small" style="margin:0">先学一组（听、读、看意思），再做小测。学过的词会在第 1、2、4、7、15、30 天自动安排复习。</p></section>
+  <div class="list">${VOCAB.map((v,i)=>`<button class="item ${S.done[v.id]?"done":""}" data-v="${v.id}"><span class="no">${S.done[v.id]?"✓":i+1}</span><span class="t"><b>${esc(v.title)}</b><span class="en">${v.words.slice(0,4).map(w=>w[0]).join(" · ")} …</span></span></button>`).join("")}</div>`;
+  bindBack();
+  main.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>openVocab(b.dataset.v));
+}
+function openVocab(id){
+  const v=VOCAB.find(x=>x.id===id);
+  main.innerHTML=`${back("单词")}<section class="card"><h2>${esc(v.title)}</h2><div class="list" style="gap:0">${v.words.map(w=>`<div class="ex" style="padding:10px 0;border-top:1px solid var(--line);align-items:center">${sayBtn(w[0])}<div class="tx"><span class="en" style="font-size:19px">${esc(w[0])}</span><span class="zh">${esc(w[1])}</span></div></div>`).join("")}</div></section><button class="btn block" id="test">学完了，做小测</button>`;
+  document.getElementById("back").onclick=()=>go("words");
+  document.getElementById("test").onclick=()=>{
+    const all=VOCAB.flatMap(x=>x.words);
+    const qs=shuffle(v.words).map((w,k)=>{const o=shuffle([w[1],...shuffle(v.words.filter(x=>x!==w)).slice(0,2).map(x=>x[1])]);
+      return k%2?{t:"pick",q:`${w[0]} 是什么意思？`,say:w[0],opts:o,a:o.indexOf(w[1]),tip:w[0]+" = "+w[1],key:"v:"+w[0]}
+      :(()=>{const o2=shuffle([w[0],...shuffle(v.words.filter(x=>x!==w)).slice(0,2).map(x=>x[0])]);return {t:"pick",q:`「${w[1]}」的英文是？`,opts:o2,a:o2.indexOf(w[0]),en:true,tip:w[1]+" = "+w[0],key:"v:"+w[0]}})()});
+    startQuiz(qs,{title:v.title,back:"words",onDone:()=>{S.done[v.id]=true;v.words.forEach(w=>{if(!S.words[w[0]])S.words[w[0]]={box:1,due:addDays(1),zh:w[1]}});mark("words");save()}});
+  };
+}
+/* 语法 */
+function renderGrammarList(){
+  main.innerHTML=`${back()}<section class="card"><h2>语法</h2><p class="muted small" style="margin:0">一次只学一个点：先看规则和例句，再做 6 道题。做错的题自动进错题本。</p></section>
+  <div class="list">${GRAMMAR.map((g,i)=>`<button class="item ${S.done[g.id]?"done":""}" data-g="${g.id}"><span class="no">${S.done[g.id]?"✓":i+1}</span><span class="t"><b>${esc(g.title)}</b><span>${esc(g.sub)}</span></span></button>`).join("")}</div>`;
+  bindBack();
+  main.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{CUR=GRAMMAR.find(x=>x.id===b.dataset.g);go("rule")});
+}
+let CUR=null;
+function renderRule(){
+  const g=CUR;
+  main.innerHTML=`${back("语法")}<section class="card"><span class="label">语法</span><h2>${esc(g.title)}</h2><div class="rule"><span>${esc(g.rule)}</span></div></section>
+  <section class="card"><span class="label">例句 · 点喇叭听</span>${g.ex.map(e=>`<div class="ex">${sayBtn(e[0])}<div class="tx"><span class="en">${esc(e[0])}</span><span class="zh">${esc(e[1])}</span></div></div>`).join("")}</section>
+  <button class="btn block" id="go">做练习（${g.q.length} 题）</button>`;
+  document.getElementById("back").onclick=()=>go("grammar");
+  document.getElementById("go").onclick=()=>startQuiz(g.q.map((q,i)=>Object.assign({t:"pick",en:true},q,{key:g.id+":"+i})),{title:g.title,back:"grammar",onDone:()=>{S.done[g.id]=true;mark("grammar");save()}});
+}
+/* 阅读 */
+function renderReadingList(){
+  main.innerHTML=`${back()}<section class="card"><h2>阅读</h2><p class="muted small" style="margin:0">先听一遍全文，再自己读一遍，遇到长句就在 because、when、that、but 这类词前面切开。最后做题。</p></section>
+  <div class="list">${READING.map((r,i)=>`<button class="item ${S.done[r.id]?"done":""}" data-r="${r.id}"><span class="no">${S.done[r.id]?"✓":i+1}</span><span class="t"><b class="en">${esc(r.title)}</b><span>${esc(r.zh)}</span></span></button>`).join("")}</div>`;
+  bindBack();
+  main.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{CUR=READING.find(x=>x.id===b.dataset.r);go("passage")});
+}
+function renderPassage(){
+  const r=CUR;
+  main.innerHTML=`${back("阅读")}<section class="card"><div class="spread"><h2 class="en">${esc(r.title)}</h2>${sayBtn(r.p.join(" "))}</div><div class="passage">${r.p.map(p=>`<p>${esc(p)}</p>`).join("")}</div></section><button class="btn block" id="go">读完了，做题（${r.q.length} 题）</button>`;
+  document.getElementById("back").onclick=()=>go("reading");
+  document.getElementById("go").onclick=()=>startQuiz(r.q.map((q,i)=>Object.assign({t:"pick",en:true},q,{key:r.id+":"+i,ctx:r.title})),{title:r.title,back:"reading",onDone:()=>{S.done[r.id]=true;mark("reading");save()}});
+}
+/* 写作 */
+function renderWritingList(){
+  main.innerHTML=`${back()}<section class="card"><h2>写作</h2><p class="muted small" style="margin:0">每周一篇：读范文 → 背两三个好句子 → 合上范文，自己写一篇写在本子上 → 对照检查清单改一遍。</p></section>
+  <div class="list">${WRITING.map((w,i)=>`<button class="item ${S.writes[w.id]?"done":""}" data-w="${w.id}"><span class="no">${S.writes[w.id]?"✓":i+1}</span><span class="t"><b class="en">${esc(w.title)}</b><span>${esc(w.zh)}</span></span></button>`).join("")}</div>`;
+  bindBack();
+  main.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{CUR=WRITING.find(x=>x.id===b.dataset.w);go("write")});
+}
+function renderWrite(){
+  const w=CUR;
+  main.innerHTML=`${back("写作")}<section class="card"><span class="label">题目</span><h2 class="en">${esc(w.title)}</h2><p style="margin:0">${esc(w.task)}</p></section>
+  <section class="card"><span class="label">怎么写</span><ul class="checks">${w.plan.map((p,i)=>`<li><span class="tick on">${i+1}</span><span class="t">${esc(p)}</span></li>`).join("")}</ul></section>
+  <section class="card"><span class="label">好用的句子</span>${w.useful.map(e=>`<div class="ex">${sayBtn(e[0])}<div class="tx"><span class="en">${esc(e[0])}</span><span class="zh">${esc(e[1])}</span></div></div>`).join("")}</section>
+  <section class="card"><div class="spread"><span class="label">范文</span>${sayBtn(w.model)}</div><div class="model">${esc(w.model)}</div></section>
+  <section class="card"><span class="label">写完对照检查</span><ul class="checks" id="cl">${CHECKLIST.map(c=>`<li><span class="tick">✓</span><span class="t">${esc(c)}</span></li>`).join("")}</ul></section>
+  <button class="btn block" id="done">${S.writes[w.id]?"这篇已经写过了":"我写完了"}</button>`;
+  document.getElementById("back").onclick=()=>go("writing");
+  main.querySelectorAll("#cl .tick").forEach(t=>{t.style.cursor="pointer";t.onclick=()=>t.classList.toggle("on")});
+  document.getElementById("done").onclick=()=>{S.writes[w.id]=today();save();toast("这周的作文完成了！");go("home")};
+}
+/* 错题本 */
+function findQ(key){
+  for(const g of GRAMMAR){if(key.startsWith(g.id+":")){const q=g.q[+key.split(":")[1]];return q&&Object.assign({t:"pick",en:true},q,{key})}}
+  for(const r of READING){if(key.startsWith(r.id+":")){const q=r.q[+key.split(":")[1]];return q&&Object.assign({t:"pick",en:true},q,{key,ctx:r.title})}}
+  if(key.startsWith("v:")){const w=key.slice(2);const all=VOCAB.flatMap(v=>v.words);const it=all.find(x=>x[0]===w);if(!it)return null;const o=shuffle([it[1],...shuffle(all.filter(x=>x!==it)).slice(0,2).map(x=>x[1])]);return {t:"pick",q:`${w} 是什么意思？`,say:w,opts:o,a:o.indexOf(it[1]),tip:w+" = "+it[1],key}}
+  return null;
+}
+function renderWrong(){
+  const keys=Object.keys(S.wrong);
+  main.innerHTML=`${back()}<section class="card"><h2>错题本</h2><p class="muted small" style="margin:0">做错的题自动收在这里。重做答对就移出错题本，答错会留下继续练。</p>${keys.length?`<button class="btn block" id="go">重做全部 ${keys.length} 道</button>`:`<p style="margin:0">现在没有错题，继续保持！</p>`}</section>
+  ${keys.length?`<section class="card"><div class="list">${keys.map(k=>{const q=findQ(k);if(!q)return"";return `<div class="ex" style="padding:8px 0;border-top:1px solid var(--line)"><span class="pill bad">错 ${S.wrong[k]} 次</span><div class="tx"><span class="${q.en?"en":""}">${esc(q.t==="cut"?q.s:q.q)}</span><span class="zh">${esc(q.tip||"")}</span></div></div>`}).join("")}</div></section>`:""}`;
+  bindBack();
+  const g=document.getElementById("go");if(g)g.onclick=startWrong;
+}
+function startWrong(){const qs=Object.keys(S.wrong).map(findQ).filter(Boolean);if(!qs.length){toast("没有错题");return}startQuiz(shuffle(qs),{title:"错题本",back:"wrong",redo:true})}
+
+/* ======================= 单词复习 ======================= */
+let R=null;
+function startReview(){const q=shuffle(dueWords()).slice(0,20);if(!q.length){toast("今天没有要复习的单词");return}R={q,i:0,show:false,ok:0};go("review")}
+function renderReview(){
+  if(R.i>=R.q.length){mark("words");main.innerHTML=`<section class="card flash"><span class="label">复习完成</span><div class="word">${R.ok} / ${R.q.length}</div><p style="margin:0">认识的词会隔更久再出现，不认识的明天再见。</p></section><button class="btn block" id="home">回到首页</button>`;document.getElementById("home").onclick=()=>go("home");return}
+  const w=R.q[R.i], s=S.words[w];
+  main.innerHTML=`${back()}<div class="bar"><i style="width:${Math.round(R.i/R.q.length*100)}%"></i></div>
+  <section class="card flash"><div class="word">${esc(w)}</div><div class="row" style="justify-content:center">${sayBtn(w)}${sayBtn(w,true)}</div>${R.show?`<div class="zh">${esc(s.zh||"")}</div>`:`<span class="muted small">先在心里想它的意思</span>`}</section>
+  ${R.show?`<div class="pick2" style="grid-template-columns:1fr 1fr"><button class="btn ghost" id="no">不认识</button><button class="btn" id="yes">认识</button></div>`:`<button class="btn block" id="flip">看意思</button>`}`;
+  bindBack();
+  if(!R.show){document.getElementById("flip").onclick=()=>{R.show=true;renderReview()};setTimeout(()=>speak(w),200);return}
+  const ans=ok=>{if(ok){R.ok++;s.box=Math.min(6,s.box+1)}else{s.box=1;S.wrong["v:"+w]=(S.wrong["v:"+w]||0)+1}s.due=addDays(INTERVAL[s.box]||1);save();R.i++;R.show=false;renderReview()};
+  document.getElementById("yes").onclick=()=>ans(true);document.getElementById("no").onclick=()=>ans(false);
+}
+
+/* ======================= 通用答题 ======================= */
+let Q=null;
+function startQuiz(qs,opt){Q={qs,i:0,wrong:0,opt,answered:false,pick:[],cuts:new Set(),order:null};go("quiz")}
+function renderQuiz(){
+  if(Q.i>=Q.qs.length)return quizDone();
+  const q=Q.qs[Q.i];
+  let h=`${back()}<div class="spread"><span class="muted small">${esc(Q.opt.title)}</span><span class="muted small">${Q.i+1} / ${Q.qs.length}</span></div><div class="bar"><i style="width:${Math.round(Q.i/Q.qs.length*100)}%"></i></div><section class="card">`;
+  if(q.ctx)h+=`<span class="label en">${esc(q.ctx)}</span>`;
+  if(q.t==="pick"){
+    h+=`<div class="q ${q.en&&/^[A-Z—]/.test(q.q)?"en":""}">${esc(q.q)}</div>`;
+    if(q.pic)h+=`<div style="font-size:84px;text-align:center;line-height:1.1">${q.pic}</div>`;
+    if(q.say)h+=`<div class="row">${sayBtn(q.say)}${sayBtn(q.say,true)}</div>`;
+    h+=`<div class="opts ${q.pics?"pics":""}">${q.opts.map((o,i)=>`<button class="opt ${q.en||/^[A-Za-z]/.test(o)?"en":""}" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  }else if(q.t==="spell"){
+    if(!Q.order)Q.order=(()=>{let s;do{s=shuffle(q.word.split("").map((c,i)=>i))}while(q.word.length>1&&s.every((v,i)=>q.word[v]===q.word[i]));return s})();
+    h+=`<div class="q">拼一拼：${esc(q.zh)}</div><div style="font-size:72px;text-align:center;line-height:1.1">${q.pic}</div><div class="row">${sayBtn(q.word)}${sayBtn(q.word,true)}</div>
+    <div class="tray">${Q.pick.map((i,k)=>`<button class="chip" data-k="${k}">${esc(q.word[i])}</button>`).join("")||'<span class="muted small" style="padding:10px">按顺序点下面的字母</span>'}</div>
+    <div class="pool">${Q.order.map(i=>`<button class="chip ${Q.pick.includes(i)?"used":""}" data-i="${i}">${esc(q.word[i])}</button>`).join("")}</div>
+    ${Q.answered?"":`<button class="btn block" id="check" ${Q.pick.length===q.word.length?"":"disabled"}>检查</button>`}`;
+  }else if(q.t==="order"){
+    if(!Q.order)Q.order=(()=>{let s;do{s=shuffle(q.w.map((c,i)=>i))}while(q.w.length>1&&s.every((v,i)=>q.w[v]===q.w[i]));return s})();
+    h+=`<div class="q">把单词排成句子：${esc(q.zh)}</div>
+    <div class="tray">${Q.pick.map((i,k)=>`<button class="chip" data-k="${k}">${esc(q.w[i])}</button>`).join("")||'<span class="muted small" style="padding:10px">按顺序点下面的单词</span>'}</div>
+    <div class="pool">${Q.order.map(i=>`<button class="chip ${Q.pick.includes(i)?"used":""}" data-i="${i}">${esc(q.w[i])}</button>`).join("")}</div>
+    ${Q.answered?"":`<button class="btn block" id="check" ${Q.pick.length===q.w.length?"":"disabled"}>检查</button>`}`;
+  }else if(q.t==="cut"){
+    const ws=q.s.split(" ");
+    h+=`<div class="q">拆长句：点一下要切开的单词，它前面会出现 /</div><div class="row">${sayBtn(q.s)}${sayBtn(q.s,true)}</div>
+    <div class="cutline">${ws.map((w,i)=>`<button class="chip ${Q.cuts.has(i)?"slash":""} ${Q.answered&&q.cuts.includes(i)&&!Q.cuts.has(i)?"miss":""}" data-i="${i}" ${i===0||Q.answered?"disabled":""}>${esc(w)}</button>`).join("")}</div>
+    ${Q.answered?"":`<button class="btn block" id="check">检查</button>`}`;
+  }
+  h+=`<div id="fb"></div></section>`;
+  main.innerHTML=h;
+  document.getElementById("back").onclick=()=>go(Q.opt.back||"home");
+  bindQ(q);
+}
+function bindQ(q){
+  if(q.t==="pick"){
+    if(q.say&&!q.pic&&Q.i>=0)setTimeout(()=>speak(q.say),250);
+    main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(Q.answered)return;const i=+b.dataset.i,ok=i===q.a;main.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("right")});if(!ok)b.classList.add("wrong");fb(ok,q)});
+  }else if(q.t==="spell"||q.t==="order"){
+    const arr=q.t==="spell"?q.word.split(""):q.w;
+    main.querySelectorAll(".pool .chip").forEach(b=>b.onclick=()=>{if(Q.answered)return;const i=+b.dataset.i;if(!Q.pick.includes(i)){Q.pick.push(i);renderQuiz()}});
+    main.querySelectorAll(".tray .chip").forEach(b=>b.onclick=()=>{if(Q.answered)return;Q.pick.splice(+b.dataset.k,1);renderQuiz()});
+    const c=document.getElementById("check");
+    if(c)c.onclick=()=>{const sep=q.t==="spell"?"":" ";const got=Q.pick.map(i=>arr[i]).join(sep),want=arr.join(sep);speak(q.t==="spell"?q.word:want);fb(got===want,q,got===want?"":`正确答案：<span class="en">${esc(want)}</span>`)};
+  }else if(q.t==="cut"){
+    main.querySelectorAll(".cutline .chip").forEach(b=>b.onclick=()=>{if(Q.answered)return;const i=+b.dataset.i;Q.cuts.has(i)?Q.cuts.delete(i):Q.cuts.add(i);renderQuiz()});
+    const c=document.getElementById("check");
+    if(c)c.onclick=()=>{const ok=q.cuts.length===Q.cuts.size&&q.cuts.every(i=>Q.cuts.has(i));const ans=q.s.split(" ").map((w,i)=>(q.cuts.includes(i)?"/ ":"")+w).join(" ");Q.answered=true;renderQuiz();Q.answered=false;fb(ok,q,ok?"":`正确切法：<span class="en">${esc(ans)}</span>`)};
+  }
+}
+function fb(ok,q,extra){
+  Q.answered=true;
+  if(!ok)Q.wrong++;
+  if(who==="g8"&&q.key){
+    if(!ok)S.wrong[q.key]=(S.wrong[q.key]||0)+1;
+    else if(Q.opt.redo)delete S.wrong[q.key];
+    save();
+  }
+  const el=document.getElementById("fb");
+  el.innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?(who==="g4"?"答对啦！":"答对了"):(who==="g4"?"差一点点，没关系！":"答错了，已收进错题本")}</b>${extra?`<span class="why">${extra}</span>`:""}<span class="why">${esc(q.tip||"")}</span></div><button class="btn block" id="nxq" style="margin-top:10px">继续 →</button>`;
+  const c=document.getElementById("check");if(c)c.remove();
+  document.getElementById("nxq").onclick=()=>{Q.i++;Q.answered=false;Q.pick=[];Q.cuts=new Set();Q.order=null;renderQuiz();window.scrollTo(0,0)};
+}
+function quizDone(){
+  const r={wrong:Q.wrong,total:Q.qs.length};
+  const s=Q.opt.onDone?Q.opt.onDone(r):null;
+  const right=r.total-r.wrong;
+  main.innerHTML=`<section class="card flash"><span class="label">${esc(Q.opt.title)} · 完成</span>
+   ${who==="g4"&&s?`<div class="bigstar">${starStr(s)}</div><p style="margin:0">${s===3?"太棒了，三颗星！":s===2?"很好！再玩一次可以拿满三颗星。":"完成了！多听几遍，再来挑战三颗星。"}</p>`
+   :`<div class="word">${right} / ${r.total}</div><p style="margin:0">${r.wrong?`错了 ${r.wrong} 道，已收进错题本，过两天回来重做。`:"全对，继续保持！"}</p>`}
+  </section><button class="btn block" id="home">回到首页</button>`;
+  document.getElementById("home").onclick=()=>go("home");
+}
+
+load();render();
+</script>
+</body>
+</html>
