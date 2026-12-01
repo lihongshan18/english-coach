@@ -131,6 +131,15 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .bigstar{font-size:46px;color:var(--sun);letter-spacing:6px}
 .bigstar i{color:var(--line);font-style:normal}
 .tip{background:var(--sun-soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.btn[hidden]{display:none}
+.btn.rec.on{background:var(--bad-soft);color:var(--bad)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.duo .one{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.duo .pic{font-size:64px}
+.duo .zh{font-size:16px}
+.kou{font-size:20px;font-weight:700;text-wrap:balance}
+.opts.pics.two{grid-template-columns:1fr 1fr}
+.opts.pics .opt small{display:block;font-family:var(--en);font-size:17px;line-height:1.4;margin-top:4px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
 </style>
@@ -179,6 +188,26 @@ const G4=[
   {id:"s1",title:"介绍自己",pic:"🙋",sent:true,cards:[["Hello, I'm Lily.","🙋‍♀️","你好，我是莉莉。"],["I'm ten years old.","🔟","我十岁。"],["I like pandas.","🐼","我喜欢熊猫。"],["I have a cat.","🐱","我有一只猫。"],["I live in Haikou.","🏙️","我住在海口。"]]},
   {id:"s2",title:"问问题",pic:"💬",sent:true,cards:[["What's this? It's an apple.","🍎","这是什么？是一个苹果。"],["Where is my bag?","🎒","我的书包在哪里？"],["Can you swim? Yes, I can.","🏊","你会游泳吗？是的，我会。"],["Do you like mangoes?","🥭","你喜欢芒果吗？"],["How are you? I'm fine.","😊","你好吗？我很好。"]]},
   {id:"s3",title:"我的一天",pic:"⏰",sent:true,cards:[["I get up at seven.","⏰","我七点起床。"],["I go to school by bus.","🚌","我坐公交车上学。"],["I have lunch at school.","🍱","我在学校吃午饭。"],["I do my homework.","📝","我做作业。"],["I go to bed at nine.","🛏️","我九点睡觉。"]]}
+ ]},
+ {name:"第五站 · 耳朵大挑战",desc:"有些声音长得很像。先学嘴巴怎么做，再用耳朵把它们分出来。",levels:[
+  {id:"e_sh",title:"s 和 sh",pic:"🐍",ear:true,coach:{pic:"🐍",say:"s 是小蛇笑着 sss，sh 是嘟起嘴巴「嘘——」",act:"说 s 的时候嘴角往两边拉，像在笑。说 sh 的时候把嘴巴嘟圆，像叫别人安静。",demo:["sea","she"]},
+   pairs:[[["sea","🌊","大海"],["she","👧","她"]],[["sip","🥤","喝一小口"],["ship","🚢","船"]],[["sell","💰","卖"],["shell","🐚","贝壳"]],[["sock","🧦","袜子"],["shock","⚡","吓一跳"]],[["seat","💺","座位"],["sheet","📄","一张纸"]]]},
+  {id:"e_th",title:"th",pic:"👅",ear:true,coach:{pic:"👅",say:"th 要吐舌头：舌尖伸出来，轻轻咬住，吹气",act:"照着镜子说 three，要能看见自己的舌尖才对。看不见舌尖，就会说成 tree 或者 free。",demo:["three","tree"]},
+   pairs:[[["three","3️⃣","三"],["tree","🌳","树"]],[["three","3️⃣","三"],["free","🆓","免费的"]],[["mouth","👄","嘴巴"],["mouse","🐭","老鼠"]],[["think","🤔","想"],["sink","🚰","水池"]]]},
+  {id:"e_rl",title:"r 和 l",pic:"🐶",ear:true,coach:{pic:"🐶",say:"r 是小狗叫 rrr：舌头卷起来，哪里都不碰",act:"先学小狗生气 rrr，舌头在嘴巴中间卷着。说 l 的时候，舌尖要顶住上面牙齿的后面。",demo:["rock","lock"]},
+   pairs:[[["rock","🪨","石头"],["lock","🔒","锁"]],[["right","➡️","右边"],["light","💡","灯"]],[["grass","🌱","草"],["glass","🥛","玻璃杯"]],[["crown","👑","王冠"],["clown","🤡","小丑"]],[["fry","🍟","炸"],["fly","✈️","飞"]],[["run","🏃","跑"],["one","1️⃣","一"]]]},
+  {id:"e_nl",title:"n 和 l",pic:"👃",ear:true,coach:{pic:"👃",say:"n 是鼻子在唱歌，l 是舌头翘起来",act:"捏住鼻子说 no，说不出来就对了！再捏住鼻子说 low，照样能说出来。",demo:["no","low"]},
+   pairs:[[["night","🌃","夜晚"],["light","💡","灯"]],[["nine","9️⃣","九"],["line","〰️","线"]],[["snow","❄️","雪"],["slow","🐢","慢"]],[["no","🙅","不"],["low","⬇️","低"]]]},
+  {id:"e_v",title:"v",pic:"🐰",ear:true,coach:{pic:"🐰",say:"v 是小兔牙：上面的牙轻轻咬住下嘴唇，嗡嗡响",act:"把手放在喉咙上说 vvv，手会觉得震。说 w 的时候是嘟起嘴巴，牙齿不碰嘴唇。",demo:["vet","wet"]},
+   pairs:[[["vet","🩺","兽医"],["wet","💦","湿的"]],[["vest","🦺","背心"],["west","🧭","西边"]],[["vine","🌿","藤"],["wine","🍷","葡萄酒"]],[["leave","👋","离开"],["leaf","🍃","叶子"]]]},
+  {id:"e_z",title:"z",pic:"🐝",ear:true,coach:{pic:"🐝",say:"z 是小蜜蜂 zzz：嘴巴和 s 一样，喉咙嗡嗡震",act:"把手放在喉咙上：说 sss 手不震，说 zzz 手会震。",demo:["zip","sip"]},
+   pairs:[[["zip","🤐","拉链"],["sip","🥤","喝一小口"]],[["buzz","🐝","嗡嗡叫"],["bus","🚌","公交车"]],[["eyes","👀","眼睛"],["ice","🧊","冰"]],[["prize","🏆","奖品"],["price","🏷️","价钱"]],[["rise","🌅","升起"],["rice","🍚","米饭"]]]},
+  {id:"e_l",title:"结尾的 l",pic:"⚽",ear:true,coach:{pic:"⚽",say:"结尾的 l：舌头最后要翘上去，顶住，停一下",act:"说 goal 的时候，最后舌尖要碰到上面牙齿的后面。舌头没翘上去，就变成 go 了。",demo:["go","goal"]},
+   pairs:[[["go","🟢","走"],["goal","🥅","球门"]],[["sea","🌊","大海"],["seal","🦭","海豹"]],[["two","2️⃣","二"],["tool","🔧","工具"]],[["pie","🥧","馅饼"],["pile","📚","一堆"]],[["tie","👔","领带"],["tile","🧱","瓷砖"]]]},
+  {id:"e_gk",title:"结尾的 g 和 k",pic:"🐷",ear:true,coach:{pic:"🐷",say:"pig 的尾巴 g 要轻轻哼出声，pick 的 k 只吹一口气",act:"说 pig 的时候中间拉长一点点，最后喉咙轻轻哼一下。说 pick 要短短的，最后只有气。",demo:["pig","pick"]},
+   pairs:[[["pig","🐷","猪"],["pick","⛏️","挑；摘"]],[["dog","🐶","狗"],["dock","⚓","码头"]],[["bag","🎒","书包"],["back","🔙","后面"]],[["cab","🚕","出租车"],["cap","🧢","帽子"]],[["log","🪵","木头"],["lock","🔒","锁"]]]},
+  {id:"e_vw",title:"长长的和短短的",pic:"🐑",ear:true,coach:{pic:"🐑",say:"sheep 笑一笑拉长长，ship 轻轻短短",act:"说 sheep 的时候嘴角拉开，声音拖长。说 ship 嘴巴放松，一下就说完。pan 嘴巴张大大，pen 嘴巴只张一半。",demo:["sheep","ship"]},
+   pairs:[[["sheep","🐑","绵羊"],["ship","🚢","船"]],[["pan","🍳","平底锅"],["pen","🖊️","钢笔"]],[["man","👨","一个男人"],["men","👬","好几个男人"]],[["bad","👎","坏的"],["bed","🛏️","床"]],[["heat","🔥","热"],["hit","👊","打"]]]}
  ]}
 ];
 
@@ -569,6 +598,30 @@ function sayBtn(t,slow){return `<button class="say${slow?" slow":""}" data-say="
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say,!!b.dataset.slow)}},true);
 let tT;function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(tT);tT=setTimeout(()=>el.hidden=true,2600)}
 
+/* ======================= 录音（只留在页面里，不上传） ======================= */
+const recs={};let rec=null, mine=null;
+function recBtn(k){return `<button class="btn ghost sm rec" data-rec="${k}">${recs[k]?"🎤 再录一次":"🎤 录下来"}</button><button class="btn ghost sm" data-mine="${k}" ${recs[k]?"":"hidden"}>▶ 听我的</button>`}
+async function toggleRec(btn){
+  if(rec){rec.stop();return}
+  const k=btn.dataset.rec;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast("这里不能录音，可以用手机自带的录音机录下来听");return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("没拿到麦克风权限，请让爸爸妈妈帮忙允许使用麦克风");return}
+  stopNet();if("speechSynthesis" in window)speechSynthesis.cancel();
+  let mr;try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());toast("这个浏览器不能录音");return}
+  const buf=[];rec=mr;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)buf.push(e.data)};
+  const timer=setTimeout(()=>{if(rec===mr)mr.stop()},12000);
+  mr.onstop=()=>{
+    clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());rec=null;
+    if(recs[k])URL.revokeObjectURL(recs[k]);
+    recs[k]=URL.createObjectURL(new Blob(buf,{type:mr.mimeType||"audio/webm"}));
+    if(btn.isConnected){btn.classList.remove("on");btn.textContent="🎤 再录一次";const m=btn.nextElementSibling;if(m)m.hidden=false}
+  };
+  btn.classList.add("on");btn.textContent="⏹ 说完点这里";mr.start();
+}
+function playMine(k){if(!recs[k])return;stopNet();if("speechSynthesis" in window)speechSynthesis.cancel();if(!mine)mine=new Audio();mine.src=recs[k];const pr=mine.play();if(pr&&pr.catch)pr.catch(()=>toast("这段录音播放不了，再录一次试试"))}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){toggleRec(r);return}const m=e.target.closest("[data-mine]");if(m)playMine(m.dataset.mine)});
+
 /* ======================= 页面 ======================= */
 const main=document.getElementById("main"), whoBtn=document.getElementById("who");
 let view="home";
@@ -623,6 +676,7 @@ function hl(word,focus){
 let LV=null;
 function startLevel(id){const l=G4L.find(x=>x.id===id);LV={l,i:0};go("learn")}
 function renderLearn(){
+  if(LV.l.ear)return renderEar();
   const l=LV.l, c=l.cards[LV.i], n=l.cards.length;
   main.innerHTML=`${back()}<div class="bar"><i style="width:${Math.round(LV.i/n*100)}%"></i></div>
    ${LV.i===0&&l.tip?`<div class="tip">${esc(l.tip)}</div>`:""}
@@ -631,7 +685,8 @@ function renderLearn(){
      <div class="${l.sent?"sent":"word"}">${l.sent?esc(c[0]):hl(c[0],c[3])}</div>
      <div class="zh">${esc(c[2])}</div>
      <div class="row" style="justify-content:center">${sayBtn(c[0])}${sayBtn(c[0],true)}</div>
-     <span class="muted small">听两遍，跟着读三遍</span>
+     <span class="muted small">听两遍，跟着读三遍，再录下来听听自己</span>
+     <div class="row" style="justify-content:center">${recBtn("lv-"+l.id+"-"+LV.i)}</div>
    </section>
    <div class="pick2" style="grid-template-columns:1fr 1fr">
      <button class="btn ghost" id="prev" ${LV.i===0?"disabled":""}>上一个</button>
@@ -641,6 +696,36 @@ function renderLearn(){
   setTimeout(()=>speak(c[0]),250);
   document.getElementById("prev").onclick=()=>{LV.i--;renderLearn()};
   document.getElementById("nx").onclick=()=>{if(LV.i<n-1){LV.i++;renderLearn()}else startQuiz(buildG4Quiz(l),{title:l.title,onDone:r=>{const s=r.wrong===0?3:r.wrong<=2?2:1;S.stars[l.id]=Math.max(s,starsOf(l.id));mark("level");save();return s},back:"home"})};
+}
+function lvOpt(l){return {title:l.title,onDone:r=>{const s=r.wrong===0?3:r.wrong<=2?2:1;S.stars[l.id]=Math.max(s,starsOf(l.id));mark("level");save();return s},back:"home"}}
+function renderEar(){
+  const l=LV.l, n=l.pairs.length+1, i=LV.i;
+  let h=`${back()}<div class="bar"><i style="width:${Math.round(i/n*100)}%"></i></div>`;
+  if(i===0){
+    h+=`<section class="card flash"><span class="label">先学嘴巴怎么做</span><div class="pic">${l.coach.pic}</div><div class="kou">${esc(l.coach.say)}</div><div class="tip" style="text-align:left">${esc(l.coach.act)}</div>
+     <div class="duo">${l.coach.demo.map(w=>`<div class="one"><div class="sent">${esc(w)}</div><div class="row" style="justify-content:center">${sayBtn(w)}${sayBtn(w,true)}</div></div>`).join("")}</div>
+     <span class="muted small">两个都听一听，照着做三遍</span></section>`;
+  }else{
+    const p=l.pairs[i-1];
+    h+=`<section class="card flash"><span class="label">听听哪里不一样</span>
+     <div class="duo">${p.map(c=>`<div class="one"><div class="pic">${c[1]}</div><div class="sent">${esc(c[0])}</div><div class="zh">${esc(c[2])}</div><div class="row" style="justify-content:center">${sayBtn(c[0])}${sayBtn(c[0],true)}</div></div>`).join("")}</div>
+     <span class="muted small">两边轮流听，跟着读，再录下来听听自己</span><div class="row" style="justify-content:center">${recBtn("ear-"+l.id+"-"+i)}</div></section>`;
+  }
+  h+=`<div class="pick2" style="grid-template-columns:1fr 1fr"><button class="btn ghost" id="prev" ${i===0?"disabled":""}>上一个</button><button class="btn" id="nx">${i===n-1?"开始闯关！":"下一个"}</button></div>`;
+  main.innerHTML=h;
+  bindBack();
+  if(i>0)setTimeout(()=>{if(view==="learn"&&LV&&LV.l===l&&LV.i===i)speak(l.pairs[i-1][0][0])},250);
+  document.getElementById("prev").onclick=()=>{LV.i--;renderEar();window.scrollTo(0,0)};
+  document.getElementById("nx").onclick=()=>{if(i<n-1){LV.i++;renderEar();window.scrollTo(0,0)}else startQuiz(buildEarQuiz(l),lvOpt(l))};
+}
+function buildEarQuiz(l){
+  const qs=[];let last=-1;
+  for(let k=0;k<6;k++){
+    let i;do{i=Math.floor(Math.random()*l.pairs.length)}while(i===last&&l.pairs.length>1);last=i;
+    const p=l.pairs[i], a=Math.random()<.5?0:1;
+    qs.push({t:"pick",q:"听一听，选出对的图",say:p[a][0],opts:p.map(c=>c[1]),labels:p.map(c=>c[0]),pics:true,a,tip:p.map(c=>c[0]+" "+c[1]+" "+c[2]).join("　·　")});
+  }
+  return qs;
 }
 function buildG4Quiz(l){
   const cs=l.cards, qs=[];
@@ -798,7 +883,7 @@ function renderQuiz(){
     h+=`<div class="q ${q.en&&/^[A-Z—]/.test(q.q)?"en":""}">${esc(q.q)}</div>`;
     if(q.pic)h+=`<div style="font-size:84px;text-align:center;line-height:1.1">${q.pic}</div>`;
     if(q.say)h+=`<div class="row">${sayBtn(q.say)}${sayBtn(q.say,true)}</div>`;
-    h+=`<div class="opts ${q.pics?"pics":""}">${q.opts.map((o,i)=>`<button class="opt ${q.en||/^[A-Za-z]/.test(o)?"en":""}" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+    h+=`<div class="opts ${q.pics?"pics":""}${q.pics&&q.opts.length===2?" two":""}">${q.opts.map((o,i)=>`<button class="opt ${q.en||/^[A-Za-z]/.test(o)?"en":""}" data-i="${i}">${esc(o)}${q.labels?`<small>${esc(q.labels[i])}</small>`:""}</button>`).join("")}</div>`;
   }else if(q.t==="spell"){
     if(!Q.order)Q.order=(()=>{let s;do{s=shuffle(q.word.split("").map((c,i)=>i))}while(q.word.length>1&&s.every((v,i)=>q.word[v]===q.word[i]));return s})();
     h+=`<div class="q">拼一拼：${esc(q.zh)}</div><div style="font-size:72px;text-align:center;line-height:1.1">${q.pic}</div><div class="row">${sayBtn(q.word)}${sayBtn(q.word,true)}</div>
