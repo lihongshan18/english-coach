@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="小海螺英语">
 <title>小海螺英语</title>
 <style>
-/* 布局：单栏，手机优先；四年级用珊瑚色，初二用深海蓝，同一套海岛配色 */
+/* 布局：单栏，手机优先；小学珊瑚色、初中深海蓝、高中海青色，同一套海岛配色 */
 :root{
   --bg:#f2f7f8; --surface:#ffffff; --ink:#15262b; --muted:#5b6f75; --line:#d6e4e7;
   --sea:#0d7a86; --sea-soft:#dcf0f2; --coral:#f0694a; --coral-soft:#fde6df; --navy:#1f4e79; --navy-soft:#e1ebf5;
@@ -21,6 +21,7 @@
   --sea:#4fc3cf; --sea-soft:#163338; --coral:#ff8a6e; --coral-soft:#3a221c; --navy:#7fb2e5; --navy-soft:#1a2b3d;
   --sun:#ffcb45; --sun-soft:#3a3115; --good:#6fd39b; --good-soft:#173324; --bad:#ff8b78; --bad-soft:#3d201b; --accent-ink:#10191b; color-scheme:dark}}
 body.g8{--accent:var(--navy); --accent-soft:var(--navy-soft)}
+body.g12{--accent:var(--sea); --accent-soft:var(--sea-soft)}
 html,body{background:var(--bg);color:var(--ink);margin:0}
 body{font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
@@ -52,7 +53,8 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .pickme{border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:22px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
 .pickme b{font-size:20px}
 .pickme .big{font-size:44px;line-height:1}
-.pickme.g4{border-color:var(--coral)} .pickme.g8{border-color:var(--navy)}
+.pickme.g4{border-color:var(--coral)} .pickme.g8{border-color:var(--navy)} .pickme.g12{border-color:var(--sea)}
+.pick3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 @media (max-width:420px){.pick2{grid-template-columns:1fr}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
@@ -124,7 +126,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .ex .tx .zh{font-size:14px;color:var(--muted)}
 .passage p{margin:0 0 10px;font-family:var(--en);font-size:17px;line-height:1.75}
 .passage p:last-child{margin:0}
-.model{font-family:var(--en);font-size:16.5px;line-height:1.75;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
+.model{white-space:pre-line;font-family:var(--en);font-size:16.5px;line-height:1.75;background:var(--accent-soft);border-radius:12px;padding:12px 14px}
 .bigstar{font-size:46px;color:var(--sun);letter-spacing:6px}
 .bigstar i{color:var(--line);font-style:normal}
 .tip{background:var(--sun-soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
@@ -140,7 +142,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <div class="toast" id="toast" hidden></div>
 
 <script>
-/* ======================= 四年级：拼读闯关 ======================= */
+/* ======================= 小学：拼读闯关 ======================= */
 const G4=[
  {name:"第一站 · 字母的声音",desc:"a e i o u 在短单词里发短音。听准一个字母的声音，很多单词就会读了。",levels:[
   {id:"a",title:"字母 a",pic:"🐱",tip:"a 在短单词里嘴巴张大，声音短促。",cards:[["cat","🐱","猫","a"],["hat","🎩","帽子","a"],["bag","🎒","书包","a"],["map","🗺️","地图","a"],["van","🚐","面包车","a"],["man","👨","男人","a"]]},
@@ -179,8 +181,8 @@ const G4=[
  ]}
 ];
 
-/* ======================= 初二：语法 · 阅读 · 写作 ======================= */
-const VOCAB=[
+/* ======================= 初中：语法 · 阅读 · 写作 ======================= */
+const M_VOCAB=[
  {id:"v1",title:"学校生活",words:[["subject","科目"],["exam","考试"],["homework","作业"],["practice","练习"],["improve","提高"],["mistake","错误"],["solve","解决"],["explain","解释"],["attention","注意"],["progress","进步"]]},
  {id:"v2",title:"健康",words:[["healthy","健康的"],["exercise","锻炼"],["habit","习惯"],["diet","饮食"],["fever","发烧"],["cough","咳嗽"],["stomachache","胃痛"],["rest","休息"],["medicine","药"],["energy","精力"]]},
  {id:"v3",title:"爱好与活动",words:[["hobby","爱好"],["collect","收集"],["volunteer","志愿者"],["competition","比赛"],["prize","奖品"],["join","加入"],["club","俱乐部"],["interest","兴趣"],["perform","表演"],["invite","邀请"]]},
@@ -190,7 +192,7 @@ const VOCAB=[
  {id:"v7",title:"科技",words:[["invent","发明"],["online","在线的"],["information","信息"],["robot","机器人"],["future","未来"],["develop","发展"],["connect","连接"],["search","搜索"],["screen","屏幕"],["replace","代替"]]},
  {id:"v8",title:"节日与传统",words:[["festival","节日"],["traditional","传统的"],["celebrate","庆祝"],["lantern","灯笼"],["dumpling","饺子"],["mooncake","月饼"],["firework","烟花"],["custom","习俗"],["wish","愿望"],["gather","聚集"]]}
 ];
-const GRAMMAR=[
+const M_GRAMMAR=[
  {id:"g1",title:"一般现在时和现在进行时",sub:"经常做 vs 正在做",
   rule:"经常、习惯做的事用一般现在时，主语是 he / she / it 时动词加 s。此刻正在做的事用 am / is / are + 动词ing。看信号词：every day、usually、always → 一般现在时；now、Look!、Listen! → 现在进行时。",
   ex:[["She usually walks to school.","她通常走路上学。"],["Look! She is running.","看！她正在跑步。"],["Water boils at 100°C.","水在 100 度沸腾。（客观事实用一般现在时）"]],
@@ -291,7 +293,7 @@ const GRAMMAR=[
      {q:"We hope ___ Sanya this summer.",opts:["visit","to visit","visiting"],a:1,tip:"hope to do。"},
      {q:"The students stopped ___ when the teacher came in.",opts:["talking","to talk","talk"],a:0,tip:"老师进来，学生停止说话：stop doing。"}]}
 ];
-const READING=[
+const M_READING=[
  {id:"r1",title:"My Summer in Sanya",zh:"三亚的暑假",p:[
   "Last summer, my family went to Sanya for a week. Sanya is a beautiful city in the south of Hainan. The weather was hot, but the sea wind made us feel comfortable.",
   "On the first day, we went to the beach. My little brother built a big sandcastle, and I swam in the clear blue sea. In the evening, we ate seafood at a local restaurant. The fish was so fresh that I ate three bowls of rice.",
@@ -334,7 +336,7 @@ const READING=[
      {q:"What is the writer's opinion?",opts:["Robots will replace people completely.","Robots will make life easier but won't replace people.","Robots are useless."],a:1,tip:"最后一段 In my opinion 后面就是作者观点。"},
      {t:"cut",s:"Some restaurants even have robots that bring food to the tables.",cuts:[5],tip:"在 that 前切开：有些餐馆甚至有给餐桌送菜的机器人。"}]}
 ];
-const WRITING=[
+const M_WRITING=[
  {id:"w1",title:"My Favorite Festival",zh:"我最喜欢的节日",
   task:"用 80–100 词介绍你最喜欢的节日：在什么时候、人们做什么、你为什么喜欢它。",
   plan:["开头：我最喜欢的节日是什么、在什么时候","中间：节前做什么、当天做什么、吃什么（用一般现在时）","结尾：为什么喜欢它"],
@@ -351,7 +353,169 @@ const WRITING=[
   useful:[["Last weekend was busy but meaningful.","上个周末忙碌但有意义。"],["On Saturday morning, I ...","周六上午，我……"],["In the afternoon, ...","下午，……"],["I was tired, but I felt very happy.","我很累，但很开心。"]],
   model:"Last weekend was busy but meaningful. On Saturday morning, I finished my homework and then helped my mother clean the house. In the afternoon, I went to the library with my classmates and read some interesting books. On Sunday, my family went to Holiday Beach in Haikou. We walked along the beach and flew kites. In the evening, I practiced the piano for an hour. I was tired, but I felt very happy. I hope every weekend can be like this."}
 ];
-const CHECKLIST=["时态对吗？（写过去的事用过去式）","主语是 he / she / it 时，动词加 s 了吗？","每句话第一个字母大写、末尾有句号了吗？","用了 First / Second / Besides 这类连接词吗？","有没有至少一个从句（because / when / if）？"];
+const M_CHECK=["时态对吗？（写过去的事用过去式）","主语是 he / she / it 时，动词加 s 了吗？","每句话第一个字母大写、末尾有句号了吗？","用了 First / Second / Besides 这类连接词吗？","有没有至少一个从句（because / when / if）？"];
+
+/* ======================= 高中：语法 · 阅读 · 写作 ======================= */
+const H_VOCAB=[
+ {id:"hv1",title:"学习与成长",words:[["academic","学术的"],["curriculum","课程"],["motivation","动力"],["approach","方法"],["concentrate","集中注意力"],["efficient","高效的"],["persist","坚持"],["potential","潜力"],["achievement","成就"],["challenge","挑战"]]},
+ {id:"hv2",title:"科技与创新",words:[["artificial","人工的"],["intelligence","智能"],["technology","技术"],["innovation","创新"],["digital","数字的"],["device","设备"],["data","数据"],["access","获取；使用权"],["convenient","方便的"],["privacy","隐私"]]},
+ {id:"hv3",title:"环境与可持续",words:[["sustainable","可持续的"],["climate","气候"],["emission","排放"],["renewable","可再生的"],["species","物种"],["ecosystem","生态系统"],["consume","消耗"],["conserve","保护；节约"],["disaster","灾难"],["awareness","意识"]]},
+ {id:"hv4",title:"文化与交流",words:[["heritage","遗产"],["tradition","传统"],["diversity","多样性"],["communicate","交流"],["exchange","交换；交流"],["identity","身份"],["influence","影响"],["respect","尊重"],["ancient","古代的"],["preserve","保存"]]},
+ {id:"hv5",title:"健康与心理",words:[["mental","心理的"],["pressure","压力"],["anxiety","焦虑"],["balance","平衡"],["cope","应对"],["positive","积极的"],["recover","恢复"],["symptom","症状"],["physical","身体的"],["mood","情绪"]]},
+ {id:"hv6",title:"社会与责任",words:[["responsibility","责任"],["volunteer","志愿者"],["community","社区"],["contribute","贡献"],["donate","捐赠"],["equal","平等的"],["benefit","好处"],["citizen","公民"],["effort","努力"],["impact","影响"]]},
+ {id:"hv7",title:"旅行与自然",words:[["adventure","冒险"],["destination","目的地"],["explore","探索"],["landscape","风景"],["accommodation","住宿"],["schedule","日程"],["tropical","热带的"],["coast","海岸"],["wildlife","野生动物"],["experience","经历"]]},
+ {id:"hv8",title:"写作高频词",words:[["furthermore","此外"],["moreover","而且"],["therefore","因此"],["however","然而"],["consequently","结果"],["nevertheless","尽管如此"],["eventually","最终"],["significant","重大的"],["essential","必要的"],["obvious","明显的"]]}
+];
+const H_GRAMMAR=[
+ {id:"hg1",title:"定语从句（一）",sub:"who · which · that · whose",
+  rule:"定语从句放在名词后面，修饰这个名词。先行词是人用 who / whom / that，是物用 which / that，表示「谁的」用 whose。介词放在关系词前面时，只能用 which（物）或 whom（人）。先行词被最高级、序数词、all、only 修饰时，只能用 that。",
+  ex:[["The girl who is singing is my sister.","正在唱歌的女孩是我妹妹。"],["This is the book which I bought yesterday.","这是我昨天买的书。"],["I have a friend whose father is a doctor.","我有个朋友，他爸爸是医生。"],["This is the best film that I have ever seen.","这是我看过最好的电影。"]],
+  q:[{q:"The man ___ lives next door is a teacher.",opts:["who","which","whose"],a:0,tip:"先行词 the man 是人，在从句里做主语，用 who。"},
+     {q:"This is the most beautiful beach ___ I have ever visited.",opts:["that","which","where"],a:0,tip:"先行词被最高级修饰，只能用 that；visited 缺宾语，不能用 where。"},
+     {q:"I have a friend ___ mother works in a hospital.",opts:["who","whose","which"],a:1,tip:"朋友的妈妈，表示所属用 whose。"},
+     {q:"The house in ___ he lived ten years ago has been pulled down.",opts:["which","that","where"],a:0,tip:"介词 in 后面只能用 which。"},
+     {q:"All ___ you need is a good rest.",opts:["that","which","what"],a:0,tip:"先行词是 all，只能用 that。"},
+     {q:"Hainan is the place ___ I spent my childhood.",opts:["where","which","that"],a:0,tip:"从句 I spent my childhood 主宾齐全，缺地点状语，用 where。"}]},
+ {id:"hg2",title:"定语从句（二）",sub:"where / when / why 还是 which",
+  rule:"先行词是地点、时间、原因时，看从句缺什么：缺状语用 where / when / why；缺主语或宾语用 which / that。非限制性定语从句用逗号隔开，which 可以指代前面整句话，不能用 that。",
+  ex:[["This is the town where I grew up.","这是我长大的小镇。"],["This is the town which I visited last year.","这是我去年参观过的小镇。"],["I still remember the day when we first met.","我还记得我们第一次见面的那天。"],["He passed the exam, which made his parents happy.","他通过了考试，这让他父母很高兴。"]],
+  q:[{q:"I will never forget the day ___ I first came to Haikou.",opts:["when","which","where"],a:0,tip:"从句完整，缺时间状语，用 when。"},
+     {q:"This is the factory ___ we visited last week.",opts:["which","where","when"],a:0,tip:"visited 缺宾语，用 which。"},
+     {q:"This is the factory ___ my father works.",opts:["which","where","when"],a:1,tip:"works 不需要宾语，缺地点状语，用 where。"},
+     {q:"He failed the exam, ___ surprised everyone.",opts:["which","that","it"],a:0,tip:"逗号后指代前面整句话，用 which。"},
+     {q:"Is this the reason ___ he gave for being late?",opts:["why","that","what"],a:1,tip:"gave 缺宾语，用 that / which，不能用 why。"},
+     {q:"Do you know the reason ___ he was late?",opts:["why","which","what"],a:0,tip:"从句完整，缺原因状语，用 why。"}]},
+ {id:"hg3",title:"名词性从句",sub:"what 还是 that",
+  rule:"一个句子当名词用，可以做主语、宾语、表语或同位语。what 在从句里要做成分（相当于 the thing that）；that 不做成分，只起连接作用。同位语从句解释前面名词的内容：the news / fact / idea that ...。放在句首表示「是否」只能用 whether，不能用 if。",
+  ex:[["What he said is true.","他说的是真的。"],["The problem is that we don't have enough time.","问题是我们时间不够。"],["The news that our team won made us excited.","我们队赢了的消息让我们很兴奋。"],["Whether he will come is still unknown.","他会不会来还不知道。"]],
+  q:[{q:"___ he said at the meeting surprised everyone.",opts:["What","That","Which"],a:0,tip:"said 缺宾语，what 在从句里做宾语。"},
+     {q:"___ she will come or not doesn't matter.",opts:["Whether","If","That"],a:0,tip:"放在句首表示是否，只能用 whether。"},
+     {q:"The fact ___ he is honest is known to all.",opts:["that","which","what"],a:0,tip:"同位语从句解释 fact 的内容，从句完整，用 that。"},
+     {q:"This is ___ I want to tell you.",opts:["what","that","which"],a:0,tip:"tell you 缺直接宾语，用 what。"},
+     {q:"The reason is ___ he missed the bus.",opts:["that","because","why"],a:0,tip:"The reason is that ... 是固定搭配，不用 because。"},
+     {q:"I have no idea ___ he will arrive.",opts:["when","that","what"],a:0,tip:"不知道他什么时候到，从句缺时间，用 when。"}]},
+ {id:"hg4",title:"非谓语动词（一）",sub:"doing · done · to do",
+  rule:"句子已经有谓语动词时，其他动词要用非谓语形式。和主语是主动关系或正在进行用 doing；被动或已完成用 done；表示目的或将要发生用 to do。非谓语的逻辑主语就是句子的主语。",
+  ex:[["Seeing the photo, she thought of her childhood.","看到这张照片，她想起了童年。"],["Built in 1935, the bridge is still in use.","这座桥建于 1935 年，现在仍在使用。"],["The boy standing there is my cousin.","站在那里的男孩是我表弟。"],["She got up early to catch the first bus.","她早起去赶第一班公交。"]],
+  q:[{q:"___ from the top of the hill, the city looks beautiful.",opts:["Seen","Seeing","To see"],a:0,tip:"城市是「被看」的，用 done。"},
+     {q:"___ the news, she burst into tears.",opts:["Hearing","Heard","To hear"],a:0,tip:"她主动听到消息，用 doing。"},
+     {q:"The language ___ in Brazil is Portuguese.",opts:["spoken","speaking","to speak"],a:0,tip:"语言是「被说」的，用 done。"},
+     {q:"The girl ___ under the tree is my classmate.",opts:["sitting","sat","to sit"],a:0,tip:"女孩正坐着，主动、进行，用 doing。"},
+     {q:"He works hard ___ his dream.",opts:["to achieve","achieving","achieved"],a:0,tip:"努力的目的是实现梦想，用 to do。"},
+     {q:"___ in the 1950s, the hospital is one of the oldest in the city.",opts:["Built","Building","To build"],a:0,tip:"医院是「被建」的，用 done。"}]},
+ {id:"hg5",title:"非谓语动词（二）",sub:"remember to do / doing · have sth done · with 结构",
+  rule:"remember / forget / regret + to do 是「要去做」，+ doing 是「做过了」。have / get sth done 表示让别人做某事。see / hear sb do 看到全过程，see / hear sb doing 看到正在做。with + 宾语 + doing / done / to do：主动用 doing，被动用 done，将要发生用 to do。",
+  ex:[["Remember to lock the door.","记得锁门。"],["I remember locking the door.","我记得锁过门了。"],["I had my hair cut yesterday.","我昨天理发了。"],["With the work done, he went home happily.","工作做完了，他高兴地回了家。"]],
+  q:[{q:"Don't forget ___ the lights when you leave.",opts:["to turn off","turning off","turned off"],a:0,tip:"离开时要去关灯，还没做，用 to do。"},
+     {q:"I regret ___ so rude to her yesterday.",opts:["being","to be","been"],a:0,tip:"后悔昨天做过的事，用 doing。"},
+     {q:"I had my bike ___ yesterday.",opts:["repaired","repair","repairing"],a:0,tip:"自行车被修，have sth done。"},
+     {q:"With the homework ___, he went out to play.",opts:["finished","finishing","to finish"],a:0,tip:"作业被做完，用 done。"},
+     {q:"I saw him ___ the street just now.",opts:["crossing","crossed","to cross"],a:0,tip:"看到他正在过马路，用 doing。"},
+     {q:"With a lot of problems ___, the meeting will last long.",opts:["to discuss","discussed","discussing"],a:0,tip:"问题将要被讨论，with + 宾语 + to do。"}]},
+ {id:"hg6",title:"虚拟语气",sub:"if I were you · I wish",
+  rule:"和现在事实相反：if 从句用过去式（be 一律用 were），主句用 would / could + 动词原形。和过去事实相反：if 从句用 had done，主句用 would have done。wish 后面：现在的愿望用过去式，过去的遗憾用 had done。",
+  ex:[["If I were you, I would accept the offer.","如果我是你，我会接受。"],["If I had studied harder, I would have passed the exam.","如果当初我更努力，考试就能过了。"],["I wish I could fly.","我希望我会飞。"],["I wish I had listened to my teacher.","要是我当初听老师的话就好了。"]],
+  q:[{q:"If I ___ you, I would take the job.",opts:["were","am","had been"],a:0,tip:"和现在事实相反，be 用 were。"},
+     {q:"If he had left earlier, he ___ the train.",opts:["would have caught","would catch","caught"],a:0,tip:"和过去事实相反，主句用 would have done。"},
+     {q:"I wish I ___ more time to travel now.",opts:["had","have","will have"],a:0,tip:"现在的愿望，wish 后用过去式。"},
+     {q:"If I ___ a bird, I could fly to you.",opts:["were","am","will be"],a:0,tip:"不可能成真的假设，用 were。"},
+     {q:"She wishes she ___ harder last year.",opts:["had worked","worked","works"],a:0,tip:"对过去的遗憾，wish 后用 had done。"},
+     {q:"Without your help, I ___ the work yesterday.",opts:["couldn't have finished","couldn't finish","can't finish"],a:0,tip:"without 表示「要不是」，说的是昨天，用 couldn't have done。"}]},
+ {id:"hg7",title:"倒装句",sub:"Never have I ... · So do I",
+  rule:"never、hardly、seldom、little、not only 等否定词放在句首，句子要部分倒装：把助动词提到主语前面。only + 状语放句首也要部分倒装。so / neither + 助动词 + 主语表示「也」「也不」。here、there 放句首、谓语是 come、go 等时完全倒装：Here comes the bus。",
+  ex:[["Never have I seen such a beautiful sunset.","我从没见过这么美的日落。"],["Only in this way can we solve the problem.","只有这样我们才能解决问题。"],["—I like English. —So do I.","——我喜欢英语。——我也是。"],["Here comes the bus.","公交车来了。"]],
+  q:[{q:"Never ___ such a beautiful beach.",opts:["have I seen","I have seen","I saw"],a:0,tip:"never 在句首，助动词 have 提前。"},
+     {q:"Only then ___ how important health is.",opts:["did I realize","I realized","I did realize"],a:0,tip:"only + 状语在句首，部分倒装，借助 did。"},
+     {q:"—I can't swim. —___",opts:["Neither can I.","So can I.","Neither I can."],a:0,tip:"前面是否定，用 neither + 助动词 + 主语。"},
+     {q:"Not only ___ English well, but he also speaks French.",opts:["does he speak","he speaks","he does speak"],a:0,tip:"not only 在句首，前半句部分倒装。"},
+     {q:"Here ___ the bus!",opts:["comes","come","is coming"],a:0,tip:"here 在句首，完全倒装，主语 the bus 是单数。"},
+     {q:"Hardly ___ home when it began to rain.",opts:["had he got","he had got","did he got"],a:0,tip:"hardly ... when ...「一……就……」，hardly 在句首，部分倒装。"}]},
+ {id:"hg8",title:"强调句",sub:"It is / was ... that ...",
+  rule:"It is / was + 被强调的部分 + that / who + 句子其余部分。判断方法：去掉 It is / was 和 that，剩下的仍是完整句子，就是强调句。强调人时 that 可换成 who。not until 的强调句：It was not until ... that ...。",
+  ex:[["It was in Haikou that I met him.","我是在海口遇见他的。"],["It is you who are wrong.","错的是你。"],["It was not until midnight that he came back.","他直到半夜才回来。"]],
+  q:[{q:"It was in 2015 ___ my family moved to Haikou.",opts:["that","when","which"],a:0,tip:"去掉 It was ... that，句子仍完整，是强调句，用 that。"},
+     {q:"It was Tom ___ broke the window.",opts:["who","which","when"],a:0,tip:"强调人，可以用 who。"},
+     {q:"It was not until he got home ___ he found his phone was missing.",opts:["that","when","until"],a:0,tip:"固定句型 It was not until ... that ...。"},
+     {q:"It is the teacher's encouragement ___ makes me love English.",opts:["that","what","which"],a:0,tip:"强调主语，用 that。"},
+     {q:"Was it in the park ___ you lost your wallet?",opts:["that","where","which"],a:0,tip:"强调句的疑问形式，仍用 that。"},
+     {q:"It was because he was ill ___ he didn't come to school.",opts:["that","so","why"],a:0,tip:"强调原因状语，用 that。"}]},
+ {id:"hg9",title:"时态进阶",sub:"过去完成 · 完成进行 · 将来进行",
+  rule:"过去完成时 had done：发生在过去某个动作或时间之前，即「过去的过去」，常见 by the end of last ...、before、when。现在完成进行时 have been doing：从过去一直做到现在，还在继续。将来进行时 will be doing：将来某一刻正在做。将来完成时 will have done：到将来某时已经完成。",
+  ex:[["By the time we arrived, the film had already started.","我们到的时候，电影已经开始了。"],["I have been waiting for you for an hour.","我已经等你一个小时了。"],["This time tomorrow, I will be flying to Beijing.","明天这个时候，我正在飞往北京。"]],
+  q:[{q:"By the end of last term, we ___ 2000 English words.",opts:["had learned","have learned","learned"],a:0,tip:"by the end of last term，到过去某时为止，用过去完成时。"},
+     {q:"When I got to the station, the train ___.",opts:["had left","has left","leaves"],a:0,tip:"火车开走在我到之前，过去的过去。"},
+     {q:"It ___ for three days. I hope it stops soon.",opts:["has been raining","had rained","rains"],a:0,tip:"下了三天还在下，用现在完成进行时。"},
+     {q:"Don't call me at eight tonight. I ___ an online class then.",opts:["will be having","had","have had"],a:0,tip:"将来某一刻正在做，用将来进行时。"},
+     {q:"She said she ___ the film before.",opts:["had seen","has seen","sees"],a:0,tip:"said 是过去，看电影在说之前，用过去完成时。"},
+     {q:"By next year, they ___ the new bridge.",opts:["will have finished","had finished","finish"],a:0,tip:"by next year，到将来某时已完成，用将来完成时。"}]},
+ {id:"hg10",title:"主谓一致和 it 形式主语",sub:"is 还是 are",
+  rule:"主语后面跟 as well as、together with、with 时，谓语和前面的主语一致。either ... or、neither ... nor、not only ... but also 用就近原则。the number of + 名词，谓语用单数；a number of + 名词，谓语用复数。不定式做主语常用 it 代替：It is important for us to ...；It is said that ... 意思是「据说」。",
+  ex:[["The teacher, together with his students, is planting trees.","老师和他的学生们正在种树。"],["Neither you nor he is right.","你和他都不对。"],["A number of students are absent today.","今天很多学生缺席。"],["It is important for us to protect the environment.","保护环境对我们很重要。"]],
+  q:[{q:"The teacher, together with his students, ___ going to the museum.",opts:["is","are","be"],a:0,tip:"together with 不影响主语，谓语和 the teacher 一致。"},
+     {q:"Either you or I ___ going to clean the room.",opts:["am","are","is"],a:0,tip:"就近原则，靠近 I，用 am。"},
+     {q:"The number of students in our school ___ 2000.",opts:["is","are","were"],a:0,tip:"the number of ... 的主语是 number，用单数。"},
+     {q:"A number of tourists ___ to Hainan every winter.",opts:["come","comes","is coming"],a:0,tip:"a number of = many，谓语用复数。"},
+     {q:"___ is necessary for us to learn a foreign language.",opts:["It","That","This"],a:0,tip:"it 做形式主语，真正的主语是 to learn ...。"},
+     {q:"___ is said that the new airport will open next year.",opts:["It","That","What"],a:0,tip:"固定句型 It is said that ...（据说）。"}]}
+];
+const H_READING=[
+ {id:"hr1",title:"AI and Learning",zh:"人工智能与学习",p:[
+  "In recent years, more and more students have started using artificial intelligence (AI) tools to help them study. These tools can answer questions, explain difficult ideas and even correct essays within seconds. For many students, they are like a personal teacher who is available twenty-four hours a day.",
+  "However, not everyone is happy about this trend. Some teachers worry that students who depend too much on AI will stop thinking for themselves. “If a machine always gives you the answer, you lose the chance to struggle with a problem,” says a high school teacher. “But it is exactly through struggling that we really learn.”",
+  "Other educators hold a different view. They believe AI tools, when used properly, can make learning more efficient. For example, a student who is weak in grammar can practice with an AI tutor and get instant feedback, which a busy teacher may not be able to provide.",
+  "So what is the right way to use AI? Experts suggest that students should try to solve a problem on their own first and turn to AI only when they get stuck. They should also check the answers AI gives, because AI can make mistakes too. In short, AI should be a helper, not a replacement for our own brains."],
+  q:[{q:"What can AI learning tools do according to Paragraph 1?",opts:["Answer questions, explain ideas and correct essays.","Take exams for students.","Only translate words."],a:0,tip:"第一段第二句列出了三件事。"},
+     {q:"Why are some teachers worried?",opts:["Students may stop thinking for themselves.","AI tools are too expensive.","AI tools are always wrong."],a:0,tip:"worry that students ... will stop thinking for themselves。"},
+     {q:"The word 「instant」 in Paragraph 3 probably means ___.",opts:["immediate","expensive","careful"],a:0,tip:"AI 能马上给反馈，忙碌的老师做不到，所以是「立即的」。"},
+     {q:"What do experts suggest?",opts:["Try on your own first, and use AI only when stuck.","Never use AI.","Always ask AI first."],a:0,tip:"最后一段第二句。"},
+     {q:"What is the author's attitude toward AI tools?",opts:["Supportive but careful","Strongly against them","Not interested"],a:0,tip:"作者认为 AI 应是帮手而不是替代品：支持，但要谨慎。"},
+     {t:"cut",s:"Some teachers worry that students who depend too much on AI will stop thinking for themselves.",cuts:[3,5,11],tip:"三刀：that 后是担心的内容；who 补充说明 students；will 前从句结束，回到主干 students will stop thinking。"}]},
+ {id:"hr2",title:"Saving the Hainan Gibbon",zh:"拯救海南长臂猿",p:[
+  "The Hainan gibbon is one of the rarest apes in the world. It lives only in the tropical rainforest of Hainan Island. With long arms and a loud, beautiful song, it swings from tree to tree and almost never comes down to the ground.",
+  "In the past, the gibbons lived across much of the island. However, as forests were cut down for farmland and people hunted them, their number dropped sharply. By around 1980, only about ten were left, all living in a small area of Bawangling.",
+  "Since then, great efforts have been made to protect them. The forest where they live has become part of a national park. Rangers walk through the mountains every day to record the gibbons' songs and movements. Local villagers, who once cut trees for a living, now plant trees to connect broken areas of the forest, so that the gibbons can move more freely and find new homes.",
+  "Thanks to this hard work, the number of Hainan gibbons has slowly risen to more than thirty. The road ahead is still long, but the story shows that when people work together, even a species on the edge of disappearing can be given a second chance."],
+  q:[{q:"Where do Hainan gibbons live?",opts:["Only in the tropical rainforest of Hainan","All over southern China","In zoos around the world"],a:0,tip:"It lives only in the tropical rainforest of Hainan Island。"},
+     {q:"Why did the number of gibbons drop?",opts:["Forests were cut down and people hunted them.","They caught a disease.","They moved to other islands."],a:0,tip:"第二段：forests were cut down ... people hunted them。"},
+     {q:"Why do the villagers plant trees?",opts:["To connect the forest so the gibbons can move freely.","To sell the wood.","To build new farms."],a:0,tip:"to connect broken areas of the forest, so that ...。"},
+     {q:"What does 「on the edge of disappearing」 mean?",opts:["about to die out","growing quickly","living near the sea"],a:0,tip:"on the edge of 在……边缘，disappearing 消失：快要灭绝。"},
+     {q:"What is the passage mainly about?",opts:["How people helped save a rare animal","How to plant trees","Why gibbons sing"],a:0,tip:"全文讲长臂猿数量下降，以及人们如何保护它们。"},
+     {t:"cut",s:"Local villagers, who once cut trees for a living, now plant trees to connect broken areas of the forest.",cuts:[2,9,12],tip:"三刀：who 引出插入的定语从句；now 前回到主干 villagers now plant trees；to 表示目的。"}]},
+ {id:"hr3",title:"Learning from Failure",zh:"从失败中学习",p:[
+  "When Li Hua failed the school basketball team's tryout in Grade 10, he was so upset that he wanted to give up the sport completely. “I'm just not good enough,” he told his father.",
+  "His father did not say much. Instead, he took out an old notebook. In it were dozens of rejection letters that he had received when he was looking for his first job. “Every one of these taught me something,” he said. “Failure is not the opposite of success. It is part of it.”",
+  "Li Hua thought about these words for a long time. The next day, he asked the coach what he needed to improve. The coach told him that his skills were fine, but he was not strong enough and lacked stamina. So Li Hua made a plan: he ran three kilometers every morning and practiced shooting for an hour after school.",
+  "A year later, he tried out again. This time, he not only made the team but also became one of its key players. Looking back, Li Hua says the failure was the best thing that ever happened to him. “It showed me where I was weak, and it made me work harder than ever before.”"],
+  q:[{q:"How did Li Hua feel after failing the tryout?",opts:["Upset","Excited","Relaxed"],a:0,tip:"he was so upset that ...。"},
+     {q:"Why did his father show him the notebook?",opts:["To show that failure is part of success.","To ask him to find a job.","To teach him to write letters."],a:0,tip:"Failure is not the opposite of success. It is part of it。"},
+     {q:"What did the coach say Li Hua needed to improve?",opts:["His strength and stamina","His shooting skills","His attitude"],a:0,tip:"skills were fine, but he was not strong enough and lacked stamina。"},
+     {q:"What does 「stamina」 probably mean?",opts:["耐力","技巧","勇气"],a:0,tip:"他靠每天跑步来改进，所以是耐力。"},
+     {q:"Which is the best title?",opts:["Turning Failure into Success","How to Play Basketball","A Strict Coach"],a:0,tip:"故事讲他把失败变成了成功。"},
+     {t:"cut",s:"In it were dozens of rejection letters that he had received when he was looking for his first job.",cuts:[7,11],tip:"两刀：that 补充说明 letters；when 说明时间。开头是倒装：In it were ... = Dozens of letters were in it。"}]}
+];
+const H_WRITING=[
+ {id:"hw1",title:"Invitation Letter",zh:"应用文：邀请信",
+  task:"假设你是李华，邀请外国交换生 Chris 参加学校下周五的英语文化节。内容包括时间地点、活动内容、为什么邀请他。词数 80 左右。",
+  plan:["开头：说明写信目的（邀请）","中间：时间地点、有哪些活动、希望他做什么","结尾：期待他来，请他回复"],
+  useful:[["I'm writing to invite you to ...","我写信是想邀请你参加……"],["It will be held on ... from ... to ...","它将在……举行"],["There will be a variety of activities, such as ...","会有各种活动，比如……"],["It would be great if you could come.","如果你能来就太好了。"],["I'm looking forward to your reply.","期待你的回复。"]],
+  model:"Dear Chris,\nI'm writing to invite you to our school's English Culture Festival, which will be held on the playground next Friday afternoon, from 2 to 5 p.m.\nThere will be a variety of activities, such as English speech contests, drama shows and a food fair where you can taste local Hainan snacks like coconut rice. As an exchange student, you could also share some stories about your hometown, which I'm sure everyone would find interesting.\nIt would be great if you could come. Please let me know by Wednesday.\nYours,\nLi Hua"},
+ {id:"hw2",title:"Letter of Advice",zh:"应用文：建议信",
+  task:"你的朋友 Tom 来信说，临近考试压力很大。请给他回信提出建议。词数 80 左右。",
+  plan:["开头：表示理解他的心情","中间：用 First / Second / Last but not least 提两到三条建议","结尾：希望有帮助，祝他好运"],
+  useful:[["I'm sorry to hear that ...","听说……我很难过。"],["Here are some suggestions that might help.","这里有几条建议，也许有帮助。"],["Last but not least, ...","最后但同样重要的是……"],["I hope you will find these suggestions useful.","希望这些建议对你有用。"]],
+  model:"Dear Tom,\nI'm sorry to hear that you are feeling stressed about the coming exams. Here are some suggestions that might help.\nFirst, make a realistic study plan and break big tasks into small ones. Finishing each small task will give you a sense of achievement. Second, don't forget to take regular breaks. A short walk or some exercise can help you relax and concentrate better. Last but not least, talk to your friends or family when you feel anxious. Sharing your feelings can take a weight off your mind.\nI hope you will find these suggestions useful. Good luck with your exams!\nYours,\nLi Hua"},
+ {id:"hw3",title:"Continuation Writing",zh:"读后续写",
+  task:"阅读下面的短文，续写两段，每段约 75 词。\n第一段开头：Lily decided to help the dog.\n第二段开头：A week later, Lily saw a notice on the wall.\n\n原文：Lily was walking home from school on a rainy afternoon when she noticed a small dog shaking under a bus stop. It had no collar and looked very hungry. Lily had only ten yuan, which she had saved to buy a new notebook. She hesitated for a moment.",
+  plan:["先读懂原文：人物、困难、情绪（犹豫）","第一段：她怎么帮狗，写动作和心情的变化","第二段：告示上写了什么、结局如何，最后一句点出主题","多用动作描写和非谓语，比如 Squatting down, she ..."],
+  useful:[["Squatting down, she gently held out the food.","她蹲下来，轻轻地把食物递过去。"],["Tears filled his eyes.","他热泪盈眶。"],["He thanked her again and again.","他一再向她道谢。"],["... she said with a smile.","……她微笑着说。"]],
+  model:"Lily decided to help the dog. She ran into a nearby shop and spent her ten yuan on some bread and a bottle of water. Squatting down, she gently held out the food. The dog looked at her nervously at first, but soon it began to eat, wagging its tail. Lily wrapped the shivering dog in her raincoat and carried it home. Her mother frowned at first, but seeing Lily's pleading eyes, she agreed to let the dog stay until they found its owner.\nA week later, Lily saw a notice on the wall. On it was a photo of the dog she had saved! An old man had been looking for his lost dog for days. Lily called the number at once. That evening, when the old man saw his dog, tears filled his eyes. He thanked Lily again and again and offered her a reward, but she politely refused. “Seeing you two together again is the best reward,” she said with a smile."}
+];
+const H_CHECK=["时态和主谓一致都对吗？","用了至少两种高级句式吗？（定语从句、非谓语、倒装、强调句）","用了 First / Besides / However / Therefore 这类连接词吗？","应用文格式完整吗？（称呼、正文、结尾、署名）","字数够吗？有没有拼写错误？"];
+
+const DATA={g8:{v:M_VOCAB,g:M_GRAMMAR,r:M_READING,w:M_WRITING,c:M_CHECK},g12:{v:H_VOCAB,g:H_GRAMMAR,r:H_READING,w:H_WRITING,c:H_CHECK}};
+let VOCAB=M_VOCAB,GRAMMAR=M_GRAMMAR,READING=M_READING,WRITING=M_WRITING,CHECKLIST=M_CHECK;
+function setData(){const d=DATA[who];if(d){VOCAB=d.v;GRAMMAR=d.g;READING=d.r;WRITING=d.w;CHECKLIST=d.c}}
+const NAMES={g4:"小学",g8:"初中",g12:"高中"};
 
 /* ======================= 存储 ======================= */
 const INTERVAL=[0,1,2,4,7,15,30];
@@ -360,8 +524,8 @@ function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return today(d)}
 function weekKey(){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return today(d)}
 function blank(){return {stars:{},days:{},words:{},done:{},wrong:{},writes:{}}}
 let who=null, S=blank();
-function load(){try{who=localStorage.getItem("kids-who")}catch(e){} if(who)loadS()}
-function loadS(){S=blank();try{const s=JSON.parse(localStorage.getItem("kids-"+who)||"null");if(s)S=Object.assign(blank(),s)}catch(e){}}
+function load(){try{who=localStorage.getItem("kids-who")}catch(e){} if(who&&!NAMES[who])who=null; if(who)loadS()}
+function loadS(){S=blank();try{const s=JSON.parse(localStorage.getItem("kids-"+who)||"null");if(s)S=Object.assign(blank(),s)}catch(e){}setData()}
 function save(){try{localStorage.setItem("kids-"+who,JSON.stringify(S))}catch(e){}}
 function mark(k){const d=today();S.days[d]=Object.assign({},S.days[d],{[k]:true});save()}
 function streak(){let n=0;const d=new Date();if(!S.days[today(d)])d.setDate(d.getDate()-1);while(S.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -391,16 +555,17 @@ function go(v){view=v;render();window.scrollTo(0,0)}
 function render(){
   document.body.className=who||"";
   whoBtn.hidden=!who;
-  if(who)whoBtn.textContent=(who==="g4"?"四年级":"初二")+" · 切换";
+  if(who)whoBtn.textContent=NAMES[who]+" · 切换";
   if(!who)return renderPick();
   ({home:who==="g4"?homeG4:homeG8,quiz:renderQuiz,learn:renderLearn,words:renderVocab,grammar:renderGrammarList,reading:renderReadingList,writing:renderWritingList,wrong:renderWrong,rule:renderRule,passage:renderPassage,write:renderWrite,review:renderReview})[view]();
 }
 whoBtn.onclick=()=>{who=null;try{localStorage.removeItem("kids-who")}catch(e){}go("home")};
 function renderPick(){
-  main.innerHTML=`<section class="card"><h2>谁来学英语？</h2><p class="muted" style="margin:0">选一下，两个人的进度分开保存。以后打开会直接进入。</p></section>
-  <div class="pick2">
-    <button class="pickme g4" data-w="g4"><span class="big">🐚</span><b>小学四年级</b><span class="muted small">拼读闯关：看图、听音、拼单词，每关拿星星</span></button>
-    <button class="pickme g8" data-w="g8"><span class="big">📘</span><b>初中二年级</b><span class="muted small">单词复习、语法、阅读、写作，配错题本</span></button>
+  main.innerHTML=`<section class="card"><h2>谁来学英语？</h2><p class="muted" style="margin:0">选一下，每个阶段的进度分开保存。以后打开会直接进入，右上角可以切换。</p></section>
+  <div class="pick3">
+    <button class="pickme g4" data-w="g4"><span class="big">🐚</span><b>小学</b><span class="muted small">拼读闯关：看图、听音、拼单词，每关拿星星</span></button>
+    <button class="pickme g8" data-w="g8"><span class="big">📘</span><b>初中</b><span class="muted small">单词、语法、阅读、写作，做错的题进错题本</span></button>
+    <button class="pickme g12" data-w="g12"><span class="big">🎓</span><b>高中</b><span class="muted small">从句、非谓语、长篇阅读、应用文和读后续写</span></button>
   </div>
   <section class="card"><span class="label">给家长</span><p class="small" style="margin:0">发音由手机自动朗读，家长不用会英语。你只要每天看一眼孩子有没有完成今天的任务，完成了就夸一句。坚持比学多少更重要。</p></section>`;
   main.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{who=b.dataset.w;try{localStorage.setItem("kids-who",who)}catch(e){}loadS();go("home")});
@@ -410,7 +575,7 @@ function bindBack(to){const b=document.getElementById("back");if(b)b.onclick=()=
 function taskRow(key,title,desc,auto){const d=S.days[today()]||{};return `<li><button class="tick ${d[key]?"on":""}" ${auto?"disabled":""} data-task="${key}" aria-label="完成 ${esc(title)}">✓</button><div class="t"><b>${title}</b><br><span class="muted small">${desc}</span></div></li>`}
 function bindTasks(){main.querySelectorAll("[data-task]:not([disabled])").forEach(b=>b.onclick=()=>{const d=S.days[today()]||{};const k=b.dataset.task;S.days[today()]=Object.assign({},d,{[k]:!d[k]});save();render()})}
 
-/* ---------- 四年级首页 ---------- */
+/* ---------- 小学首页 ---------- */
 const G4L=G4.flatMap(w=>w.levels);
 function starsOf(id){return S.stars[id]||0}
 function starStr(n){return "★".repeat(n)+`<i>${"★".repeat(3-n)}</i>`}
@@ -477,14 +642,14 @@ function buildG4Quiz(l){
   return qs.slice(0,6);
 }
 
-/* ---------- 初二首页 ---------- */
+/* ---------- 初中 / 高中首页 ---------- */
 function dueWords(){const t=today();return Object.keys(S.words).filter(w=>S.words[w].due<=t)}
 function homeG8(){
   const due=dueWords().length, wrongN=Object.keys(S.wrong).length, wk=weekKey(), wrote=Object.values(S.writes).some(d=>d>=wk);
   const gNext=GRAMMAR.find(g=>!S.done[g.id]), rNext=READING.find(r=>!S.done[r.id]);
   main.innerHTML=`
   <section class="stats"><div class="stat sun"><b>${streak()}</b><span>连续天数</span></div><div class="stat"><b>${Object.keys(S.words).length}</b><span>已学单词</span></div><div class="stat"><b>${wrongN}</b><span>错题待重做</span></div></section>
-  <section class="card"><h2>今天的任务 · 约 30 分钟</h2><ul class="checks">
+  <section class="card"><h2>今天的任务 · 约 ${who==="g12"?40:30} 分钟</h2><ul class="checks">
    ${taskRow("words","单词 10 分钟",due?`有 ${due} 个单词今天该复习`:(Object.keys(S.words).length?"今天没有要复习的，可以学一组新词":"先学第一组单词"),true)}
    ${taskRow("grammar","语法 10 分钟",gNext?`下一课：${esc(gNext.title)}`:"语法课都学完了，去错题本巩固",true)}
    ${taskRow("reading","阅读 15 分钟",rNext?`下一篇：${esc(rNext.title)}`:"阅读都做完了，可以重读一遍",true)}
@@ -559,7 +724,7 @@ function renderWritingList(){
 }
 function renderWrite(){
   const w=CUR;
-  main.innerHTML=`${back("写作")}<section class="card"><span class="label">题目</span><h2 class="en">${esc(w.title)}</h2><p style="margin:0">${esc(w.task)}</p></section>
+  main.innerHTML=`${back("写作")}<section class="card"><span class="label">题目</span><h2 class="en">${esc(w.title)}</h2><p style="margin:0;white-space:pre-line">${esc(w.task)}</p></section>
   <section class="card"><span class="label">怎么写</span><ul class="checks">${w.plan.map((p,i)=>`<li><span class="tick on">${i+1}</span><span class="t">${esc(p)}</span></li>`).join("")}</ul></section>
   <section class="card"><span class="label">好用的句子</span>${w.useful.map(e=>`<div class="ex">${sayBtn(e[0])}<div class="tx"><span class="en">${esc(e[0])}</span><span class="zh">${esc(e[1])}</span></div></div>`).join("")}</section>
   <section class="card"><div class="spread"><span class="label">范文</span>${sayBtn(w.model)}</div><div class="model">${esc(w.model)}</div></section>
@@ -655,7 +820,7 @@ function bindQ(q){
 function fb(ok,q,extra){
   Q.answered=true;
   if(!ok)Q.wrong++;
-  if(who==="g8"&&q.key){
+  if(who!=="g4"&&q.key){
     if(!ok)S.wrong[q.key]=(S.wrong[q.key]||0)+1;
     else if(Q.opt.redo)delete S.wrong[q.key];
     save();
