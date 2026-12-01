@@ -1,0 +1,613 @@
+<title>工作英语每日练</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one calm column, like a pocket notebook; English always set in Lexend (a face designed to ease reading strain), Chinese in the system face. */
+:root{
+  --bg:#f3f6f4; --surface:#ffffff; --ink:#17231f; --muted:#5a6a64; --line:#d9e3de;
+  --accent:#2c6a59; --accent-ink:#ffffff; --accent-soft:#e0eee8;
+  --gold:#c98a1f; --gold-soft:#fbf0db; --good:#2a7a4c; --good-soft:#e1f2e7; --bad:#b0473a; --bad-soft:#f8e5e2;
+  --en:"Lexend",ui-sans-serif,"Segoe UI",Arial,sans-serif;
+  --zh:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --surface:#18211e; --ink:#e5eee9; --muted:#9aaca4; --line:#2a3833;
+  --accent:#6cc3a6; --accent-ink:#0d1a15; --accent-soft:#1c302a;
+  --gold:#f0b85a; --gold-soft:#2e2615; --good:#72d19b; --good-soft:#18301f; --bad:#f08d7e; --bad-soft:#36201c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --surface:#18211e; --ink:#e5eee9; --muted:#9aaca4; --line:#2a3833;
+  --accent:#6cc3a6; --accent-ink:#0d1a15; --accent-soft:#1c302a;
+  --gold:#f0b85a; --gold-soft:#2e2615; --good:#72d19b; --good-soft:#18301f; --bad:#f08d7e; --bad-soft:#36201c; color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--zh);font-size:16px;line-height:1.65}
+*{box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:14px 8px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.02em}
+.brand small{color:var(--muted);font-size:12.5px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+nav button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:9px;cursor:pointer}
+nav button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+button:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{margin:0;font-size:17px;text-wrap:balance}
+.card h3{margin:0;font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.label{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.en{font-family:var(--en);letter-spacing:.01em}
+.mono{font-family:var(--mono);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:11px;padding:12px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:46px}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.say{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);cursor:pointer;padding:0}
+.say svg{width:17px;height:17px}
+.say.slow{width:auto;padding:0 10px;border-radius:17px;font-size:12px;font-weight:600;gap:4px}
+.hero{background:var(--accent);color:var(--accent-ink);border:0}
+.hero .muted{color:inherit;opacity:.82}
+.hero .btn{background:var(--accent-ink);color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.stat b{font-family:var(--en);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.gold b{color:var(--gold)}
+.checks{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-size:13px;color:transparent}
+.tick.on{background:var(--good);border-color:var(--good);color:var(--surface)}
+.stage{display:flex;flex-direction:column;gap:8px}
+.stage-head{display:flex;flex-direction:column;gap:2px;padding:4px 2px}
+.stage-head h2{margin:0;font-size:16px}
+.unit{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.unit .no{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:var(--en);font-weight:600;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
+.unit.done .no{background:var(--good);color:var(--surface)}
+.unit .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.unit .t b{font-size:15.5px}
+.unit .t span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex:none;font-size:12px;padding:2px 9px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+.words{display:flex;flex-direction:column;gap:0}
+.word{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.word:first-child{border-top:0;padding-top:2px}
+.word .w{font-family:var(--en);font-size:21px;font-weight:500}
+.word .z{font-size:15px}
+.word .chunks{font-family:var(--en);color:var(--muted);font-size:13.5px;letter-spacing:.06em}
+.word .ex{grid-column:2;font-size:14px;color:var(--muted)}
+.word .ex .en{color:var(--ink)}
+.point{border-left:3px solid var(--accent);padding:2px 0 2px 12px;display:flex;flex-direction:column;gap:6px}
+.sent{display:flex;gap:10px;align-items:flex-start}
+.sent .tx{display:flex;flex-direction:column;min-width:0}
+.sent .tx .en{font-size:17px}
+.sent .tx .zh{font-size:14px;color:var(--muted)}
+.skel{overflow-x:auto}
+.skel table{border-collapse:collapse;width:100%;min-width:300px}
+.skel th,.skel td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.skel th{background:var(--accent-soft);color:var(--accent);font-size:13px}
+.skel td.en{font-size:16px}
+.q{font-size:17px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 14px;border-radius:11px;cursor:pointer;font-size:16px}
+.opt.en{font-family:var(--en);font-size:18px}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.tray{min-height:58px;border:1.5px dashed var(--line);border-radius:11px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--en);font-size:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:10px;cursor:pointer}
+.chip.used{visibility:hidden}
+.cutline{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-family:var(--en);font-size:18px}
+.cutline .chip{padding:6px 10px}
+.cutline .chip.slash{border-color:var(--accent)}
+.cutline .chip.slash::before{content:"/ ";color:var(--accent);font-weight:600}
+.cutline .chip.good::before{color:var(--good)}
+.cutline .chip.miss{border-color:var(--bad);border-style:dashed}
+.fb{border-radius:11px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:var(--good-soft);color:var(--good)}
+.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb .why{color:var(--ink)}
+.flash{min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.flash .big{font-family:var(--en);font-size:34px;font-weight:500}
+.flash .zh{font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phase{display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.phase .wk{font-family:var(--en);font-size:13px;color:var(--accent);font-weight:600;padding-top:3px;white-space:nowrap}
+.fix{display:grid;grid-template-columns:1fr;gap:8px}
+.fix div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
+.fix s{color:var(--muted)}
+.sync{font-size:12.5px;color:var(--muted);text-align:center;padding-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+@media (max-width:600px){
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:8;border-radius:0;border-width:1px 0 0;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  nav button{padding:11px 4px;font-size:16px}
+  .wrap{padding-block:0 110px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>工作英语每日练</h1><small id="streakTop"></small></div>
+    <nav id="nav">
+      <button data-v="today" aria-current="true">今天</button>
+      <button data-v="units">课程</button>
+      <button data-v="words">单词</button>
+      <button data-v="plan">计划</button>
+    </nav>
+  </header>
+  <main id="main"></main>
+  <div class="sync" id="sync">进度保存在本设备</div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------------- 课程内容 ---------------- */
+const STAGES=[
+ {n:1,title:"第一阶段 · 不怕字母",weeks:"第 1–4 周",desc:"学会看字母就能读出单词，搭出最简单的句子。"},
+ {n:2,title:"第二阶段 · 句子变长",weeks:"第 5–10 周",desc:"学会说过去和将来，学会拆长句。"},
+ {n:3,title:"第三阶段 · 用到工作里",weeks:"第 11–16 周",desc:"回复澳洲客户、看懂报错、写英文提交说明。"}
+];
+const UNITS=[
+{id:"u1",stage:1,title:"字母会自己发音",sub:"元音字母的短音",
+ why:"以前你在课本下面用中文标读音。这样做开始省事，但看到没标过的新词就读不出来，也读不准。这一课学第一个规律：每个字母都有自己的声音，把声音连起来就是单词的读音。",
+ points:[{h:"a e i o u 在短单词里发短音",b:"点喇叭听，每个跟读三遍。先听清楚，再张嘴，不用喊。",s:[["tab","标签页：t-a-b，中间的 a 嘴张大"],["set","设置：s-e-t"],["list","列表：l-i-s-t"],["log","日志：l-o-g"],["run","运行：r-u-n"]]}],
+ words:[["tab","标签页","t · a · b","Open a new tab.","打开一个新标签页。"],["set","设置","s · e · t","Set the price.","设置价格。"],["list","列表","l · i · s · t","Check the list.","检查列表。"],["log","日志","l · o · g","Read the log.","看日志。"],["stop","停止","s · t · o · p","Stop the program.","停止程序。"],["bug","程序漏洞","b · u · g","I fix the bug.","我修这个漏洞。"],["run","运行","r · u · n","Run the program.","运行程序。"]],
+ ex:[{t:"listen",say:"log",opts:["log","list","stop"],a:0,tip:"l-o-g，o 发短音，嘴巴张圆。"},
+     {t:"listen",say:"run",opts:["bug","run","tab"],a:1,tip:"r-u-n，u 发短音，像轻轻的一声“啊”。"},
+     {t:"mc",q:"bug 是什么意思？",opts:["程序漏洞","运行","日志"],a:0,tip:"写代码的人天天见到它。"},
+     {t:"listen",say:"list",opts:["set","list","log"],a:1,tip:"l-i-s-t，i 发短音。"},
+     {t:"mc",q:"Stop the program. 是什么意思？",say:"Stop the program.",opts:["停止程序","运行程序","打开程序"],a:0,tip:"stop = 停止，program = 程序。"}]},
+{id:"u2",stage:1,title:"两个字母合成一个音",sub:"sh · ch · ck · ee",
+ why:"有些字母喜欢两个站在一起，合成一个新声音。记住这几组，你能读出来的单词会一下子多很多。",
+ points:[{h:"四组常见组合",b:"sh 像让人安静的“嘘”；ch 接近“吃”的开头；ck 就读 k；ee 是拉长的“衣”。中文只是帮你找感觉，读音以喇叭里的为准。",s:[["ship","发货：sh-i-p"],["check","检查：ch-e-ck"],["stock","股票 / 库存：s-t-o-ck"],["need","需要：n-ee-d"]]}],
+ words:[["ship","发货","sh · i · p","We ship today.","我们今天发货。"],["cash","现金","c · a · sh","Cash is low.","现金不多了。"],["check","检查","ch · e · ck","Check the order.","检查订单。"],["stock","股票；库存","s · t · o · ck","The stock is low.","库存不多了。"],["need","需要","n · ee · d","I need help.","我需要帮助。"],["free","免费的","f · r · ee","Shipping is free.","免运费。"]],
+ ex:[{t:"listen",say:"ship",opts:["ship","check","cash"],a:0,tip:"sh 开头，像“嘘”。"},
+     {t:"mc",q:"stock 在你的两份工作里分别是什么意思？",opts:["交易软件里是股票，电商里是库存","两边都是现金","两边都是发货"],a:0,tip:"同一个词，两种意思，看场景。"},
+     {t:"listen",say:"free",opts:["need","free","check"],a:1,tip:"f-r-ee，ee 拉长。"},
+     {t:"mc",q:"cash 是什么意思？",opts:["检查","免费","现金"],a:2,tip:"c-a-sh。"},
+     {t:"listen",say:"check",opts:["cash","stock","check"],a:2,tip:"ch-e-ck，开头像“吃”，结尾 ck 读 k。"}]},
+{id:"u3",stage:1,title:"句子的骨架",sub:"谁 + 做什么 + 什么东西",
+ why:"英语最基本的句子，顺序和中文一模一样。先把这个骨架练熟，后面所有长句子都是在它上面加东西。",
+ points:[{h:"谁 + 做什么 + 什么东西",table:[["谁","做什么","什么东西"],["I","sell","kettles"],["我","卖","电水壶"],["You","open","the file"],["你","打开","文件"],["We","buy","stock"],["我们","买","股票"]],b:"跟中文顺序完全一样。句子第一个词的首字母要大写。"}],
+ words:[["buy","买","b · uy","We buy stock.","我们买股票。"],["sell","卖","s · e · ll","I sell kettles.","我卖电水壶。"],["open","打开","o · pen","Open the file.","打开文件。"],["close","关闭","c · l · o · se","Close the window.","关闭窗口。"],["file","文件","f · i · le","I need the file.","我需要这个文件。"],["order","订单；下单","or · der","Check the order.","检查订单。"],["kettle","电水壶","k · e · tt · le","I sell kettles.","我卖电水壶。"]],
+ ex:[{t:"order",zh:"我卖电水壶。",w:["I","sell","kettles"],tip:"谁(I) + 做什么(sell) + 什么东西(kettles)。"},
+     {t:"order",zh:"你打开文件。",w:["You","open","the","file"],tip:"the file = 这个文件。"},
+     {t:"mc",q:"I sell kettles. 这句里，“谁”是哪个词？",say:"I sell kettles.",opts:["I","sell","kettles"],a:0,tip:"I = 我，放在最前面。"},
+     {t:"order",zh:"我们买股票。",w:["We","buy","stock"],tip:"和中文顺序一样。"},
+     {t:"order",zh:"我关闭文件。",w:["I","close","the","file"],tip:"close = 关闭。"}]},
+{id:"u4",stage:1,title:"描述东西：is 和 are",sub:"The price is high.",
+ why:"中文说“价格高”，中间什么都不用加。英文必须在中间加一个 is，这是中国人最常漏的一个词。",
+ points:[{h:"东西 + is + 怎么样",b:"一个东西用 is，多个东西用 are，说“我”用 am。",s:[["The price is high.","价格很高。"],["The prices are low.","价格都很低。"],["I am busy.","我很忙。"]]}],
+ words:[["price","价格","pr · i · ce","The price is high.","价格很高。"],["high","高的","h · igh","The price is high.","价格很高。"],["low","低的","l · ow","Stock is low.","库存很低。"],["new","新的","n · ew","The kettle is new.","这个电水壶是新的。"],["ready","准备好的","r · ea · dy","The order is ready.","订单准备好了。"],["busy","忙的","b · u · sy","I am busy.","我很忙。"]],
+ ex:[{t:"order",zh:"价格很高。",w:["The","price","is","high"],tip:"中文没有“是”，英文必须加 is。"},
+     {t:"order",zh:"订单准备好了。",w:["The","order","is","ready"],tip:"东西(The order) + is + 怎么样(ready)。"},
+     {t:"mc",q:"The kettles ___ new.（这些电水壶是新的）",opts:["is","are","am"],a:1,tip:"kettles 有 s，是多个，用 are。"},
+     {t:"mc",q:"I ___ busy.（我很忙）",opts:["am","is","are"],a:0,tip:"I 固定跟 am。"},
+     {t:"mc",q:"low 是什么意思？",opts:["高的","低的","新的"],a:1,tip:"high 高，low 低，一对反义词。"}]},
+{id:"u5",stage:1,title:"说“不”和提问",sub:"don't · not · Do you ...?",
+ why:"学会说“不”和提问，就能和客户、同事来回交流了。规律只有三条。",
+ points:[{h:"三条规律",b:"① 做事的否定，加 don't：I don't know.　② is 的否定，加 not：It is not ready.　③ 提问，把 Do 或 Is 放到最前面。",s:[["I don't know.","我不知道。"],["It is not ready.","它还没准备好。"],["Do you have stock?","你们有库存吗？"],["Is it ready?","准备好了吗？"]]}],
+ words:[["want","想要","w · a · nt","I want a kettle.","我想要一个电水壶。"],["have","有","h · a · ve","Do you have stock?","你们有库存吗？"],["know","知道","kn · ow（k 不发音）","I don't know.","我不知道。"],["work","工作；好用","w · or · k","It doesn't work.","它不好用 / 坏了。"],["problem","问题","pr · o · b · lem","No problem.","没问题。"],["today","今天","to · day","We ship today.","我们今天发货。"]],
+ ex:[{t:"order",zh:"我不知道。",w:["I","don't","know"],tip:"don't 放在动词前面。"},
+     {t:"order",zh:"你们有库存吗？",w:["Do","you","have","stock"],tip:"提问把 Do 放最前。"},
+     {t:"order",zh:"订单还没准备好。",w:["The","order","is","not","ready"],tip:"is 后面加 not。"},
+     {t:"mc",q:"把 I want a kettle. 改成否定句",opts:["I don't want a kettle.","I not want a kettle.","I want not a kettle."],a:0,tip:"做事的否定要借 don't，不能直接加 not。"},
+     {t:"mc",q:"客户说 It doesn't work. 意思是？",say:"It doesn't work.",opts:["它坏了 / 不好用","它不工作，在休息","它很忙"],a:0,tip:"work 说东西时是“好用、正常运转”。he / she / it 后面用 doesn't。"}]},
+{id:"u6",stage:1,title:"一个、多个、那个",sub:"a · -s · the",
+ why:"中文说“一个插头、两个插头”，插头不变。英文多个要在词尾加 s，还要分清 a 和 the。",
+ points:[{h:"三个小规则",b:"一个 → 前面加 a；多个 → 词尾加 s（以 x、sh、ch 结尾的加 es）；双方都知道是哪一个 → 用 the。",s:[["a plug","一个插头"],["two plugs","两个插头"],["two boxes","两个箱子"],["The box is new.","那个箱子是新的。"]]}],
+ words:[["item","商品；物品","i · tem","The item is new.","这件商品是新的。"],["box","箱子；盒子","b · o · x","Two boxes.","两个箱子。"],["plug","插头","p · l · u · g","An Australian plug.","澳标插头。"],["toaster","烤面包机","t · oa · ster","We sell toasters.","我们卖烤面包机。"],["customer","客户","cus · to · mer","The customer is busy.","客户很忙。"],["two","二","t · wo（w 不发音）","Two plugs.","两个插头。"]],
+ ex:[{t:"mc",q:"两个插头",opts:["two plugs","two plug","a plugs"],a:0,tip:"多个要加 s。"},
+     {t:"mc",q:"box 的复数是？",opts:["boxs","boxes","box"],a:1,tip:"x 结尾加 es。"},
+     {t:"order",zh:"我们卖烤面包机。",w:["We","sell","toasters"],tip:"卖的不止一个，toaster 加 s。"},
+     {t:"order",zh:"那个箱子是新的。",w:["The","box","is","new"],tip:"说的是双方都知道的那个箱子，用 the。"},
+     {t:"listen",say:"customer",opts:["customer","toaster","problem"],a:0,tip:"cus-to-mer，三段。"}]},
+{id:"u7",stage:2,title:"已经发生的事",sub:"动词 + ed",
+ why:"中文说“修好了、失败了”，加个“了”就行。英文要改动词本身：大部分在后面加 ed。报错日志和客户邮件里到处都是。",
+ points:[{h:"动词 + ed = 已经发生",b:"fix → fixed，fail → failed，ship → shipped（短词末尾双写一个字母再加 ed）。",s:[["The build failed.","构建失败了。"],["I fixed the bug.","我修好了这个漏洞。"],["We shipped it yesterday.","我们昨天发货了。"]]}],
+ words:[["fixed","修好了","fix · ed","I fixed the bug.","我修好了漏洞。"],["failed","失败了","fail · ed","The build failed.","构建失败了。"],["crashed","崩溃了","crash · ed","The program crashed.","程序崩溃了。"],["shipped","已发货","ship · ped","We shipped it.","我们发货了。"],["received","收到了","re · ceiv · ed","I received the box.","我收到箱子了。"],["yesterday","昨天","yes · ter · day","It crashed yesterday.","它昨天崩溃了。"]],
+ ex:[{t:"order",zh:"构建失败了。",w:["The","build","failed"],tip:"fail 加 ed 表示已经发生。"},
+     {t:"order",zh:"我昨天修好了这个漏洞。",w:["I","fixed","the","bug","yesterday"],tip:"时间 yesterday 一般放句子最后，和中文不一样。"},
+     {t:"mc",q:"crashed 是什么意思？",opts:["崩溃了","修好了","收到了"],a:0,tip:"crash = 崩溃。"},
+     {t:"mc",q:"“我们发货了”怎么说？",opts:["We shipped it.","We ship it yesterday.","We shipping it."],a:0,tip:"已经发生，用 shipped。"},
+     {t:"order",zh:"客户收到了箱子。",w:["The","customer","received","the","box"],tip:"骨架没变：谁 + 做了什么 + 什么东西。"}]},
+{id:"u8",stage:2,title:"正在做和将要做",sub:"is ...ing · will",
+ why:"跟客户说“正在处理”、“明天到”，就要用这两个结构。",
+ points:[{h:"正在：is + 动词ing；将要：will + 动词",b:"中文的“正在”、“会 / 将”，英文用结构来表达。will 后面的动词不变形。",s:[["The program is running.","程序正在运行。"],["We are waiting.","我们正在等。"],["It will arrive tomorrow.","它明天会到。"]]}],
+ words:[["arrive","到达","a · rr · ive","It will arrive soon.","很快就到。"],["deliver","送达","de · li · ver","We deliver to Sydney.","我们送货到悉尼。"],["wait","等待","w · ai · t","Please wait.","请稍等。"],["soon","很快","s · oo · n","It will arrive soon.","很快就到。"],["tomorrow","明天","to · mor · row","See you tomorrow.","明天见。"],["week","星期；周","w · ee · k","next week","下周"]],
+ ex:[{t:"order",zh:"它明天会到。",w:["It","will","arrive","tomorrow"],tip:"will + 动词原样。"},
+     {t:"order",zh:"我们正在等。",w:["We","are","waiting"],tip:"we 用 are，动词加 ing。"},
+     {t:"mc",q:"“程序正在运行”怎么说？",opts:["The program is running.","The program running.","The program will running."],a:0,tip:"正在 = is + 动词ing，is 不能少。"},
+     {t:"mc",q:"soon 是什么意思？",opts:["很快","明天","星期"],a:0,tip:"s-oo-n，oo 发长音。"},
+     {t:"order",zh:"我们下周发货。",w:["We","will","ship","next","week"],tip:"next = 下一个，next week = 下周。"}]},
+{id:"u9",stage:2,title:"给东西加说明",sub:"形容词 · in · on · for · with",
+ why:"红色的按钮、文件夹里的日志、带澳标插头的水壶……给东西加说明是句子变长的第一步。",
+ points:[{h:"两条规律",b:"① 形容词放在东西前面，和中文一样：red button = 红色按钮。② in / with / for 这类说明放在东西后面，中文要挪到前面加“的”。",s:[["the red button","红色的按钮"],["the log in the folder","文件夹里的日志"],["a kettle with an Australian plug","带澳标插头的电水壶"]]}],
+ words:[["button","按钮","b · u · tt · on","Click the red button.","点击红色按钮。"],["folder","文件夹","f · ol · der","The log is in the folder.","日志在文件夹里。"],["in","在……里","i · n","in the box","在箱子里"],["on","在……上","o · n","on the screen","在屏幕上"],["for","给；为了","f · or","This is for you.","这是给你的。"],["with","带有；和","w · i · th","a kettle with a plug","带插头的水壶"]],
+ ex:[{t:"order",zh:"文件夹里的日志",w:["the","log","in","the","folder"],tip:"英文先说 log，再说在哪儿。"},
+     {t:"mc",q:"Click the red button. 是什么意思？",say:"Click the red button.",opts:["点击红色按钮","红色按钮点击了","按钮是红色的"],a:0,tip:"click = 点击，red 放在 button 前面。"},
+     {t:"order",zh:"带澳标插头的电水壶",w:["a","kettle","with","an","Australian","plug"],tip:"Australian = 澳大利亚的。以元音开头的词前面用 an 代替 a。"},
+     {t:"mc",q:"This is for you. 是什么意思？",say:"This is for you.",opts:["这是给你的","这是你的问题","你是这个"],a:0,tip:"for = 给。"},
+     {t:"mc",q:"the item on the list 是什么意思？",opts:["列表上的商品","商品上的列表","商品和列表"],a:0,tip:"on the list 说明 item，中文挪到前面：“列表上的”。"}]},
+{id:"u10",stage:2,title:"拆长句（一）",sub:"because · when · if",
+ why:"英语长句是几个短句串起来的。在 because、when、if 这类词前面切一刀，长句就变成几段短的。这一课你在聊天里已经做对过。",
+ points:[{h:"找到切点词，在它前面切开",b:"切开后每段单独理解，再按中文习惯重新排：中文一般先说条件和原因，最后说结果。",s:[["The build is slow / because the computer is busy.","编译很慢 / 因为电脑很忙。"],["Please restart the program / if it does not work.","请重启程序 / 如果它不好用。"]]}],
+ words:[["because","因为","be · cause","because it is busy","因为它很忙"],["when","当……的时候","wh · e · n","when it crashes","当它崩溃的时候"],["if","如果","i · f","if it does not work","如果它不好用"],["after","在……之后","af · ter","after the update","更新之后"],["before","在……之前","be · fore","before you ship","你发货之前"],["so","所以","s · o","It is late, so I stop.","很晚了，所以我停下。"]],
+ ex:[{t:"cut",s:"The build is slow because the computer is busy",cuts:[4],tip:"在 because 前面切。意思：电脑很忙，所以编译很慢。"},
+     {t:"cut",s:"I check the log when the program crashes",cuts:[4],tip:"在 when 前面切。意思：程序崩溃时，我看日志。"},
+     {t:"cut",s:"Please restart the program if it does not work",cuts:[4],tip:"在 if 前面切。意思：如果程序不好用，请重启。"},
+     {t:"cut",s:"The program exits when you open two windows because they use the same file",cuts:[3,7],tip:"两刀：when 前和 because 前。意思：打开两个窗口时程序会退出，因为它们用同一个文件。"},
+     {t:"mc",q:"We ship after you pay. 是什么意思？",say:"We ship after you pay.",opts:["你付款后我们发货","我们发货后你付款","我们付款后发货"],a:0,tip:"after you pay = 在你付款之后，中文放前面说。"}]},
+{id:"u11",stage:2,title:"拆长句（二）",sub:"that 补充说明",
+ why:"英文先说东西，再用 that 补充是哪一个；中文正好反过来，把补充放前面加“的”。这是读不懂长句的最大原因，这一课专门练它。",
+ points:[{h:"东西 + that + 补充 = 补充的 + 东西",b:"看到 that，就在它前面切开，把后面的内容挪到东西前面，加“的”。",s:[["the order / that you placed","你下的订单"],["the kettle / that arrived damaged","到货时坏了的电水壶"],["the log file / that is in the build folder","build 文件夹里的日志文件"]]}],
+ words:[["refund","退款","re · fund","We will refund you.","我们会给你退款。"],["return","退货；返回","re · turn","You can return it.","你可以退货。"],["address","地址","a · ddr · ess","Check the address.","检查地址。"],["damaged","损坏的","da · maged","The box is damaged.","箱子坏了。"],["placed","下（订单）","pl · a · ced","the order that you placed","你下的订单"],["that","那个；（补充说明）","th · a · t","the file that I need","我需要的文件"]],
+ ex:[{t:"cut",s:"Please check the address that you gave us",cuts:[4],tip:"在 that 前切。意思：请检查你给我们的地址。"},
+     {t:"mc",q:"the kettle that arrived damaged 是什么意思？",opts:["到货时坏了的那个电水壶","电水壶到了然后坏了","坏了的电水壶到了"],a:0,tip:"that 后面是补充，挪到前面加“的”。"},
+     {t:"cut",s:"We will refund the order that you placed yesterday",cuts:[5],tip:"在 that 前切。意思：我们会退还你昨天下的订单的款。"},
+     {t:"mc",q:"refund 是什么意思？",opts:["退款","退货","地址"],a:0,tip:"re-fund，fund 是钱、资金。"},
+     {t:"cut",s:"Please check the log file that is in the build folder to find the error",cuts:[5,11],tip:"两刀：that 前、to 前。这句你在聊天里已经切对过。"}]},
+{id:"u12",stage:3,title:"回复澳洲客户",sub:"五个万能句子",
+ why:"跨境电商的客服邮件，八成用得上下面五句。先把它们读熟、能拼出来，剩下的照着改词就行。",
+ points:[{h:"五个万能句子",b:"每句点喇叭听，跟读三遍。语音优先用澳洲口音，跟你的客户一样。",s:[["Thank you for your order.","谢谢您的订单。"],["Sorry for the delay.","抱歉延误了。"],["Your parcel will arrive in 3 to 5 days.","您的包裹 3 到 5 天内送到。"],["Here is your tracking number.","这是您的物流单号。"],["Please send us a photo of the damaged item.","请发一张损坏商品的照片给我们。"]]}],
+ words:[["parcel","包裹","par · cel","Your parcel is on the way.","您的包裹在路上。"],["tracking number","物流单号","tra · cking num · ber","Here is your tracking number.","这是您的物流单号。"],["delay","延误","de · lay","Sorry for the delay.","抱歉延误了。"],["sorry","抱歉","so · rry","Sorry for the delay.","抱歉延误了。"],["photo","照片","ph · o · to（ph 读 f）","Please send us a photo.","请发照片给我们。"],["days","天（复数）","d · ay · s","in 3 to 5 days","3 到 5 天内"]],
+ ex:[{t:"order",zh:"抱歉延误了。",w:["Sorry","for","the","delay"],tip:"for 后面说为什么抱歉。"},
+     {t:"order",zh:"谢谢您的订单。",w:["Thank","you","for","your","order"],tip:"Thank you for ... = 谢谢你的……"},
+     {t:"mc",q:"客户写：My parcel arrived damaged. 意思是？",say:"My parcel arrived damaged.",opts:["我的包裹到了，但是坏了","我的包裹还没到","我想退款"],a:0,tip:"arrived 到了，damaged 损坏的。"},
+     {t:"mc",q:"客户问 Where is my parcel? 最合适的回复是？",say:"Where is my parcel?",opts:["Here is your tracking number.","Thank you for your order.","You can return it."],a:0,tip:"问包裹在哪，给物流单号。"},
+     {t:"order",zh:"您的包裹明天会到。",w:["Your","parcel","will","arrive","tomorrow"],tip:"will + arrive，第 8 课学过。"}]},
+{id:"u13",stage:3,title:"看懂报错信息",sub:"Qt / MSVC / 服务器常见报错",
+ why:"报错信息都是省略过的短句，通常把 the 和 is 省掉了。补回去，你就能看懂。",
+ points:[{h:"报错 = 省略了 the / is 的短句",b:"File not found = The file is not found（找不到文件）。看到报错，试着在心里把省掉的词补回去。",code:[["Access denied","访问被拒绝（没有权限）"],["Invalid argument","参数无效"],["Missing header file","缺少头文件"],["Connection timeout","连接超时"],["Cannot open file","无法打开文件"]]}],
+ words:[["cannot","不能","can · not","Cannot open file.","无法打开文件。"],["access","访问；权限","a · cc · ess","Access denied.","访问被拒绝。"],["denied","被拒绝","de · nied","Access denied.","访问被拒绝。"],["invalid","无效的","in · va · lid","Invalid argument.","参数无效。"],["missing","缺少的","mi · ss · ing","Missing header file.","缺少头文件。"],["timeout","超时","time · out","Connection timeout.","连接超时。"]],
+ ex:[{t:"mc",q:"Access denied 是什么意思？",code:"Access denied",opts:["访问被拒绝","找不到文件","连接超时"],a:0,tip:"多半是权限问题，或者文件被别的程序占用。"},
+     {t:"mc",q:"Invalid argument 是什么意思？",code:"Invalid argument",opts:["参数无效","缺少参数","参数太多"],a:0,tip:"invalid = 无效的，argument = 参数。"},
+     {t:"mc",q:"把 File not found 补全",opts:["The file is not found.","File is find.","Not found the file."],a:0,tip:"补回 The 和 is。"},
+     {t:"mc",q:"Connection timeout 是什么意思？",code:"Connection timeout",opts:["连接超时","连接成功","连接被拒绝"],a:0,tip:"time + out，时间用完了。"},
+     {t:"mc",q:"Missing header file 时你该去查什么？",code:"Missing header file",opts:["头文件路径 INCPATH","服务器地址","用户密码"],a:0,tip:"missing = 缺少，header file = 头文件。"}]},
+{id:"u14",stage:3,title:"写英文提交说明",sub:"Fix · Add · Update",
+ why:"把每天的 git 提交说明改写成英文，是最贴近你工作的练习，每天写一条就够。",
+ points:[{h:"动词原样开头 + 改了什么 + 什么场景",b:"不写主语，动词用原样（不加 ed）。场景用 when / after / in 接在后面。",s:[["Fix crash when the window closes","修复关闭窗口时的崩溃"],["Add option short selling","新增期权做空"],["Update the order table after a refund","退款后更新订单表"]]}],
+ words:[["fix","修复","f · i · x","Fix the bug.","修复漏洞。"],["add","新增","a · dd","Add a button.","新增一个按钮。"],["remove","删除","re · move","Remove the log.","删除日志。"],["update","更新","up · date","Update the table.","更新表格。"],["crash","崩溃","cr · a · sh","Fix crash on exit.","修复退出时的崩溃。"],["support","支持","su · pport","Support small screens.","支持小屏幕。"]],
+ ex:[{t:"order",zh:"修复关闭窗口时的崩溃",w:["Fix","crash","when","the","window","closes"],tip:"动词 Fix 开头，场景 when ... 放后面。"},
+     {t:"mc",q:"“新增期权做空”哪个写法对？",opts:["Add option short selling","Added option short sell is","Option short selling add"],a:0,tip:"动词原样开头。"},
+     {t:"order",zh:"更新订单表",w:["Update","the","order","table"],tip:"Update + 什么东西。"},
+     {t:"mc",q:"Remove unused logs 是什么意思？",opts:["删除没用的日志","新增日志","更新日志"],a:0,tip:"remove 删除，unused 没用到的。"},
+     {t:"order",zh:"支持小屏幕",w:["Support","small","screens"],tip:"small 放在 screens 前面。"}]}
+];
+
+/* ---------------- 进度存储（本设备 + 云端同步） ---------------- */
+const INTERVAL=[0,1,2,4,7,15,30];
+const KEY="eng-coach-v1";
+let state=blank();
+let db=null, uid=null, docRef=null, tts=null;
+function blank(){return {v:1,updated:0,done:{},words:{},days:{}}}
+function today(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return today(d)}
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1)state=Object.assign(blank(),s)}catch(e){}
+let saveTimer=null, writing=Promise.resolve();
+function save(){
+  state.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  if(!docRef)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify(state));writing=writing.then(()=>docRef.set(body)).catch(()=>setSync("云端同步失败，进度仍保存在本设备"))},1200);
+}
+function setSync(t){document.getElementById("sync").textContent=t}
+function mark(kind){const d=today();state.days[d]=Object.assign({},state.days[d],{[kind]:true});save()}
+function streak(){let n=0;const d=new Date();if(!state.days[today(d)])d.setDate(d.getDate()-1);while(state.days[today(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function dueWords(){const t=today();return Object.keys(state.words).filter(w=>state.words[w].due<=t)}
+function allWords(){const m={};UNITS.forEach(u=>u.words.forEach(w=>{m[w[0]]={w,u}}));return m}
+const WORDS=allWords();
+function nextUnit(){return UNITS.find(u=>!state.done[u.id])}
+
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [d,u,t]=await Promise.all([claude.use("db"),claude.use("user"),claude.use("tts")]);
+    tts=t;
+    if(!d||!u)return;
+    const id=await u.id();
+    if(!id)return;
+    db=d;uid=id;docRef=db.doc("data/users/"+uid+"/progress");
+    setSync("正在同步进度…");
+    const timer=setTimeout(()=>setSync("暂时连不上云端，进度先保存在本设备"),10000);
+    docRef.onSnapshot(snap=>{
+      if(snap.metadata.fromCache)return;
+      clearTimeout(timer);
+      setSync("进度已同步，手机和电脑打开都能接着学");
+      if(!snap.exists){if(state.updated)save();return}
+      const r=snap.data();
+      if(r&&r.updated>state.updated){
+        state=Object.assign(blank(),JSON.parse(JSON.stringify(r)));
+        try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+        if(view!=="lesson"&&view!=="review")render();
+      }else if(r&&r.updated<state.updated){save()}
+    },()=>{clearTimeout(timer);setSync("云端同步不可用，进度保存在本设备")});
+  }catch(e){}
+})();
+
+/* ---------------- 发音 ---------------- */
+let voice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  voice=vs.find(v=>/en[-_]AU/i.test(v.lang))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null;
+}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,slow){
+  if("speechSynthesis" in window){
+    if(!voice)pickVoice();
+    if(voice||!tts){
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-AU";
+      u.rate=slow?0.6:0.85;
+      speechSynthesis.speak(u);return;
+    }
+  }
+  if(tts){tts.speak(text,{language:"en",rate:slow?0.7:0.9}).catch(()=>{});return}
+  toast("这台设备暂时不能发音，换电脑浏览器打开可以听");
+}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function sayBtn(t,slow){return `<button class="say${slow?" slow":""}" data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="朗读 ${esc(t)}">${SPK}${slow?"慢速":""}</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say,!!b.dataset.slow)}},true);
+let toastT;function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+
+/* ---------------- 视图 ---------------- */
+let view="today";
+const main=document.getElementById("main");
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;go(b.dataset.v)});
+function go(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v||(v==="lesson"&&b.dataset.v==="units")||(v==="review"&&b.dataset.v==="words"))));render();window.scrollTo(0,0)}
+function render(){
+  const s=streak();document.getElementById("streakTop").textContent=s?`已连续学习 ${s} 天`:"今天开始第一天";
+  ({today:renderToday,units:renderUnits,words:renderWords,plan:renderPlan,lesson:renderLesson,review:renderReview})[view]();
+}
+
+function renderToday(){
+  const nu=nextUnit(), due=dueWords().length, d=state.days[today()]||{};
+  const doneN=Object.keys(state.done).length, learned=Object.keys(state.words).length;
+  main.innerHTML=`
+  <section class="card hero">
+    <span class="label" style="color:inherit;opacity:.8">今天的任务 · 约 15 分钟</span>
+    ${nu?`<h2>第 ${UNITS.indexOf(nu)+1} 课　${esc(nu.title)}</h2><p class="muted" style="margin:0">${esc(nu.sub)}</p>
+    <button class="btn block" id="goLesson">${state.done[nu.id]?"复习这一课":"开始学习"}</button>`
+    :`<h2>14 课全部学完了</h2><p class="muted" style="margin:0">接下来每天用英文写一条提交说明或回一封客户邮件，发给 Claude 帮你改。</p>`}
+  </section>
+  <section class="stats">
+    <div class="stat gold"><b>${streak()}</b><span>连续天数</span></div>
+    <div class="stat"><b>${doneN}<small style="font-size:14px;color:var(--muted)">/14</small></b><span>已学课程</span></div>
+    <div class="stat"><b>${learned}</b><span>已学单词</span></div>
+  </section>
+  <section class="card">
+    <h2>每天三件事</h2>
+    <ul class="checks">
+      <li><span class="tick ${d.review||(!due&&learned)?"on":""}">✓</span><div><b>复习单词</b>　<span class="muted small">${due?`有 ${due} 个单词今天该复习`:(learned?"今天没有要复习的":"学完第一课后才有")}</span></div></li>
+      <li><span class="tick ${d.lesson?"on":""}">✓</span><div><b>学一课新内容</b>　<span class="muted small">一课学不完可以分两天</span></div></li>
+      <li><span class="tick ${d.read?"on":""}">✓</span><div><b>跟读 3 遍</b>　<span class="muted small">把今天课里的句子听一遍、跟读三遍，先听懂再开口</span></div></li>
+    </ul>
+    <div class="row">
+      ${due?`<button class="btn ghost" id="goReview">复习 ${due} 个单词</button>`:""}
+      <button class="btn ghost" id="readDone">${d.read?"今天已跟读":"我跟读完了"}</button>
+    </div>
+  </section>
+  <section class="card">
+    <span class="label">今天读这句</span>
+    ${(()=>{const u=nu||UNITS[UNITS.length-1];const p=u.points[0];const s=(p.s||[])[0]||[(p.code||[[""]])[0][0],(p.code||[["",""]])[0][1]];return `<div class="sent">${sayBtn(s[0])}<div class="tx"><span class="en">${esc(s[0])}</span><span class="zh">${esc(s[1])}</span></div></div><div class="row">${sayBtn(s[0],true)}<span class="muted small">先听慢速，再听正常速度</span></div>`})()}
+  </section>`;
+  const gl=document.getElementById("goLesson");if(gl)gl.onclick=()=>startLesson(nu.id);
+  const gr=document.getElementById("goReview");if(gr)gr.onclick=startReview;
+  document.getElementById("readDone").onclick=()=>{mark("read");render()};
+}
+
+function renderUnits(){
+  main.innerHTML=STAGES.map(st=>`
+   <section class="stage">
+     <div class="stage-head"><span class="label">${st.weeks}</span><h2>${st.title}</h2><span class="muted small">${st.desc}</span></div>
+     ${UNITS.filter(u=>u.stage===st.n).map(u=>{const i=UNITS.indexOf(u)+1,dn=state.done[u.id],nx=nextUnit()===u;
+       return `<button class="unit ${dn?"done":""}" data-u="${u.id}"><span class="no">${dn?"✓":i}</span><span class="t"><b>${esc(u.title)}</b><span class="en">${esc(u.sub)}</span></span>${dn?'<span class="pill good">已学完</span>':nx?'<span class="pill gold">下一课</span>':""}</button>`}).join("")}
+   </section>`).join("")+`<p class="muted small" style="margin:0">建议按顺序学，但每一课都可以随时打开复习。</p>`;
+  main.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>startLesson(b.dataset.u));
+}
+
+function renderWords(){
+  const due=dueWords(), keys=Object.keys(state.words);
+  if(!keys.length){main.innerHTML=`<section class="card"><h2>单词本还是空的</h2><p class="muted" style="margin:0">每学完一课，这一课的单词会自动放进来，按记忆规律安排复习：第 1、2、4、7、15、30 天各复习一次，记牢的单词出现得越来越少。</p><button class="btn" id="g1">去学第一课</button></section>`;document.getElementById("g1").onclick=()=>startLesson(UNITS[0].id);return}
+  const byBox=[0,0,0,0,0,0,0];keys.forEach(k=>byBox[Math.min(6,state.words[k].box)]++);
+  main.innerHTML=`
+  <section class="card">
+    <div class="spread"><h2>${due.length?`今天要复习 ${due.length} 个`:"今天的复习已完成"}</h2>${due.length?'<button class="btn" id="rv">开始复习</button>':""}</div>
+    <div class="bar"><i style="width:${Math.round((byBox[5]+byBox[6])/keys.length*100)}%"></i></div>
+    <span class="muted small">已记牢 ${byBox[5]+byBox[6]} 个 / 共 ${keys.length} 个（连续答对 5 次算记牢）</span>
+  </section>
+  <section class="card"><div class="words">${keys.map(k=>{const W=WORDS[k];if(!W)return"";const w=W.w;return `<div class="word">${sayBtn(w[0])}<div class="row" style="gap:8px 12px"><span class="w">${esc(w[0])}</span><span class="z">${esc(w[1])}</span>${state.words[k].box>=5?'<span class="pill good">记牢</span>':""}</div></div>`}).join("")}</div></section>`;
+  const rv=document.getElementById("rv");if(rv)rv.onclick=startReview;
+}
+
+function renderPlan(){
+  main.innerHTML=`
+  <section class="card">
+    <h2>为什么以前没效果</h2>
+    <p style="margin:0">不是你学不会，是以前的方法不适合你。这套计划针对的是下面三个问题：</p>
+    <div class="fix">
+      <div><s>在课本下面用中文标读音</s><span>→ 学字母的发音规律（自然拼读），每个词都有原声，用耳朵学</span></div>
+      <div><s>疯狂英语大声喊，不懂意思</s><span>→ 先听懂、看懂，再开口；跟读只读已经懂的句子</span></div>
+      <div><s>课本内容跟生活没关系</s><span>→ 全部用你自己的素材：代码、报错、交易、澳洲小家电</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>16 周路线</h2>
+    <div class="phase">
+      ${STAGES.map(s=>`<span class="wk">${s.weeks}</span><div><b>${s.title.split("· ")[1]}</b><br><span class="muted small">${s.desc}　第 ${UNITS.filter(u=>u.stage===s.n).map(u=>UNITS.indexOf(u)+1).join("、")} 课</span></div>`).join("")}
+      <span class="wk">第 17 周起</span><div><b>每天实战</b><br><span class="muted small">每天用英文写一条提交说明，或回一封客户邮件，发给 Claude 改。</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>每天怎么学（15–20 分钟）</h2>
+    <ul class="checks">
+      <li><span class="tick on">1</span><div><b>复习单词 5 分钟</b><br><span class="muted small">打开“单词”页，到期的单词逐个看，先自己想意思再翻开。</span></div></li>
+      <li><span class="tick on">2</span><div><b>学新课 10 分钟</b><br><span class="muted small">一课分讲解、单词、练习三部分，学不完第二天接着学。一周 5 天，一课 2–3 天。</span></div></li>
+      <li><span class="tick on">3</span><div><b>跟读 3 遍</b><br><span class="muted small">先听慢速，再听正常速度，小声跟读，不用喊。</span></div></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>三条规矩</h2>
+    <p style="margin:0">① <b>不用中文标读音。</b>记不住就点喇叭再听一遍。<br>② <b>天数比时长重要。</b>每天 10 分钟胜过周末学 2 小时；一天没学，第二天接着学就行。<br>③ <b>错了是好事。</b>每错一次就记住一个点，这里没人给你打分。</p>
+  </section>
+  <section class="card">
+    <h2>和 Claude 一起用</h2>
+    <p style="margin:0">每学完一课，把练习里的句子换几个词自己造一句，发给 Claude 帮你改。遇到看不懂的报错、客户邮件，直接贴过来，让 Claude 带你拆。</p>
+  </section>`;
+}
+
+/* ---------------- 课程流程 ---------------- */
+let L=null;
+function startLesson(id){
+  const u=UNITS.find(x=>x.id===id);
+  L={u,step:0,steps:[{k:"intro"},{k:"words"},...u.ex.map(e=>({k:"ex",e})),{k:"done"}],right:0,answered:false,pick:[],cuts:new Set()};
+  go("lesson");
+}
+function renderLesson(){
+  const u=L.u, st=L.steps[L.step], n=UNITS.indexOf(u)+1, pct=Math.round(L.step/(L.steps.length-1)*100);
+  let h=`<div class="spread"><button class="btn ghost" id="quit" style="min-height:38px;padding:6px 14px;font-size:14px">← 返回</button><span class="muted small">第 ${n} 课 · ${esc(u.title)}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+  if(st.k==="intro"){
+    h+=`<section class="card"><span class="label">这一课学什么</span><h2>${esc(u.title)}</h2><p style="margin:0">${esc(u.why)}</p></section>`;
+    u.points.forEach(p=>{
+      h+=`<section class="card"><div class="point"><h3>${esc(p.h)}</h3>${p.b?`<span>${esc(p.b)}</span>`:""}</div>`;
+      if(p.table)h+=`<div class="skel"><table>${p.table.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${esc(c)}</th>`:`<td class="${/[a-z]/i.test(c)?"en":""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      if(p.s)h+=p.s.map(s=>`<div class="sent">${sayBtn(s[0])}<div class="tx"><span class="en">${esc(s[0])}</span><span class="zh">${esc(s[1])}</span></div></div>`).join("");
+      if(p.code)h+=p.code.map(s=>`<div class="sent">${sayBtn(s[0])}<div class="tx"><span class="mono">${esc(s[0])}</span><span class="zh">${esc(s[1])}</span></div></div>`).join("");
+      h+=`</section>`;
+    });
+    h+=`<button class="btn block" id="next">学单词 →</button>`;
+  }else if(st.k==="words"){
+    h+=`<section class="card"><span class="label">本课单词 · 每个点喇叭听两遍</span><div class="words">${u.words.map(w=>`<div class="word">${sayBtn(w[0])}<div class="row" style="gap:4px 12px"><span class="w">${esc(w[0])}</span><span class="z">${esc(w[1])}</span></div><span></span><span class="chunks">${esc(w[2])}</span><span></span><span class="ex"><span class="en">${esc(w[3])}</span>　${esc(w[4])}</span></div>`).join("")}</div></section><button class="btn block" id="next">开始练习 →</button>`;
+  }else if(st.k==="ex"){
+    h+=renderEx(st.e);
+  }else{
+    const tot=u.ex.length;
+    h+=`<section class="card flash"><span class="label">本课完成</span><div class="big">${L.right} / ${tot}</div><p style="margin:0">${L.right===tot?"全对！":"做错的地方，复习时会再遇到。"}本课 ${u.words.length} 个单词已放进单词本，明天开始安排复习。</p></section>`;
+    const nx=UNITS[UNITS.indexOf(u)+1];
+    h+=`<div class="two"><button class="btn ghost" id="home">回到今天</button>${nx?`<button class="btn" id="nextUnit">下一课</button>`:""}</div>`;
+  }
+  main.innerHTML=h;
+  document.getElementById("quit").onclick=()=>go("units");
+  const nb=document.getElementById("next");if(nb)nb.onclick=advance;
+  if(st.k==="ex")bindEx(st.e);
+  if(st.k==="done"){
+    finishUnit(u);
+    document.getElementById("home").onclick=()=>go("today");
+    const nu=document.getElementById("nextUnit");if(nu)nu.onclick=()=>startLesson(UNITS[UNITS.indexOf(u)+1].id);
+  }
+}
+function advance(){L.step++;L.answered=false;L.pick=[];L.cuts=new Set();L.order=null;renderLesson();window.scrollTo(0,0)}
+function finishUnit(u){
+  if(L.finished)return;L.finished=true;
+  state.done[u.id]=true;
+  u.words.forEach(w=>{if(!state.words[w[0]])state.words[w[0]]={box:1,due:addDays(1)}});
+  mark("lesson");
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderEx(e){
+  const no=L.step-1, tot=L.u.ex.length;
+  let h=`<section class="card"><span class="label">练习 ${no} / ${tot}</span>`;
+  if(e.t==="listen"){
+    h+=`<div class="q">听一听，是哪个单词？</div><div class="row">${sayBtn(e.say)}${sayBtn(e.say,true)}</div><div class="opts">${e.opts.map((o,i)=>`<button class="opt en" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  }else if(e.t==="mc"){
+    h+=`<div class="q">${esc(e.q)}</div>`;
+    if(e.say)h+=`<div class="row">${sayBtn(e.say)}<span class="en">${esc(e.say)}</span></div>`;
+    if(e.code)h+=`<div class="mono" style="padding:8px 12px;border-radius:8px;background:var(--accent-soft)">${esc(e.code)}</div>`;
+    h+=`<div class="opts">${e.opts.map((o,i)=>`<button class="opt${/^[A-Za-z]/.test(o)?" en":""}" data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  }else if(e.t==="order"){
+    if(!L.order){let s;do{s=shuffle(e.w.map((w,i)=>i))}while(e.w.length>1&&s.every((v,i)=>e.w[v]===e.w[i]));L.order=s}
+    h+=`<div class="q">把单词排成这句话：${esc(e.zh)}</div><div class="tray" id="tray">${L.pick.map((i,k)=>`<button class="chip" data-k="${k}">${esc(e.w[i])}</button>`).join("")||'<span class="muted small" style="padding:8px">按顺序点下面的单词</span>'}</div>
+    <div class="pool">${L.order.map(i=>`<button class="chip${L.pick.includes(i)?" used":""}" data-i="${i}">${esc(e.w[i])}</button>`).join("")}</div>`;
+    if(!L.answered)h+=`<button class="btn block" id="check" ${L.pick.length===e.w.length?"":"disabled"}>检查</button>`;
+  }else if(e.t==="cut"){
+    const ws=e.s.split(" ");
+    h+=`<div class="q">在需要切开的单词上点一下，它前面会出现 /</div><div class="row">${sayBtn(e.s)}${sayBtn(e.s,true)}</div><div class="cutline">${ws.map((w,i)=>{let c="chip";if(L.cuts.has(i))c+=" slash";if(L.answered){if(e.cuts.includes(i)&&!L.cuts.has(i))c+=" miss";}return `<button class="${c}" data-i="${i}" ${i===0||L.answered?"disabled":""}>${esc(w)}</button>`}).join("")}</div>`;
+    if(!L.answered)h+=`<button class="btn block" id="check">检查</button>`;
+  }
+  h+=`<div id="fb"></div></section>`;
+  return h;
+}
+function feedback(ok,e,extra){
+  if(ok)L.right++;
+  L.answered=true;
+  const el=document.getElementById("fb");
+  el.innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"答对了":"差一点"}</b>${extra?`<span class="why">${extra}</span>`:""}<span class="why">${esc(e.tip||"")}</span></div><button class="btn block" id="next" style="margin-top:10px">继续 →</button>`;
+  document.getElementById("next").onclick=advance;
+  const c=document.getElementById("check");if(c)c.remove();
+}
+function bindEx(e){
+  if(e.t==="listen"||e.t==="mc"){
+    if(e.t==="listen")setTimeout(()=>speak(e.say),250);
+    main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(L.answered)return;const i=+b.dataset.i,ok=i===e.a;
+      main.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===e.a)x.classList.add("right")});
+      if(!ok)b.classList.add("wrong");
+      if(e.t==="listen")speak(e.opts[e.a]);
+      feedback(ok,e);
+    });
+  }else if(e.t==="order"){
+    main.querySelectorAll(".pool .chip").forEach(b=>b.onclick=()=>{if(L.answered)return;const i=+b.dataset.i;if(!L.pick.includes(i)){L.pick.push(i);renderLesson()}});
+    main.querySelectorAll("#tray .chip").forEach(b=>b.onclick=()=>{if(L.answered)return;L.pick.splice(+b.dataset.k,1);renderLesson()});
+    const c=document.getElementById("check");
+    if(c)c.onclick=()=>{
+      const got=L.pick.map(i=>e.w[i]).join(" "),want=e.w.join(" "),ok=got===want;
+      speak(want+".");
+      feedback(ok,e,ok?"":`正确顺序：<span class="en">${esc(want)}.</span>`);
+    };
+  }else if(e.t==="cut"){
+    main.querySelectorAll(".cutline .chip").forEach(b=>b.onclick=()=>{if(L.answered)return;const i=+b.dataset.i;L.cuts.has(i)?L.cuts.delete(i):L.cuts.add(i);renderLesson()});
+    const c=document.getElementById("check");
+    if(c)c.onclick=()=>{
+      const ok=e.cuts.length===L.cuts.size&&e.cuts.every(i=>L.cuts.has(i));
+      const ws=e.s.split(" ");const ans=ws.map((w,i)=>(e.cuts.includes(i)?"/ ":"")+w).join(" ");
+      L.answered=true;renderLesson();L.answered=false;
+      feedback(ok,e,ok?"":`正确切法：<span class="en">${esc(ans)}</span>`);
+    };
+  }
+}
+
+/* ---------------- 单词复习 ---------------- */
+let R=null;
+function startReview(){const q=shuffle(dueWords()).slice(0,20);if(!q.length){toast("今天没有要复习的单词");return}R={q,i:0,show:false,ok:0};go("review")}
+function renderReview(){
+  if(!R){go("words");return}
+  if(R.i>=R.q.length){
+    mark("review");
+    main.innerHTML=`<section class="card flash"><span class="label">复习完成</span><div class="big">${R.ok} / ${R.q.length}</div><p style="margin:0">认识的单词会隔更久再出现；不认识的明天还会见到。</p></section><button class="btn block" id="home">回到今天</button>`;
+    document.getElementById("home").onclick=()=>{R=null;go("today")};return;
+  }
+  const k=R.q[R.i],W=WORDS[k],w=W?W.w:[k,"","","",""];
+  main.innerHTML=`
+   <div class="spread"><button class="btn ghost" id="quit" style="min-height:38px;padding:6px 14px;font-size:14px">← 返回</button><span class="muted small">${R.i+1} / ${R.q.length}</span></div>
+   <div class="bar"><i style="width:${Math.round(R.i/R.q.length*100)}%"></i></div>
+   <section class="card flash">
+     <div class="big">${esc(w[0])}</div>
+     <div class="row">${sayBtn(w[0])}${sayBtn(w[0],true)}</div>
+     ${R.show?`<div class="zh">${esc(w[1])}</div><div class="muted small"><span class="en" style="color:var(--ink)">${esc(w[3])}</span>　${esc(w[4])}</div>`:`<span class="muted small">先在心里想一想它的意思</span>`}
+   </section>
+   ${R.show?`<div class="two"><button class="btn ghost" id="no">不认识</button><button class="btn" id="yes">认识</button></div>`:`<button class="btn block" id="flip">看意思</button>`}`;
+  document.getElementById("quit").onclick=()=>{R=null;go("words")};
+  if(!R.show){document.getElementById("flip").onclick=()=>{R.show=true;renderReview()};setTimeout(()=>speak(w[0]),200);return}
+  const ans=ok=>{const s=state.words[k];if(ok){R.ok++;s.box=Math.min(6,s.box+1)}else s.box=1;s.due=addDays(INTERVAL[s.box]||1);save();R.i++;R.show=false;renderReview()};
+  document.getElementById("yes").onclick=()=>ans(true);
+  document.getElementById("no").onclick=()=>ans(false);
+}
+
+render();
+</script>
