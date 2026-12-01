@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="小海螺英语">
@@ -536,12 +537,32 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 let voice=null;
 function pickVoice(){if(!("speechSynthesis" in window))return;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/Samantha|Google|Aria|Jenny/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0]||null}
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speak(t,slow){
-  if(!("speechSynthesis" in window)){toast("这个浏览器不能发音，请用 Safari 或 Chrome 打开");return}
+const NET_UK=false;
+// 安卓手机(尤其国产机、微信里打开)大多没装系统英文语音,speechSynthesis 调了也不出声,所以安卓改播在线音频
+const IS_ANDROID=/Android|HarmonyOS|OpenHarmony/i.test(navigator.userAgent);
+let player=null, sayId=0;
+function netUrls(p){const q=encodeURIComponent(p);return ["https://fanyi.baidu.com/gettts?lan="+(NET_UK?"uk":"en")+"&spd=3&source=web&text="+q,"https://dict.youdao.com/dictvoice?type="+(NET_UK?1:2)+"&audio="+q]}
+function chunks(text){const out=[];let cur="";(text.match(/[^.!?]+[.!?]*\s*/g)||[text]).forEach(s=>{if(cur&&(cur+s).length>180){out.push(cur.trim());cur=""}cur+=s});if(cur.trim())out.push(cur.trim());return out}
+function stopNet(){sayId++;if(player){player.onended=player.onerror=null;player.pause()}}
+function speakNet(text,slow,fail){
+  stopNet();const id=sayId, parts=chunks(text);let i=0, urls=[];
+  if(!player)player=new Audio();
+  const bad=()=>{if(id!==sayId)return;if(urls.length)play();else{stopNet();fail()}};
+  const play=()=>{player.src=urls.shift();player.defaultPlaybackRate=player.playbackRate=slow?0.7:1;const pr=player.play();if(pr&&pr.catch)pr.catch(bad)};
+  const next=()=>{if(id!==sayId||i>=parts.length)return;urls=netUrls(parts[i++]);play()};
+  player.onended=next;player.onerror=bad;next();
+}
+function speakSys(t,slow){
+  if(!("speechSynthesis" in window))return false;
   if(!voice)pickVoice();
-  speechSynthesis.cancel();
+  stopNet();speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";
-  u.rate=slow?0.55:(who==="g4"?0.8:0.9);speechSynthesis.speak(u);
+  u.rate=slow?0.55:(who==="g4"?0.8:0.9);speechSynthesis.speak(u);return true;
+}
+function speak(t,slow){
+  const sys=()=>{if(!speakSys(t,slow))toast("暂时不能发音，请检查网络，或用 Safari / Chrome 打开")};
+  if(!voice)pickVoice();
+  if(IS_ANDROID||!voice)speakNet(t,slow,sys);else speakSys(t,slow);
 }
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function sayBtn(t,slow){return `<button class="say${slow?" slow":""}" data-say="${esc(t)}"${slow?' data-slow="1"':""} aria-label="朗读">${SPK}${slow?"慢速":""}</button>`}

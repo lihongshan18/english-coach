@@ -1,5 +1,6 @@
 <title>工作英语每日练</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="referrer" content="no-referrer">
 <style>
 /* Layout: one calm column, like a pocket notebook; English always set in Lexend (a face designed to ease reading strain), Chinese in the system face. */
 :root{
@@ -344,19 +345,39 @@ function pickVoice(){
   voice=vs.find(v=>/en[-_]AU/i.test(v.lang))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null;
 }
 if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const NET_UK=true;
+// 安卓手机(尤其国产机、微信里打开)大多没装系统英文语音,speechSynthesis 调了也不出声,所以安卓改播在线音频
+const IS_ANDROID=/Android|HarmonyOS|OpenHarmony/i.test(navigator.userAgent);
+let player=null, sayId=0;
+function netUrls(p){const q=encodeURIComponent(p);return ["https://fanyi.baidu.com/gettts?lan="+(NET_UK?"uk":"en")+"&spd=3&source=web&text="+q,"https://dict.youdao.com/dictvoice?type="+(NET_UK?1:2)+"&audio="+q]}
+function chunks(text){const out=[];let cur="";(text.match(/[^.!?]+[.!?]*\s*/g)||[text]).forEach(s=>{if(cur&&(cur+s).length>180){out.push(cur.trim());cur=""}cur+=s});if(cur.trim())out.push(cur.trim());return out}
+function stopNet(){sayId++;if(player){player.onended=player.onerror=null;player.pause()}}
+function speakNet(text,slow,fail){
+  stopNet();const id=sayId, parts=chunks(text);let i=0, urls=[];
+  if(!player)player=new Audio();
+  const bad=()=>{if(id!==sayId)return;if(urls.length)play();else{stopNet();fail()}};
+  const play=()=>{player.src=urls.shift();player.defaultPlaybackRate=player.playbackRate=slow?0.7:1;const pr=player.play();if(pr&&pr.catch)pr.catch(bad)};
+  const next=()=>{if(id!==sayId||i>=parts.length)return;urls=netUrls(parts[i++]);play()};
+  player.onended=next;player.onerror=bad;next();
+}
+function speakSys(text,slow){
+  if(!("speechSynthesis" in window))return false;
+  if(!voice)pickVoice();
+  stopNet();speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-AU";
+  u.rate=slow?0.6:0.85;
+  speechSynthesis.speak(u);return true;
+}
 function speak(text,slow){
-  if("speechSynthesis" in window){
-    if(!voice)pickVoice();
-    if(voice||!tts){
-      speechSynthesis.cancel();
-      const u=new SpeechSynthesisUtterance(text);
-      if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-AU";
-      u.rate=slow?0.6:0.85;
-      speechSynthesis.speak(u);return;
-    }
-  }
-  if(tts){tts.speak(text,{language:"en",rate:slow?0.7:0.9}).catch(()=>{});return}
-  toast("这台设备暂时不能发音，换电脑浏览器打开可以听");
+  const sys=()=>{if(!speakSys(text,slow))toast("这台设备暂时不能发音，请检查网络，或换电脑浏览器打开")};
+  const net=()=>speakNet(text,slow,sys);
+  const cloud=()=>tts.speak(text,{language:"en",rate:slow?0.7:0.9}).catch(net);
+  if(IS_ANDROID){if(tts)cloud();else net();return}
+  if(!voice)pickVoice();
+  if(voice){speakSys(text,slow);return}
+  if(tts){cloud();return}
+  net();
 }
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
