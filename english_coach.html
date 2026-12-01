@@ -28,7 +28,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .brand h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.02em}
 .brand small{color:var(--muted);font-size:12.5px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
 nav button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:9px;cursor:pointer}
 nav button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
 button:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -124,6 +124,11 @@ main{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .fix{display:grid;grid-template-columns:1fr;gap:8px}
 .fix div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
 .fix s{color:var(--muted)}
+.btn.mini{min-height:38px;padding:6px 14px;font-size:14px}
+.btn[hidden]{display:none}
+.btn.rec.on{background:var(--bad-soft);color:var(--bad)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.pw{display:flex;align-items:center;gap:10px;font-size:18px;min-width:0}
 .sync{font-size:12.5px;color:var(--muted);text-align:center;padding-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
@@ -141,6 +146,7 @@ main{display:flex;flex-direction:column;gap:14px;padding-top:6px}
     <nav id="nav">
       <button data-v="today" aria-current="true">今天</button>
       <button data-v="units">课程</button>
+      <button data-v="pron">发音</button>
       <button data-v="words">单词</button>
       <button data-v="plan">计划</button>
     </nav>
@@ -291,7 +297,7 @@ const INTERVAL=[0,1,2,4,7,15,30];
 const KEY="eng-coach-v1";
 let state=blank();
 let db=null, uid=null, docRef=null, tts=null;
-function blank(){return {v:1,updated:0,done:{},words:{},days:{}}}
+function blank(){return {v:1,updated:0,done:{},words:{},days:{},pron:{}}}
 function today(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return today(d)}
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1)state=Object.assign(blank(),s)}catch(e){}
@@ -331,7 +337,7 @@ function nextUnit(){return UNITS.find(u=>!state.done[u.id])}
       if(r&&r.updated>state.updated){
         state=Object.assign(blank(),JSON.parse(JSON.stringify(r)));
         try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
-        if(view!=="lesson"&&view!=="review")render();
+        if(view!=="lesson"&&view!=="review"&&view!=="pg")render();
       }else if(r&&r.updated<state.updated){save()}
     },()=>{clearTimeout(timer);setSync("云端同步不可用，进度保存在本设备")});
   }catch(e){}
@@ -389,10 +395,10 @@ let toastT;function toast(t){const el=document.getElementById("toast");el.textCo
 let view="today";
 const main=document.getElementById("main");
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;go(b.dataset.v)});
-function go(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v||(v==="lesson"&&b.dataset.v==="units")||(v==="review"&&b.dataset.v==="words"))));render();window.scrollTo(0,0)}
+function go(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v||(v==="lesson"&&b.dataset.v==="units")||(v==="review"&&b.dataset.v==="words")||(v==="pg"&&b.dataset.v==="pron"))));render();window.scrollTo(0,0)}
 function render(){
   const s=streak();document.getElementById("streakTop").textContent=s?`已连续学习 ${s} 天`:"今天开始第一天";
-  ({today:renderToday,units:renderUnits,words:renderWords,plan:renderPlan,lesson:renderLesson,review:renderReview})[view]();
+  ({today:renderToday,units:renderUnits,words:renderWords,plan:renderPlan,lesson:renderLesson,review:renderReview,pron:renderPron,pg:renderPG})[view]();
 }
 
 function renderToday(){
@@ -423,11 +429,15 @@ function renderToday(){
     </div>
   </section>
   <section class="card">
+    <div class="spread"><div><span class="label">发音纠正 · 广东话口音专项</span><br><span class="muted small">${d.pron?"今天已练过。":""}已过关 ${pronDone()} 组 / 共 10 组，每天一组约 5 分钟</span></div><button class="btn ghost" id="goPron">去练发音</button></div>
+  </section>
+  <section class="card">
     <span class="label">今天读这句</span>
     ${(()=>{const u=nu||UNITS[UNITS.length-1];const p=u.points[0];const s=(p.s||[])[0]||[(p.code||[[""]])[0][0],(p.code||[["",""]])[0][1]];return `<div class="sent">${sayBtn(s[0])}<div class="tx"><span class="en">${esc(s[0])}</span><span class="zh">${esc(s[1])}</span></div></div><div class="row">${sayBtn(s[0],true)}<span class="muted small">先听慢速，再听正常速度</span></div>`})()}
   </section>`;
   const gl=document.getElementById("goLesson");if(gl)gl.onclick=()=>startLesson(nu.id);
   const gr=document.getElementById("goReview");if(gr)gr.onclick=startReview;
+  document.getElementById("goPron").onclick=()=>go("pron");
   document.getElementById("readDone").onclick=()=>{mark("read");render()};
 }
 
@@ -599,6 +609,144 @@ function bindEx(e){
       feedback(ok,e,ok?"":`正确切法：<span class="en">${esc(ans)}</span>`);
     };
   }
+}
+
+/* ---------------- 发音纠正（针对广东话口音） ---------------- */
+const PRON=[
+{id:"p1",t:"n 和 l",ex:"night · light",
+ why:"很多广东人说话时把 n 读成 l（“你”说成“里”），说英语时也会带过去，night 听起来就成了 light。",
+ how:"n：舌尖顶住上牙后面的牙龈，气从鼻子出来。捏住鼻子就发不出来，可以这样检查。l：舌尖顶同一个位置，但气从舌头两边出来，捏住鼻子照样能发。",
+ pairs:[["night","light"],["no","low"],["net","let"],["knife","life"],["nine","line"],["snow","slow"]],
+ sents:[["Nine lines need a new name.","九行代码需要一个新名字。"],["No, the level is low.","不，等级很低。"],["I need the link now.","我现在需要这个链接。"]]},
+{id:"p2",t:"r 和 l、w",ex:"right · light · white",
+ why:"广东话里没有 r 这个音，所以 r 常被读成 l 或者 w：right 读成 light 或 white。",
+ how:"r：嘴唇稍微收圆，舌尖向上卷起来，但不要碰到嘴里任何地方。l：舌尖要顶住上牙龈。w：只动嘴唇，舌头不卷。",
+ pairs:[["right","light"],["rate","late"],["wrong","long"],["road","load"],["correct","collect"],["right","white"],["rate","wait"],["ring","wing"]],
+ sents:[["Read the error and try again.","看一下报错，再试一次。"],["The price is right.","价格是对的。"],["Return the wrong order.","把错的订单退回来。"]]},
+{id:"p3",t:"th",ex:"three · free",
+ why:"广东话里没有 th，所以 three 常读成 free，think 读成 sink，this 读成 dis。",
+ how:"舌尖轻轻放在上下牙之间，露出一点点，然后吹气。think、three 只吹气不出声；this、they 同样的位置，但喉咙要振动。",
+ pairs:[["three","free"],["think","sink"],["thin","fin"],["thick","sick"],["then","den"],["they","day"]],
+ sents:[["I think this is the right path.","我觉得这个路径是对的。"],["Thanks for the three orders.","谢谢这三个订单。"],["Then check the other thread.","然后检查另一个线程。"]]},
+{id:"p4",t:"v",ex:"vest · west",
+ why:"广东话里没有 v，所以 very 常读成 wery，save 读成 safe。",
+ how:"上牙轻轻咬住下嘴唇，吹气的同时喉咙振动，嘴唇会有一点麻。w 是嘴唇收圆，牙齿不碰嘴唇；f 的口型和 v 一样，但喉咙不振动。",
+ pairs:[["vest","west"],["vet","wet"],["vine","wine"],["very","ferry"],["view","few"],["save","safe"]],
+ sents:[["Save the new version.","保存新版本。"],["The value is very high.","这个值非常高。"],["We have five invoices.","我们有五张发票。"]]},
+{id:"p5",t:"s 和 sh",ex:"see · she",
+ why:"广东话里只有 s，没有 sh，所以 she 常读成 see，ship 读成 sip。",
+ how:"s：嘴角向两边拉开，像微笑。sh：嘴唇向前噘圆，舌头往后缩一点，像让人安静的“嘘”。",
+ pairs:[["see","she"],["sip","ship"],["save","shave"],["sort","short"],["sell","shell"],["sign","shine"]],
+ sents:[["She ships the order today.","她今天发这个订单。"],["Show me the short list.","给我看那份短的列表。"],["We sell six sizes.","我们卖六个尺寸。"]]},
+{id:"p6",t:"z",ex:"zoo · sue",
+ why:"广东话里没有 z，所以 z 常读成 s：zero 读成 sero，price 和 prize 听不出区别。很多单词结尾的 s 其实读 z，比如 is、was、users。",
+ how:"口型和 s 完全一样，只是喉咙要振动。把手放在喉咙上，读 s 时不震，读 z 时会震。",
+ pairs:[["zoo","sue"],["zip","sip"],["prize","price"],["buzz","bus"],["eyes","ice"],["plays","place"]],
+ sents:[["The size is zero.","大小是零。"],["Users close the page.","用户关掉页面。"],["Please use these.","请用这些。"]]},
+{id:"p7",t:"词尾的 l",ex:"feel · fee",
+ why:"广东人常把词尾的 l 读成“噢”或者直接丢掉：file 读成“fai-噢”，call 读成“co”，bill 读成“biu”。",
+ how:"读到最后，舌尖一定要抬起来，顶住上牙龈，停在那里。嘴唇不要收圆。",
+ pairs:[["feel","fee"],["mail","may"],["goal","go"],["while","why"],["tool","too"],["pile","pie"]],
+ sents:[["Call me or email me.","给我打电话或者发邮件。"],["Open the file and fill the table.","打开文件，把表格填好。"],["The total is null.","总数是空的。"]]},
+{id:"p8",t:"词尾的 s 和 ed",ex:"bug · bugs",
+ why:"广东话的字后面不会再加音，所以词尾的 s 和 ed 很容易漏掉。但它们有意思：bugs 是不止一个，fixed 是已经修好了。",
+ how:"先把单词读完，再轻轻补上最后那个音，不要加重，也不要多读出一个“啊”。",
+ pairs:[["bug","bugs"],["order","orders"],["test","tests"],["fix","fixed"],["ship","shipped"],["add","added"]],
+ sents:[["I fixed two bugs.","我修了两个漏洞。"],["We shipped the orders.","我们把这些订单发出去了。"],["She added three tests.","她加了三个测试。"]]},
+{id:"p9",t:"词尾 k / g、t / d",ex:"lock · log",
+ why:"广东话的字尾只有 p、t、k，没有 b、d、g，所以 log 容易读成 lock，send 读成 sent，build 读成 built。",
+ how:"结尾是 g、d 的词，前面的元音要拉长一点，结尾轻轻带出声音。结尾是 k、t 的词，元音短，收得干脆。",
+ pairs:[["lock","log"],["back","bag"],["bat","bad"],["coat","code"],["sent","send"],["built","build"]],
+ sents:[["Send the code and the log.","把代码和日志发过来。"],["I sent it back.","我把它发回去了。"],["Build it and add a tag.","构建一下，再加个标签。"]]},
+{id:"p10",t:"元音：长短 i，a 和 e",ex:"ship · sheep",
+ why:"ship 和 sheep、bad 和 bed 这两组，广东人常读成一样。卖厨具时 pan（平底锅）和 pen（笔）不能混。",
+ how:"sheep 的 ee：嘴角拉开，声音拉长。ship 的 i：嘴放松，短促。bad 的 a：嘴张大，下巴往下。bed 的 e：嘴只张一半。",
+ pairs:[["ship","sheep"],["list","least"],["fill","feel"],["bad","bed"],["man","men"],["pan","pen"]],
+ sents:[["Ship the pan, not the pen.","发平底锅，不是发笔。"],["Fill in the list.","把列表填好。"],["At least ten men.","至少十个人。"]]}
+];
+let P=null;
+const recs={};let rec=null, mine=null;
+function recBtn(k){return `<button class="btn ghost mini rec" data-rec="${k}">${recs[k]?"重录":"录音"}</button><button class="btn ghost mini" data-mine="${k}" ${recs[k]?"":"hidden"}>听我的</button>`}
+async function toggleRec(btn){
+  if(rec){rec.stop();return}
+  const k=btn.dataset.rec;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast("这里不能录音，可以用手机自带的录音机录下来对比");return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("没拿到麦克风权限，请在浏览器里允许使用麦克风");return}
+  stopNet();if("speechSynthesis" in window)speechSynthesis.cancel();
+  let mr;try{mr=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());toast("这个浏览器不能录音");return}
+  const buf=[];rec=mr;
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)buf.push(e.data)};
+  const timer=setTimeout(()=>{if(rec===mr)mr.stop()},12000);
+  mr.onstop=()=>{
+    clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());rec=null;
+    if(recs[k])URL.revokeObjectURL(recs[k]);
+    recs[k]=URL.createObjectURL(new Blob(buf,{type:mr.mimeType||"audio/webm"}));
+    if(btn.isConnected){btn.classList.remove("on");btn.textContent="重录";const m=btn.nextElementSibling;if(m)m.hidden=false}
+  };
+  btn.classList.add("on");btn.textContent="停止";mr.start();
+}
+function playMine(k){if(!recs[k])return;stopNet();if("speechSynthesis" in window)speechSynthesis.cancel();if(!mine)mine=new Audio();mine.src=recs[k];const pr=mine.play();if(pr&&pr.catch)pr.catch(()=>toast("这段录音播放不了，重录一次试试"))}
+document.addEventListener("click",e=>{const r=e.target.closest("[data-rec]");if(r){toggleRec(r);return}const m=e.target.closest("[data-mine]");if(m)playMine(m.dataset.mine)});
+function pronDone(){return PRON.filter(g=>(state.pron[g.id]||{}).best>=7).length}
+function renderPron(){
+  P=null;
+  main.innerHTML=`
+  <section class="card">
+    <h2>发音纠正 · 广东话口音专项</h2>
+    <p style="margin:0">不用把音标全学一遍。广东人说英语，容易出问题的主要是下面 10 组音，一组一组练就行。</p>
+    <p class="muted small" style="margin:0">你的优势：广东话有 -m、-n、-ng 和 -p、-t、-k 结尾，这些音你天生就会，比说普通话的人容易。</p>
+    <div class="bar"><i style="width:${pronDone()*10}%"></i></div>
+    <span class="muted small">已过关 ${pronDone()} 组 / 共 10 组（听辨 8 题对 7 题算过关）</span>
+  </section>
+  <section class="stage">${PRON.map((g,i)=>{const s=state.pron[g.id]||{},ok=s.best>=7;
+    return `<button class="unit ${ok?"done":""}" data-p="${g.id}"><span class="no">${ok?"✓":i+1}</span><span class="t"><b>${esc(g.t)}</b><span class="en">${esc(g.ex)}</span></span>${ok?'<span class="pill good">已过关</span>':s.n?`<span class="pill gold">最好 ${s.best}/8</span>`:""}</button>`}).join("")}</section>
+  <p class="muted small" style="margin:0">每天练一组，5 分钟就够。先练你自己觉得最分不清的。</p>`;
+  main.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{P={g:PRON.find(x=>x.id===b.dataset.p),quiz:null};go("pg")});
+}
+function startQuiz(){
+  const g=P.g, q=[];let last=-1;
+  for(let n=0;n<8;n++){let i;do{i=Math.floor(Math.random()*g.pairs.length)}while(i===last);last=i;q.push({pair:g.pairs[i],a:Math.random()<.5?0:1})}
+  P.quiz={q,i:0,ok:0,answered:false};renderPG();window.scrollTo(0,0);
+}
+function renderPG(){
+  if(!P){go("pron");return}
+  const g=P.g, Q=P.quiz, no=PRON.indexOf(g)+1;
+  let h=`<div class="spread"><button class="btn ghost mini" id="quit">← 返回</button><span class="muted small">发音第 ${no} 组 · ${esc(g.t)}</span></div>`;
+  if(!Q){
+    const s=state.pron[g.id]||{};
+    h+=`<section class="card"><span class="label">为什么容易错</span><h2>${esc(g.t)}</h2><p style="margin:0">${esc(g.why)}</p><div class="point"><h3>怎么发</h3><span>${esc(g.how)}</span></div></section>
+    <section class="card"><span class="label">对比着听 · 左右两个轮流点</span><div class="pairs">${g.pairs.map(p=>p.map(w=>`<div class="pw">${sayBtn(w)}<span class="en">${esc(w)}</span></div>`).join("")).join("")}</div>
+    <button class="btn block" id="quiz">${s.n?"再练一次听辨":"开始听辨练习"}（8 题）</button>${s.n?`<span class="muted small">练过 ${s.n} 次，最好成绩 ${s.best} / 8</span>`:""}</section>
+    <section class="card"><span class="label">跟读并录音 · 听原声，录自己的，再对比</span>${g.sents.map((x,i)=>`<div class="sent">${sayBtn(x[0])}<div class="tx"><span class="en">${esc(x[0])}</span><span class="zh">${esc(x[1])}</span><div class="row" style="margin-top:6px">${sayBtn(x[0],true)}${recBtn(g.id+"-"+i)}</div></div></div>`).join("")}
+    <span class="muted small">录音只留在这个页面里，不会上传，关掉页面就没了。</span></section>`;
+  }else if(Q.i>=Q.q.length){
+    const pass=Q.ok>=7;
+    h+=`<section class="card flash"><span class="label">听辨完成</span><div class="big">${Q.ok} / 8</div><p style="margin:0">${pass?"这一组过关了。耳朵分得清，嘴巴就练得出来，接着做下面的跟读录音。":"还分不太清，没关系。回去把“对比着听”多点几遍，注意口型，明天再来一次。"}</p></section>
+    <div class="two"><button class="btn ghost" id="again">再练一次</button><button class="btn" id="backG">回到这一组</button></div>`;
+  }else{
+    const c=Q.q[Q.i];
+    h+=`<div class="bar"><i style="width:${Math.round(Q.i/8*100)}%"></i></div>
+    <section class="card"><span class="label">听辨 ${Q.i+1} / 8</span><div class="q">听一听，读的是哪一个？</div><div class="row">${sayBtn(c.pair[c.a])}${sayBtn(c.pair[c.a],true)}</div>
+    <div class="opts">${c.pair.map((o,i)=>`<button class="opt en" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></section>`;
+  }
+  main.innerHTML=h;
+  document.getElementById("quit").onclick=()=>{if(P.quiz){P.quiz=null;renderPG()}else go("pron")};
+  if(!Q){document.getElementById("quiz").onclick=startQuiz;return}
+  if(Q.i>=Q.q.length){
+    if(!Q.saved){Q.saved=true;const s=state.pron[g.id]||{best:0,n:0};state.pron[g.id]={best:Math.max(s.best,Q.ok),n:s.n+1};mark("pron")}
+    document.getElementById("again").onclick=startQuiz;
+    document.getElementById("backG").onclick=()=>{P.quiz=null;renderPG();window.scrollTo(0,0)};return;
+  }
+  const c=Q.q[Q.i];
+  setTimeout(()=>{if(P&&P.quiz===Q&&!Q.answered)speak(c.pair[c.a])},250);
+  main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(Q.answered)return;Q.answered=true;
+    const i=+b.dataset.i, ok=i===c.a;if(ok)Q.ok++;
+    main.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add("right")});
+    if(!ok)b.classList.add("wrong");
+    document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"答对了":"差一点"}</b><span class="why">再对比听一遍：${c.pair.map(w=>sayBtn(w)+' <span class="en">'+esc(w)+"</span>").join("　")}</span></div><button class="btn block" id="next" style="margin-top:10px">继续 →</button>`;
+    document.getElementById("next").onclick=()=>{Q.i++;Q.answered=false;renderPG();window.scrollTo(0,0)};
+  });
 }
 
 /* ---------------- 单词复习 ---------------- */
