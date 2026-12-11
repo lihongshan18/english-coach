@@ -593,6 +593,7 @@ function renderBank(){
   main.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{bankCat=b.dataset.c;render()});
 }
 
+const FAST=["u3","u10","u11","u11b"];
 function renderPlan(){
   main.innerHTML=`
   <section class="card">
@@ -603,6 +604,19 @@ function renderPlan(){
       <div><s>疯狂英语大声喊，不懂意思</s><span>→ 先听懂、看懂，再开口；跟读只读已经懂的句子</span></div>
       <div><s>课本内容跟生活没关系</s><span>→ 全部用你自己的素材：代码、报错、交易、澳洲小家电</span></div>
     </div>
+  </section>
+  <section class="card">
+    <span class="label">时间少就走这条</span>
+    <h2>快速路线：只练“看懂工作里的英文”</h2>
+    <p style="margin:0">不按顺序学完全部课程，只学看懂句子必需的 4 课，然后直接拿当天的真实材料练。大约一个月后，工作里常见的句子能看懂大意，不用逐词查。</p>
+    <div class="phase">
+      <span class="wk">第 1 周</span><div><b>只学 4 课，每天 10 分钟</b><br><span class="muted small">句子骨架、两节拆长句、四步读法。其余的课先跳过。</span>
+        <div class="row" style="margin-top:6px">${FAST.map(id=>{const u=UNITS.find(x=>x.id===id);return `<button class="btn ghost mini" data-fu="${id}">${state.done[id]?"✓ ":""}第 ${UNITS.indexOf(u)+1} 课 ${esc(u.title.split("：")[0])}</button>`}).join("")}</div></div>
+      <span class="wk">第 2–3 周</span><div><b>每天看 5 个句型</b><br><span class="muted small">三类材料一共 ${BANK.reduce((a,c)=>a+c.pats.length,0)} 个句型，先看你最常接触的那一类。句型认熟了，一句话的结构一眼能看出来，剩下一两个生词靠猜就能过。</span>
+        <div class="row" style="margin-top:6px"><button class="btn ghost mini" id="toBank">打开词库看句型</button></div></div>
+      <span class="wk">之后每天</span><div><b>拆一段当天的真实材料，5–10 分钟</b><br><span class="muted small">一条报错、一段 Qt 文档或一封客户邮件，按四步读法拆：找动词、括补充、读骨架、猜生词。卡住的词去词库查。</span></div>
+    </div>
+    <p class="muted small" style="margin:0"><b>三条技巧：</b>① 只练“看”，听、说、写先放下，回信套句型就行。② 用当天真要看的材料学，学到的每个词都马上用得上。③ 先认句型，后记单词。<br><b>要知道的：</b>这条路线不学拼读和发音，目标只是看懂；没有不花时间的办法，每天 10 分钟比周末集中学 2 小时有效，隔几天不碰就会忘。</p>
   </section>
   <section class="card">
     <h2>16 周路线</h2>
@@ -627,6 +641,8 @@ function renderPlan(){
     <h2>和 Claude 一起用</h2>
     <p style="margin:0">每学完一课，把练习里的句子换几个词自己造一句，发给 Claude 帮你改。遇到看不懂的报错、客户邮件，直接贴过来，让 Claude 带你拆。</p>
   </section>`;
+  main.querySelectorAll("[data-fu]").forEach(b=>b.onclick=()=>startLesson(b.dataset.fu));
+  document.getElementById("toBank").onclick=()=>go("bank");
 }
 
 /* ---------------- 课程流程 ---------------- */
