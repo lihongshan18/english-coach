@@ -113,6 +113,11 @@ main{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .cutline .chip.slash::before{content:"/ ";color:var(--accent);font-weight:600}
 .cutline .chip.good::before{color:var(--good)}
 .cutline .chip.miss{border-color:var(--bad);border-style:dashed}
+.cutline .chip.hit{border-color:var(--good);background:var(--good-soft)}
+.cutline .chip:disabled{cursor:default;color:var(--ink);opacity:1}
+.bd .ln{font-family:var(--en);font-size:17px;line-height:1.8}
+.bd .ln b{color:var(--accent);font-weight:600;border-bottom:2px solid var(--accent)}
+.bd .ln i{font-style:normal;color:var(--muted)}
 .fb{border-radius:11px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
 .fb.ok{background:var(--good-soft);color:var(--good)}
 .fb.no{background:var(--bad-soft);color:var(--bad)}
@@ -414,12 +419,60 @@ const BANK=[
   G("时间与数量","today=今天|tomorrow=明天|yesterday=昨天|this week=这周|next week=下周|within 24 hours=24 小时内|already=已经|yet=还（没）|still=仍然|soon=很快|later=稍后|by Friday=周五之前|at the moment=目前|usually=通常|once=一旦|each=每个|both=两个都|another=另一个|full=全额的|partial=部分的|extra=额外的")]}
 ];
 
+/* ---------------- 拆句练习（按难度排好的句子；只在末尾追加，编号不要改） ----------------
+   写法：[主要动词] (补充)。每行：编号, 级别, 句子, 整句意思, 骨架意思, [两个错误意思], [每段补充回答什么], 零件说明 */
+const LV=["","短句：谁 + 做什么","动词上的零件：will · -ed · not","句子中间插一段补充：that · who","补充在句尾：of · in · that","原因、时间、条件：because · when · if","转折和多段补充：but · although · unless"];
+const DRILLS=[
+[1,1,"The customer [wants] a refund.","客户想要退款。","客户想要退款。",["客户已经收到退款了。","我们想给客户退款。"],[],"没有零件，整句就是骨架：谁 + 做什么 + 什么东西。"],
+[2,1,"We [sell] kettles (in Australia).","我们在澳洲卖电水壶。","我们卖电水壶。",["我们从澳洲买电水壶。","澳洲的电水壶卖完了。"],["在哪卖：在澳洲"],"kettles 前面没有 the：说的是这一类东西。"],
+[3,1,"The build [failed].","构建失败了。","构建失败了。",["构建成功了。","开始构建。"],[],"-ed 贴在动词上：已经发生。"],
+[4,1,"I [need] the log file.","我需要那个日志文件。","我需要那个日志文件。",["我删掉了日志文件。","日志文件太多了。"],[],"the：你和对方都知道是哪个日志文件。"],
+[5,1,"The price [is] high today.","今天价格很高。","今天价格很高。",["今天价格很低。","价格今天会涨。"],[],"is 后面说“怎么样”。时间 today 放在句尾。"],
+[6,1,"[Check] the order number.","检查订单号。","检查订单号。",["订单号已经检查过了。","订单号是错的。"],[],"句子里没有“谁”，动词开头：是在叫对方做事。"],
+[7,2,"We [will send] the parcel (to Sydney) tomorrow.","我们明天会把包裹发到悉尼。","我们明天会发出包裹。",["我们昨天把包裹发到了悉尼。","包裹明天从悉尼发出。"],["发到哪：到悉尼"],"will 贴在动词上：还没发生。to 表示方向。"],
+[8,2,"The customer [received] the wrong item.","客户收到了错的商品。","客户收到了错的商品。",["客户会收到错的商品。","客户把错的商品退回来了。"],[],"received 带 -ed：已经发生。wrong 放在 item 前面，和中文一样。"],
+[9,2,"The program [is not] running.","程序没有在运行。","程序没有在运行。",["程序正在运行。","程序以后不会运行。"],[],"is not + 动词ing：现在没有在做。"],
+[10,2,"I [don't have] the tracking number.","我没有物流单号。","我没有物流单号。",["我有物流单号。","我不想要物流单号。"],[],"have 是做事的动词，否定借 don't。"],
+[11,2,"The order [was filled] (at 42.30).","订单以 42.30 成交了。","订单成交了。",["订单在 42.30 被拒绝了。","订单将以 42.30 成交。"],["成交在什么价位：42.30"],"was + 动词ed：被……了，而且已经发生。"],
+[12,2,"The market [will open] (in ten minutes).","市场十分钟后开盘。","市场将要开盘。",["市场十分钟前开盘了。","市场已经开了十分钟。"],["什么时候：十分钟后"],"in + 一段时间，和 will 一起用，意思是“……之后”。"],
+[13,2,"[Does] it [work] now?","它现在好用了吗？","它现在好用了吗？",["它现在好用了。","它现在不好用。"],[],"Does 开头是提问。主语是 it，所以用 Does 而不是 Do。"],
+[14,3,"The order (that you placed yesterday) [is not] ready.","你昨天下的那个订单还没准备好。","订单还没准备好。",["你昨天没有下订单。","订单昨天就准备好了。"],["哪个订单：你昨天下的"],"紧跟 that 的动词 placed 属于补充；补充后面的 is 才是主要动词。"],
+[15,3,"The kettle (that I bought last week) [does not work].","我上周买的那个电水壶不好用。","电水壶不好用。",["我上周没有买电水壶。","电水壶上周还好用。"],["哪个电水壶：我上周买的"],"bought 是 buy（买）的过去式，在 that 后面，属于补充。"],
+[16,3,"The customer (who called this morning) [wants] a new lid.","今早打过电话的那位客户想要一个新盖子。","客户想要一个新盖子。",["客户今天早上会打电话来。","新盖子今早寄给客户了。"],["哪位客户：今早打过电话的"],"who 用在人身上，that 用在东西上，作用一样：补充是哪一个。"],
+[17,3,"The file (that you need) [is] in the build folder.","你需要的那个文件在 build 文件夹里。","文件在 build 文件夹里。",["你需要建一个 build 文件夹。","build 文件夹里没有文件。"],["哪个文件：你需要的"],"补充只有三个词 that you need，后面的 is 是主要动词。"],
+[18,3,"The function (that returns the price) [is] slow.","返回价格的那个函数很慢。","函数很慢。",["这个函数会慢慢把价格调回去。","价格函数被删掉了。"],["哪个函数：返回价格的"],"returns 在 that 后面，属于补充；is 才是主要动词。"],
+[19,3,"The stock (that I bought yesterday) [fell] today.","我昨天买的那只股票今天跌了。","股票今天跌了。",["我今天买了昨天下跌的股票。","我昨天买的股票今天涨了。"],["哪只股票：我昨天买的"],"fell 是 fall（下跌）的过去式，不规则，不加 ed。"],
+[20,3,"The button (that opens the menu) [is] hidden.","打开菜单的那个按钮被隐藏了。","按钮被隐藏了。",["按钮打开了一个隐藏的菜单。","菜单里的按钮点不动。"],["哪个按钮：打开菜单的"],"hidden = 隐藏的，在 is 后面说“怎么样”。"],
+[21,3,"The parcel (that we shipped on Monday) [has arrived].","我们周一发出的那个包裹已经到了。","包裹已经到了。",["包裹周一会到。","我们周一才会发包裹。"],["哪个包裹：我们周一发出的"],"has + 动词ed：已经……了。"],
+[22,4,"Please [send] us a photo (of the box) (that arrived yesterday).","请发给我们一张昨天到的那个箱子的照片。","请发给我们一张照片。",["请在昨天把箱子的照片发来。","箱子的照片昨天已经到了。"],["什么的照片：箱子的","哪个箱子：昨天到的"],"补充可以一个接一个，翻成中文时从后往前挪：昨天到的 → 箱子的 → 照片。"],
+[23,4,"I [need] the log file (in the build folder).","我需要 build 文件夹里的那个日志文件。","我需要那个日志文件。",["我要把日志文件放进 build 文件夹。","build 文件夹需要清理日志。"],["哪个日志文件：build 文件夹里的"],"in 带出的补充放在东西后面，中文挪到前面加“的”。"],
+[24,4,"We [refunded] the customer (who returned the kettle).","我们给退回电水壶的那位客户退了款。","我们给那位客户退了款。",["客户收到退款后退回了电水壶。","我们把电水壶退给了客户。"],["哪位客户：退回了电水壶的"],"句子里有两个带 -ed 的动词：补充之前的 refunded 是主要动词。"],
+[25,4,"[Click] the button (at the top) (of the window).","点击窗口顶部的那个按钮。","点击那个按钮。",["点击按钮回到窗口顶部。","窗口顶部没有按钮。"],["哪里的按钮：顶部的","什么的顶部：窗口的"],"at the top of ... = 在……的顶部。"],
+[26,4,"[Returns] the number (of items) (in the list).","返回列表里的项数。","返回数量。",["返回列表里的第一项。","把一个数字加进列表。"],["什么的数量：项的","哪里的项：列表里的"],"Qt 文档的写法：省掉了主语 This function，直接从动词开始。"],
+[27,4,"The customer [asked] for a refund (for the order) (that arrived late).","客户要求给到货晚了的那个订单退款。","客户要求退款。",["客户来晚了，所以没拿到退款。","订单的退款到得很晚。"],["哪一单的退款：那个订单的","哪个订单：到货晚了的"],"asked for = 要求得到。arrived 在 that 后面，属于补充。"],
+[28,5,"This signal [is emitted] (when the user clicks the button).","用户点击按钮时发出这个信号。","这个信号被发出。",["用户收到信号后再点击按钮。","这个信号会自动点击按钮。"],["什么时候：用户点击按钮时"],"is emitted = 被发出。when 带出的是时间。Qt 文档固定句型。"],
+[29,5,"The parcel (that we shipped on Monday) [will arrive] tomorrow (because the courier is busy).","因为快递公司很忙，我们周一发出的包裹明天才到。","包裹明天到。",["快递公司周一很忙，所以明天才发货。","包裹周一就到，因为快递公司不忙。"],["哪个包裹：我们周一发出的","为什么：因为快递公司很忙"],"一句里三个动词：shipped 和 is 都在补充里，will arrive 是主要动词。"],
+[30,5,"(If the light is red), [check] the plug.","如果指示灯是红的，检查插头。","检查插头。",["检查插头之后指示灯会变红。","红灯表示插头没有问题。"],["什么情况下：指示灯是红的"],"If 开头的那一段是条件，逗号后面才是骨架。"],
+[31,5,"The order [was rejected] (because the price is too high).","订单被拒绝了，因为价格太高。","订单被拒绝了。",["价格太高，是因为订单被拒绝了。","订单把价格抬得太高了。"],["为什么：因为价格太高"],"was rejected = 被拒绝了。because 后面是原因。"],
+[32,5,"(When the program crashes), it [writes] a log file.","程序崩溃时，会写一个日志文件。","它会写一个日志文件。",["写日志文件的时候程序会崩溃。","程序崩溃后日志文件就没了。"],["什么时候：程序崩溃时"],"When 开头的那一段是时间，逗号后面的 it writes 才是骨架。"],
+[33,5,"We [will refund] you (as soon as we receive the item).","我们一收到商品就给您退款。","我们会给您退款。",["我们退款之后，您再把商品寄回来。","我们已经收到商品并退了款。"],["什么时候：一收到商品"],"as soon as = 一……就……。will 说明退款还没发生。"],
+[34,5,"[Returns] true (if the file exists).","文件存在就返回 true。","返回 true。",["文件不存在时返回 true。","返回 true 之后创建文件。"],["什么情况下：文件存在"],"exists = 存在。if 带出的是条件。"],
+[35,6,"The blender [works] well, but the lid (that came with it) [is] broken.","破壁机很好用，但是附带的盖子是坏的。","破壁机很好用，但是盖子是坏的。",["破壁机和盖子都坏了。","盖子很好，但是破壁机坏了。"],["哪个盖子：随机器附带的"],"but 连着两个骨架，各有一个主要动词；重点在 but 后面。"],
+[36,6,"(Although the box was damaged), the kettle [works] fine.","虽然箱子坏了，但电水壶是好用的。","电水壶是好用的。",["箱子没坏，但电水壶坏了。","因为箱子坏了，电水壶也不好用。"],["让步：虽然箱子坏了"],"Although = 虽然。它带的那段是次要的，逗号后面才是重点。"],
+[37,6,"We [cannot ship] today (unless you pay) (before 3 pm).","除非您下午 3 点前付款，否则我们今天发不了货。","我们今天发不了货。",["即使您下午 3 点前付款，我们也发不了货。","我们今天下午 3 点发货。"],["除非怎样：您付款","什么时候之前：下午 3 点前"],"unless = 除非。意思是：3 点前付了款，今天就能发。"],
+[38,6,"The order (that failed yesterday) [was sent] again (after the market opened).","昨天失败的那个订单在开盘后重新发出了。","订单被重新发出了。",["开盘后订单又失败了。","昨天的订单在今天开盘前撤掉了。"],["哪个订单：昨天失败的","什么时候：开盘之后"],"failed 和 opened 都在补充里，was sent 是主要动词。"],
+[39,6,"However, the item (that you ordered) [is] out of stock.","不过，您订的那件商品缺货了。","不过，这件商品缺货了。",["不过，您订的商品已经发货了。","您没有订缺货的商品。"],["哪件商品：您订的"],"However 放句首表示转折，后面多半是坏消息。out of stock = 缺货。"],
+[40,6,"The function [returns] false (if the list is empty) (or if the index is invalid).","列表为空或者下标无效时，函数返回 false。","函数返回 false。",["列表为空而且下标无效时才返回 true。","函数会把列表清空。"],["什么情况下：列表为空","或者：下标无效"],"两个 if 用 or 连着，满足任何一个都返回 false。"],
+[41,6,"The customer (who ordered the rice cooker last week) [has asked] for a refund (because the lid arrived damaged).","上周订电饭煲的那位顾客要求退款，因为盖子到货时坏了。","顾客要求退款。",["顾客上周要求退掉电饭煲的盖子。","顾客上周收到了退款和新盖子。"],["哪位顾客：上周订电饭煲的","为什么：因为盖子到货时坏了"],"第 12 课的例句。ordered 和 arrived 都在补充里，has asked 是主要动词。"],
+[42,6,"Your order [has been shipped], but the tracking number (that we sent you) [was] wrong.","您的订单已发货，但我们发给您的物流单号是错的。","您的订单已发货，但物流单号是错的。",["您的订单没有发货，因为物流单号错了。","我们发错了货，但物流单号是对的。"],["哪个物流单号：我们发给您的"],"has been shipped = 已经被发出。but 后面才是这封邮件要说的事。"]
+];
+
 /* ---------------- 进度存储（本设备 + 云端同步） ---------------- */
 const INTERVAL=[0,1,2,4,7,15,30];
 const KEY="eng-coach-v1";
 let state=blank();
 let db=null, uid=null, docRef=null, tts=null;
-function blank(){return {v:1,updated:0,done:{},words:{},days:{},pron:{}}}
+function blank(){return {v:1,updated:0,done:{},words:{},days:{},pron:{},drill:{ok:{},redo:{}}}}
 function today(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return today(d)}
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1)state=Object.assign(blank(),s)}catch(e){}
@@ -517,10 +570,10 @@ let toastT;function toast(t){const el=document.getElementById("toast");el.textCo
 let view="today";
 const main=document.getElementById("main");
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;go(b.dataset.v)});
-function go(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v||(v==="lesson"&&b.dataset.v==="units")||(v==="review"&&b.dataset.v==="words")||(v==="pg"&&b.dataset.v==="pron"))));render();window.scrollTo(0,0)}
+function go(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v||(v==="lesson"&&b.dataset.v==="units")||(v==="review"&&b.dataset.v==="words")||(v==="pg"&&b.dataset.v==="pron")||(v==="drill"&&b.dataset.v==="today"))));render();window.scrollTo(0,0)}
 function render(){
   const s=streak();document.getElementById("streakTop").textContent=s?`已连续学习 ${s} 天`:"今天开始第一天";
-  ({today:renderToday,units:renderUnits,words:renderWords,bank:renderBank,plan:renderPlan,lesson:renderLesson,review:renderReview,pron:renderPron,pg:renderPG})[view]();
+  ({today:renderToday,units:renderUnits,words:renderWords,bank:renderBank,plan:renderPlan,lesson:renderLesson,review:renderReview,pron:renderPron,pg:renderPG,drill:renderDrill})[view]();
 }
 
 function renderToday(){
@@ -537,6 +590,9 @@ function renderToday(){
     <div class="stat gold"><b>${streak()}</b><span>连续天数</span></div>
     <div class="stat"><b>${doneN}<small style="font-size:14px;color:var(--muted)">/${UNITS.length}</small></b><span>已学课程</span></div>
     <div class="stat"><b>${learned}</b><span>已学单词</span></div>
+  </section>
+  <section class="card">
+    <div class="spread"><div><span class="label">拆句练习 · 自己拆，马上对答案</span><br><span class="muted small">${d.drill?"今天已练过。":""}已拆对 ${drillOkN()} 句 / 共 ${DRILLS.length} 句${drillDue().length?`，有 ${drillDue().length} 句该重拆`:""}。每次 5 句，约 5 分钟</span></div><button class="btn ghost" id="goDrill">拆 5 句</button></div>
   </section>
   <section class="card">
     <h2>每天三件事</h2>
@@ -559,6 +615,7 @@ function renderToday(){
   </section>`;
   const gl=document.getElementById("goLesson");if(gl)gl.onclick=()=>startLesson(nu.id);
   const gr=document.getElementById("goReview");if(gr)gr.onclick=startReview;
+  document.getElementById("goDrill").onclick=()=>startDrill(true);
   document.getElementById("goPron").onclick=()=>go("pron");
   document.getElementById("readDone").onclick=()=>{mark("read");render()};
 }
@@ -629,7 +686,8 @@ function renderPlan(){
         <div class="row" style="margin-top:6px">${FAST.map(id=>{const u=UNITS.find(x=>x.id===id);return `<button class="btn ghost mini" data-fu="${id}">${state.done[id]?"✓ ":""}第 ${UNITS.indexOf(u)+1} 课 ${esc(u.title.split("：")[0])}</button>`}).join("")}</div></div>
       <span class="wk">第 2–3 周</span><div><b>每天看 5 个句型</b><br><span class="muted small">三类材料一共 ${BANK.reduce((a,c)=>a+c.pats.length,0)} 个句型，先看你最常接触的那一类。句型认熟了，一句话的结构一眼能看出来，剩下一两个生词靠猜就能过。</span>
         <div class="row" style="margin-top:6px"><button class="btn ghost mini" id="toBank">打开词库看句型</button></div></div>
-      <span class="wk">之后每天</span><div><b>拆一段当天的真实材料，5–10 分钟</b><br><span class="muted small">一条报错、一段 Qt 文档或一封客户邮件，按四步读法拆：找动词、括补充、读骨架、猜生词。卡住的词去词库查。</span></div>
+      <span class="wk">之后每天</span><div><b>先拆 5 句练习，再拆一段真实材料</b><br><span class="muted small">拆句练习里的句子按难度排好，每句自己点出动词、选意思，马上能看到完整拆法，拆错的过两天再出现。练熟后再拿当天的报错、文档或客户邮件来拆，卡住的词去词库查。</span>
+        <div class="row" style="margin-top:6px"><button class="btn ghost mini" id="toDrill">去拆句练习</button></div></div>
     </div>
     <p class="muted small" style="margin:0"><b>三条技巧：</b>① 只练“看”，听、说、写先放下，回信套句型就行。② 用当天真要看的材料学，学到的每个词都马上用得上。③ 先认句型，后记单词。<br><b>要知道的：</b>这条路线不学拼读和发音，目标只是看懂；没有不花时间的办法，每天 10 分钟比周末集中学 2 小时有效，隔几天不碰就会忘。</p>
   </section>
@@ -658,6 +716,7 @@ function renderPlan(){
   </section>`;
   main.querySelectorAll("[data-fu]").forEach(b=>b.onclick=()=>startLesson(b.dataset.fu));
   document.getElementById("toBank").onclick=()=>go("bank");
+  document.getElementById("toDrill").onclick=()=>startDrill(true);
 }
 
 /* ---------------- 课程流程 ---------------- */
@@ -906,6 +965,77 @@ function renderPG(){
     document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"答对了":"差一点"}</b><span class="why">再对比听一遍：${c.pair.map(w=>sayBtn(w)+' <span class="en">'+esc(w)+"</span>").join("　")}</span></div><button class="btn block" id="next" style="margin-top:10px">继续 →</button>`;
     document.getElementById("next").onclick=()=>{Q.i++;Q.answered=false;renderPG();window.scrollTo(0,0)};
   });
+}
+
+/* ---------------- 拆句练习 ---------------- */
+function drillOf(id){const r=DRILLS.find(x=>x[0]===id);return r&&{id:r[0],lv:r[1],m:r[2],zh:r[3],sk:r[4],x:r[5],sup:r[6],n:r[7]}}
+function parseM(m){const out=[];let v=false,s=-1,sn=-1;m.split(" ").forEach(t=>{if(t.includes("(")){sn++;s=sn}if(t.includes("["))v=true;out.push({w:t.replace(/[\[\]()]/g,""),v:v&&s<0,s});if(t.includes("]"))v=false;if(t.includes(")"))s=-1});return out}
+function plainOf(m){return m.replace(/[\[\]()]/g,"")}
+function skelOf(m){const p=plainOf(m);let t=parseM(m).filter(x=>x.s<0).map(x=>x.w).join(" ").replace(/^[,\s]+/,"").replace(/,$/,"");t=t.charAt(0).toUpperCase()+t.slice(1);if(!/[.?!]$/.test(t))t+=p.slice(-1);return t}
+function drillState(){if(!state.drill)state.drill={ok:{},redo:{}};if(!state.drill.ok)state.drill.ok={};if(!state.drill.redo)state.drill.redo={};return state.drill}
+function drillDue(){const d=drillState(),t=today();return DRILLS.map(r=>r[0]).filter(id=>d.redo[id]&&d.redo[id]<=t)}
+function drillFresh(){const d=drillState();return DRILLS.map(r=>r[0]).filter(id=>!d.ok[id]&&!d.redo[id])}
+function drillOkN(){const d=drillState();return DRILLS.filter(r=>d.ok[r[0]]).length}
+let D=null;
+function startDrill(again){
+  let q=drillDue().concat(drillFresh()).slice(0,5);
+  if(!q.length&&again)q=shuffle(DRILLS.map(r=>r[0])).slice(0,5);
+  if(!q.length){toast("句子都拆对了，可以点“再练 5 句”随机复习");return}
+  D={q,i:0,step:0,pick:-1,vOk:false,mOk:false,order:null,right:0,free:!!again&&!drillDue().length&&!drillFresh().length};
+  go("drill");
+}
+function renderDrill(){
+  if(!D){go("today");return}
+  if(D.i>=D.q.length){
+    mark("drill");
+    const left=drillFresh().length, back=Object.keys(drillState().redo).length;
+    main.innerHTML=`<section class="card flash"><span class="label">这一组拆完了</span><div class="big">${D.right} / ${D.q.length}</div><p style="margin:0">动词和意思都对才算拆对。拆错的句子过两天会再出现${back?`（现在有 ${back} 句等着重拆）`:""}。${left?`还有 ${left} 句没拆过。`:"全部句子都拆过了。"}</p></section><div class="two"><button class="btn ghost" id="home">回到今天</button><button class="btn" id="more">再练 5 句</button></div>`;
+    document.getElementById("home").onclick=()=>{D=null;go("today")};
+    document.getElementById("more").onclick=()=>startDrill(true);return;
+  }
+  const d=drillOf(D.q[D.i]), tk=parseM(d.m), plain=plainOf(d.m);
+  let h=`<div class="spread"><button class="btn ghost mini" id="quit">← 返回</button><span class="muted small">拆句 ${D.i+1} / ${D.q.length}</span></div><div class="bar"><i style="width:${Math.round(D.i/D.q.length*100)}%"></i></div>
+  <section class="card"><span class="label">第 ${d.lv} 级 · ${esc(LV[d.lv])}</span>`;
+  if(D.step===0){
+    const done=D.pick>=0;
+    h+=`<div class="q">第一步：点出主要动词</div><span class="muted small">整句话的核心动作是哪个词？跟在 that / who / because / if 后面的动词属于补充，不算。</span>
+    <div class="row">${sayBtn(plain)}${sayBtn(plain,true)}</div>
+    <div class="cutline">${tk.map((x,i)=>{let c="chip";if(done){if(x.v)c+=" hit";else if(i===D.pick)c+=" miss"}return `<button class="${c}" data-i="${i}" ${done?"disabled":""}>${esc(x.w)}</button>`}).join("")}</div>`;
+    if(done){
+      const verb=tk.filter(x=>x.v).map(x=>x.w.replace(/[,.?!]$/,"")).join(" "), p=tk[D.pick];
+      h+=`<div class="fb ${D.vOk?"ok":"no"}"><b>${D.vOk?"找对了":"差一点"}</b><span class="why">主要动词是 <span class="en">${esc(verb)}</span>。${!D.vOk&&p.s>=0?`你点的 <span class="en">${esc(p.w)}</span> 在一段补充里，不是主要动词。`:""}</span></div><button class="btn block" id="next">第二步：选意思 →</button>`;
+    }
+  }else{
+    const done=D.step===2;
+    h+=`<div class="q">第二步：整句是什么意思？</div><div class="sent">${sayBtn(plain)}<div class="tx"><span class="en">${esc(plain)}</span></div></div>
+    <div class="opts">${D.order.map(k=>{const t=k===0?d.zh:d.x[k-1];let c="opt";if(done){if(k===0)c+=" right";else if(k===D.pickM)c+=" wrong"}return `<button class="${c}" data-k="${k}" ${done?"disabled":""}>${esc(t)}</button>`}).join("")}</div>`;
+    if(done)h+=`<div class="fb ${D.mOk?"ok":"no"}"><b>${D.mOk&&D.vOk?"这句拆对了":D.mOk?"意思对了，动词要再看看":"差一点，看下面的拆法"}</b></div>`;
+  }
+  h+=`</section>`;
+  if(D.step===2){
+    const segs=[];tk.forEach(x=>{const L=segs[segs.length-1];if(L&&L.s===x.s&&L.v===x.v)L.w.push(x.w);else segs.push({s:x.s,v:x.v,w:[x.w]})});
+    const sups=segs.filter(g=>g.s>=0), sk=skelOf(d.m);
+    h+=`<section class="card bd"><span class="label">完整拆法</span>
+      <div class="ln">${segs.map(g=>g.s>=0?`<i>(${esc(g.w.join(" "))})</i>`:g.v?`<b>${esc(g.w.join(" "))}</b>`:esc(g.w.join(" "))).join(" ")}</div>
+      <div class="phase">
+        <span class="wk">骨架</span><div><div class="sent">${sayBtn(sk)}<div class="tx"><span class="en">${esc(sk)}</span><span class="zh">${esc(d.sk)}</span></div></div></div>
+        ${sups.map((g,k)=>`<span class="wk">补充${sups.length>1?" "+(k+1):""}</span><div><span class="en">${esc(g.w.join(" ").replace(/[,.]$/,""))}</span><br><span class="muted small">${esc(d.sup[k]||"")}</span></div>`).join("")}
+        <span class="wk">零件</span><div class="small">${esc(d.n)}</div>
+        <span class="wk">整句</span><div>${esc(d.zh)}</div>
+      </div>
+    </section><button class="btn block" id="next">${D.i+1<D.q.length?"下一句 →":"看结果 →"}</button>`;
+  }
+  main.innerHTML=h;
+  document.getElementById("quit").onclick=()=>{D=null;go("today")};
+  if(D.step===0&&D.pick<0)main.querySelectorAll(".cutline .chip").forEach(b=>b.onclick=()=>{D.pick=+b.dataset.i;D.vOk=tk[D.pick].v;renderDrill()});
+  if(D.step===1)main.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    D.pickM=+b.dataset.k;D.mOk=D.pickM===0;D.step=2;
+    const ok=D.vOk&&D.mOk, st=drillState();
+    if(ok){D.right++;st.ok[d.id]=1;delete st.redo[d.id]}else if(!D.free){delete st.ok[d.id];st.redo[d.id]=addDays(2)}
+    save();renderDrill();
+  });
+  const nb=document.getElementById("next");
+  if(nb)nb.onclick=()=>{if(D.step===0){D.step=1;D.order=shuffle([0,1,2])}else{D.i++;D.step=0;D.pick=-1;D.vOk=false;D.mOk=false;D.order=null}renderDrill();window.scrollTo(0,0)};
 }
 
 /* ---------------- 单词复习 ---------------- */
