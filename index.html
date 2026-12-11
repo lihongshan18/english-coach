@@ -750,7 +750,10 @@ function renderLesson(){
     h+=`<div class="two"><button class="btn ghost" id="home">回到今天</button>${nx?`<button class="btn" id="nextUnit">下一课</button>`:""}</div>`;
   }
   main.innerHTML=h;
-  document.getElementById("quit").onclick=()=>go("units");
+  document.getElementById("quit").onclick=()=>{ // 返回上一层：单词页→讲解页；练习→单词页（练习从头做）；讲解页和完成页→课程列表
+    if(st.k==="words"){L.step=0}else if(st.k==="ex"){L.step=1;L.right=0;L.answered=false;L.pick=[];L.cuts=new Set();L.order=null}else{go("units");return}
+    renderLesson();window.scrollTo(0,0);
+  };
   const nb=document.getElementById("next");if(nb)nb.onclick=advance;
   if(st.k==="ex")bindEx(st.e);
   if(st.k==="done"){
