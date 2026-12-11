@@ -28,7 +28,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .brand h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.02em}
 .brand small{color:var(--muted);font-size:12.5px}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
 nav button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:9px;cursor:pointer}
 nav button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
 button:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -129,6 +129,24 @@ main{display:flex;flex-direction:column;gap:14px;padding-top:6px}
 .btn.rec.on{background:var(--bad-soft);color:var(--bad)}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .pw{display:flex;align-items:center;gap:10px;font-size:18px;min-width:0}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cats button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);padding:9px 4px;border-radius:10px;cursor:pointer}
+.cats button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pat{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid var(--line)}
+.pat:first-of-type{border-top:0;padding-top:2px}
+.pat .p{font-family:var(--en);font-weight:600;font-size:15.5px;color:var(--accent)}
+.pat .m{font-size:13.5px;color:var(--muted)}
+.grp{border-top:1px solid var(--line)}
+.grp:first-of-type{border-top:0}
+.grp summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:10px;list-style:none}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary span{font-weight:400;font-size:13px;color:var(--muted)}
+.bw{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 16px;padding-bottom:10px}
+.bw div{display:flex;align-items:center;gap:8px;padding:4px 0;min-width:0}
+.bw .say{width:28px;height:28px}
+.bw .say svg{width:14px;height:14px}
+.bw .en{font-size:16px;font-weight:500}
+.bw .zh{font-size:13.5px;color:var(--muted)}
 .sync{font-size:12.5px;color:var(--muted);text-align:center;padding-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:20px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
@@ -148,6 +166,7 @@ main{display:flex;flex-direction:column;gap:14px;padding-top:6px}
       <button data-v="units">课程</button>
       <button data-v="pron">发音</button>
       <button data-v="words">单词</button>
+      <button data-v="bank">词库</button>
       <button data-v="plan">计划</button>
     </nav>
   </header>
@@ -252,7 +271,7 @@ const UNITS=[
  ex:[{t:"cut",s:"The build is slow because the computer is busy",cuts:[4],tip:"在 because 前面切。意思：电脑很忙，所以编译很慢。"},
      {t:"cut",s:"I check the log when the program crashes",cuts:[4],tip:"在 when 前面切。意思：程序崩溃时，我看日志。"},
      {t:"cut",s:"Please restart the program if it does not work",cuts:[4],tip:"在 if 前面切。意思：如果程序不好用，请重启。"},
-     {t:"cut",s:"The program exits when you open two windows because they use the same file",cuts:[3,7],tip:"两刀：when 前和 because 前。意思：打开两个窗口时程序会退出，因为它们用同一个文件。"},
+     {t:"cut",s:"The program exits when you open two windows because they use the same file",cuts:[3,8],tip:"两刀：when 前和 because 前。意思：打开两个窗口时程序会退出，因为它们用同一个文件。"},
      {t:"mc",q:"We ship after you pay. 是什么意思？",say:"We ship after you pay.",opts:["你付款后我们发货","我们发货后你付款","我们付款后发货"],a:0,tip:"after you pay = 在你付款之后，中文放前面说。"}]},
 {id:"u11",stage:2,title:"拆长句（二）",sub:"that 补充说明",
  why:"英文先说东西，再用 that 补充是哪一个；中文正好反过来，把补充放前面加“的”。这是读不懂长句的最大原因，这一课专门练它。",
@@ -263,6 +282,17 @@ const UNITS=[
      {t:"cut",s:"We will refund the order that you placed yesterday",cuts:[5],tip:"在 that 前切。意思：我们会退还你昨天下的订单的款。"},
      {t:"mc",q:"refund 是什么意思？",opts:["退款","退货","地址"],a:0,tip:"re-fund，fund 是钱、资金。"},
      {t:"cut",s:"Please check the log file that is in the build folder to find the error",cuts:[5,11],tip:"两刀：that 前、to 前。这句你在聊天里已经切对过。"}]},
+{id:"u11b",stage:2,title:"四步读法：读懂一整段",sub:"找动词 · 括补充 · 读骨架 · 生词先猜",
+ why:"前面学了句子骨架和拆长句，这一课把它们合成一套固定的读法。以后看到任何一段英文都按这四步走：不逐词翻译，先抓住每句的“谁 + 做什么”，其余的当补充信息后看。",
+ points:[{h:"四步读法",b:"① 先找动词：动词左边是“谁”，右边是“做了什么”。② 把补充信息先括起来：in / on / at / for / with / by 开头的短语，和 that / which / who / when / if / because 带出的一段，先跳过。③ 读出骨架，懂了大意，再回头看括号里的内容，它们回答的是“什么时候、在哪、哪一个、为什么”。④ 生词先猜，不要停下来查；一段读完，只查挡住骨架的词。",s:[["The customer has asked for a refund.","顾客要求退款。（这是下面那个长句的骨架，只有 7 个词）"],["The customer (who ordered the rice cooker last week) has asked for a refund (because the lid arrived damaged).","上周订电饭煲的那位顾客要求退款，因为盖子到货时坏了。"]]},
+  {h:"读整段时再加两条",b:"① 先看每段第一句：英文习惯把结论放在段首，后面是解释和例子。② 盯住转折词 but / however / although / unless：后面往往才是对方真正要说的话。",s:[["The kettle works well, but the lid is loose.","水壶很好用，但是盖子松了。（重点在 but 后面）"],["We cannot ship today unless you pay before 3 pm.","除非你下午 3 点前付款，否则我们今天发不了货。"]]}],
+ words:[["asked","要求了；问了","ask · ed","He asked for a refund.","他要求退款。"],["ordered","订购了","or · der · ed","She ordered a kettle.","她订了一个电水壶。"],["lid","盖子","l · i · d","The lid is loose.","盖子松了。"],["but","但是","b · u · t","It works, but it is slow.","能用，但是很慢。"],["however","然而；不过","how · e · ver","However, the box was damaged.","不过，箱子坏了。"],["unless","除非","un · less","unless you pay today","除非你今天付款"],["although","虽然","al · though","although it is new","虽然它是新的"]],
+ ex:[{t:"mc",q:"第一步找动词：这句话的核心动词是哪个？",say:"The customer who ordered the rice cooker last week has asked for a refund.",opts:["has asked","ordered","cooker"],a:0,tip:"ordered 在 who 带出的补充里，说明是哪个顾客；整句的核心动作是 has asked（要求了）。"},
+     {t:"cut",s:"The customer who ordered the rice cooker last week has asked for a refund",cuts:[2,9],tip:"两刀：who 前、has 前。中间那段是补充（哪个顾客），先跳过；骨架是 The customer has asked for a refund."},
+     {t:"mc",q:"The order that failed yesterday was sent again after the market opened. 这句的骨架是？",say:"The order that failed yesterday was sent again after the market opened.",opts:["The order was sent again.","The order failed yesterday.","The market opened."],a:0,tip:"that failed yesterday 说明是哪个订单，after the market opened 说明什么时候，都是补充。"},
+     {t:"cut",s:"The order that failed yesterday was sent again after the market opened",cuts:[2,5,8],tip:"三刀：that 前、was 前、after 前。意思：昨天失败的那个订单，开盘后重新发出去了。"},
+     {t:"mc",q:"客户写：The blender is great, but it stopped working after two days. 对方真正要说的是？",say:"The blender is great, but it stopped working after two days.",opts:["用了两天就坏了","破壁机很好","两天后才收到"],a:0,tip:"盯住 but，后面才是重点。stopped working = 不工作了。"},
+     {t:"mc",q:"读到 The lid arrived dented. 不认识 dented，最好的做法是？",say:"The lid arrived dented.",opts:["先猜：盖子到货时有问题，接着往下读","马上停下来查词典","整句跳过不看"],a:0,tip:"骨架已经懂了：盖子到了，状态不好。dented = 有凹痕的，读完整段再查也不迟。"}]},
 {id:"u12",stage:3,title:"回复澳洲客户",sub:"五个万能句子",
  why:"跨境电商的客服邮件，八成用得上下面五句。先把它们读熟、能拼出来，剩下的照着改词就行。",
  points:[{h:"五个万能句子",b:"每句点喇叭听，跟读三遍。语音优先用澳洲口音，跟你的客户一样。",s:[["Thank you for your order.","谢谢您的订单。"],["Sorry for the delay.","抱歉延误了。"],["Your parcel will arrive in 3 to 5 days.","您的包裹 3 到 5 天内送到。"],["Here is your tracking number.","这是您的物流单号。"],["Please send us a photo of the damaged item.","请发一张损坏商品的照片给我们。"]]}],
@@ -290,6 +320,83 @@ const UNITS=[
      {t:"order",zh:"更新订单表",w:["Update","the","order","table"],tip:"Update + 什么东西。"},
      {t:"mc",q:"Remove unused logs 是什么意思？",opts:["删除没用的日志","新增日志","更新日志"],a:0,tip:"remove 删除，unused 没用到的。"},
      {t:"order",zh:"支持小屏幕",w:["Support","small","screens"],tip:"small 放在 screens 前面。"}]}
+];
+
+/* ---------------- 工作词库（三类材料的常用词 + 句型） ---------------- */
+const G=(h,s)=>({h,w:s.split("|").map(x=>x.split("="))});
+const BANK=[
+{id:"qt",name:"Qt 文档",desc:"读 Qt 帮助文档、编译输出和报错时最常见的词。",
+ pats:[
+  ["Returns X.","函数说明的第一句几乎都是它：返回什么。省掉了主语 This function。","Returns the number of items in the list.","返回列表里的项数。"],
+  ["Returns true if …; otherwise returns false.","满足条件返回 true，否则返回 false。","Returns true if the file exists; otherwise returns false.","文件存在就返回 true，否则返回 false。"],
+  ["Sets the X to Y.","把 X 设成 Y。","Sets the width of the widget to w.","把控件的宽度设为 w。"],
+  ["This property holds X.","属性说明的固定开头：这个属性存的是什么。","This property holds whether the button is checked.","这个属性表示按钮是否被选中。"],
+  ["This signal is emitted when ….","什么时候发出这个信号。","This signal is emitted when the user clicks the button.","用户点击按钮时发出这个信号。"],
+  ["Constructs a X with the given parent.","构造函数的说明：用给定的父对象创建一个 X。","Constructs a dialog with the given parent.","用给定的父对象构造一个对话框。"],
+  ["By default, X is Y.","默认情况下是什么。","By default, this property is false.","这个属性默认是 false。"],
+  ["If …, this function does nothing.","某种情况下函数什么都不做。","If the list is empty, this function does nothing.","列表为空时，这个函数什么都不做。"],
+  ["X must be called before Y.","调用顺序的要求。must = 必须。","This function must be called before show().","这个函数必须在 show() 之前调用。"],
+  ["Note: … / Warning: …","Note 是提醒，Warning 是不照做会出错。两种都要读。","Warning: Do not delete the object in this slot.","警告：不要在这个槽里删除该对象。"],
+  ["X takes ownership of Y.","所有权交给 X，由 X 负责删除，你不用再 delete。","The layout takes ownership of the widget.","布局接管这个控件的所有权。"],
+  ["This function was introduced in Qt X.","从哪个版本才有。版本低就用不了。","This function was introduced in Qt 5.12.","这个函数是 Qt 5.12 引入的。"],
+  ["X is deprecated. Use Y instead.","X 已废弃，改用 Y。instead = 作为替代。","This function is deprecated. Use setText() instead.","这个函数已废弃，请改用 setText()。"],
+  ["See also X.","另请参阅，后面是相关函数的名字。","See also setEnabled().","另请参阅 setEnabled()。"],
+  ["Cannot / Could not / Failed to + 动词","报错的三种开头，意思都是“没能做成某事”。","Failed to load the plugin.","加载插件失败。"],
+  ["undefined reference to X / unresolved external symbol X","链接报错：找不到 X 的实现，多半是少了库或少了源文件。","undefined reference to MainWindow::onClicked()","找不到 MainWindow::onClicked() 的实现。"]],
+ groups:[
+  G("界面与控件","widget=控件|window=窗口|dialog=对话框|button=按钮|label=文字标签|layout=布局|menu=菜单|toolbar=工具栏|status bar=状态栏|tab=标签页|list=列表|table=表格|tree=树|view=视图|model=数据模型|item=项|row=行|column=列|cell=单元格|scroll bar=滚动条|cursor=光标|icon=图标|font=字体|color=颜色|style=样式|pixel=像素|size=尺寸|width=宽度|height=高度|margin=外边距|spacing=间距|parent=父对象|child=子对象|focus=焦点|visible=可见的|hidden=隐藏的|enabled=可用的|disabled=禁用的|checked=选中的|selected=被选择的"),
+  G("信号、事件与动作","signal=信号|slot=槽|emit=发出（信号）|connect=连接|disconnect=断开连接|event=事件|handler=处理函数|click=点击|press=按下|release=松开；发布版|hover=鼠标悬停|drag=拖动|drop=放下|resize=调整大小|move=移动|show=显示|hide=隐藏|paint=绘制|update=更新|refresh=刷新|trigger=触发|notify=通知|timer=定时器|timeout=超时|thread=线程|queue=队列|loop=循环|block=阻塞|asynchronous=异步的|pending=等待处理的"),
+  G("类与函数","class=类|object=对象|instance=实例|function=函数|method=方法|member=成员|property=属性|parameter=参数|argument=实参|return=返回|value=值|type=类型|pointer=指针|reference=引用|constant=常量|static=静态的|virtual=虚的|inherit=继承|override=重写|overload=重载|implement=实现|constructor=构造函数|destructor=析构函数|enum=枚举|flag=标志位|template=模板|namespace=命名空间|macro=宏|string=字符串|integer=整数|boolean=布尔值|array=数组|container=容器|iterator=迭代器|index=下标|null=空|default=默认的|optional=可选的|ownership=所有权"),
+  G("文档里的常用动词","specify=指定|provide=提供|contain=包含|describe=描述|represent=表示|indicate=表明|determine=决定|define=定义|declare=声明|create=创建|destroy=销毁|delete=删除|set=设置|get=获取|call=调用|invoke=调用|pass=传入|handle=处理|store=存储|load=加载|save=保存|read=读取|write=写入|parse=解析|convert=转换|copy=复制|append=追加到末尾|insert=插入|remove=移除|replace=替换|clear=清空|reset=重置|initialize=初始化|enable=启用|disable=禁用|allow=允许|prevent=阻止|require=需要|ensure=确保|ignore=忽略|fail=失败|succeed=成功|cause=导致|affect=影响|depend on=依赖于|support=支持|introduce=引入|deprecated=已废弃的|obsolete=已过时的"),
+  G("构建与报错","build=构建|compile=编译|link=链接|debug=调试|error=错误|warning=警告|exception=异常|crash=崩溃|memory=内存|leak=泄漏|undefined=未定义的|unresolved=无法解析的|symbol=符号|library=库|module=模块|plugin=插件|header file=头文件|source file=源文件|path=路径|directory=目录|version=版本|platform=平台|install=安装|deploy=部署|configure=配置|output=输出|input=输入|log=日志|assert=断言|invalid=无效的|missing=缺少的|denied=被拒绝的|permission=权限|available=可用的|compatible=兼容的|expected=期望的|unexpected=意外的"),
+  G("连接句子的小词","note=注意|by default=默认情况下|otherwise=否则|instead=作为替代；改用|unless=除非|whether=是否|also=也|only=只|both=两者都|either=两者之一|neither=两者都不|each=每个|every=每一个|same=相同的|different=不同的|current=当前的|previous=上一个|next=下一个|first=第一个|last=最后一个|empty=空的|valid=有效的|existing=已存在的|corresponding=对应的|given=给定的|specified=指定的|following=下面的|above=上面的|equivalent=等价的|similar=类似的|see also=另请参阅|for example=例如|in this case=这种情况下|since=自……起|until=直到|while=当……时；而")]},
+{id:"trade",name:"交易术语",desc:"交易软件界面、下单提示、行情和结单里最常见的词。",
+ pats:[
+  ["Buy / Sell + 数量 + shares of X at + 价格","下单指令的标准说法。at 后面是价格。","Buy 100 shares of AAPL at 185.50.","以 185.50 买入 100 股 AAPL。"],
+  ["Your order has been + filled / cancelled / rejected.","订单状态通知：已成交 / 已撤销 / 已拒绝。","Your order has been partially filled.","您的订单已部分成交。"],
+  ["Order rejected: + 原因","拒单提示，冒号后面是原因。","Order rejected: insufficient buying power.","订单被拒绝：购买力不足。"],
+  ["Unable to + 动词: + 原因","操作没成功，冒号后面是原因。","Unable to cancel order: the order is already filled.","无法撤单：订单已成交。"],
+  ["X is up / down + 百分比","涨了 / 跌了多少。","The index is down 1.2% today.","指数今天跌了 1.2%。"],
+  ["X opened / closed at + 价格","开盘 / 收盘在什么价位。","The stock closed at 42.30.","这只股票收在 42.30。"],
+  ["X must be greater than / less than / between …","输入校验的提示：必须大于 / 小于 / 在……之间。","Quantity must be greater than 0.","数量必须大于 0。"],
+  ["Price must be a multiple of …","价格必须是某个最小价位的整数倍。","Price must be a multiple of the tick size.","价格必须是最小变动价位的整数倍。"],
+  ["The market is closed / Trading is halted.","市场已收盘 / 交易暂停。","Trading in this stock is halted.","这只股票已暂停交易。"],
+  ["This order will expire + 时间","订单什么时候失效。","This order will expire at the end of the day.","这张订单在当日收盘时失效。"],
+  ["You have an open position in X.","你在 X 上有未平仓的持仓。","You have an open short position in this option.","您在这个期权上有未平仓的空头持仓。"],
+  ["The option expires on + 日期 + with a strike price of + 价格","期权的两个关键信息：到期日和行权价。","The option expires on 20 June with a strike price of 150.","这个期权 6 月 20 日到期，行权价 150。"],
+  ["Margin call: please deposit … before …","追加保证金通知：请在某时间前存入多少。","Margin call: please deposit 5,000 before 3 pm.","追加保证金通知：请在下午 3 点前存入 5,000。"],
+  ["Are you sure you want to + 动词?","二次确认弹窗的固定问法。","Are you sure you want to cancel this order?","确定要撤销这张订单吗？"]],
+ groups:[
+  G("品种与市场","stock=股票|share=股；股份|equity=股票；权益|bond=债券|fund=基金|ETF=交易所交易基金|index=指数|futures=期货|option=期权|warrant=权证；窝轮|derivative=衍生品|security=证券|symbol=代码|ticker=股票代码|market=市场|exchange=交易所|broker=券商|sector=板块|currency=货币|forex=外汇|commodity=大宗商品|IPO=首次公开募股|dividend=股息|listed=已上市的"),
+  G("下单","order=订单；委托|buy=买入|sell=卖出|bid=买价|ask=卖价|spread=买卖价差|quote=报价|price=价格|quantity=数量|lot=手|side=买卖方向|limit order=限价单|market order=市价单|stop order=止损单|stop loss=止损|take profit=止盈|trigger price=触发价|place=下（单）|cancel=撤单|modify=改单|submit=提交|fill=成交|filled=已成交|partially filled=部分成交|working=等待成交中|rejected=已拒绝|expired=已过期|execute=执行|execution=成交；执行|trade=交易；一笔成交|turnover=成交额|volume=成交量|day order=当日有效单|good till cancelled=撤单前有效"),
+  G("持仓与资金","position=持仓|long=做多；多头|short=做空；空头|short selling=卖空|open=开仓；开盘价|close=平仓；收盘价|holdings=持有的证券|portfolio=投资组合|account=账户|balance=余额|cash=现金|deposit=存入|withdraw=取出|transfer=转账|margin=保证金|leverage=杠杆|margin call=追加保证金通知|buying power=购买力|available funds=可用资金|frozen=冻结的|settle=交收；结算|settlement=交收|clearing=清算|profit=盈利|loss=亏损|P&L=盈亏|realized=已实现的|unrealized=未实现的|cost=成本|average price=均价|fee=费用|commission=佣金|interest=利息|tax=税"),
+  G("行情","high=最高价|low=最低价|last price=最新价|previous close=昨收价|change=涨跌额|percent change=涨跌幅|rise=上涨|fall=下跌|gain=涨幅；收益|drop=下跌|up=涨|down=跌|flat=持平|limit up=涨停|limit down=跌停|chart=图表|candlestick=K 线|moving average=均线|trend=趋势|support=支撑位|resistance=阻力位|volatility=波动率|liquidity=流动性|depth=盘口深度|order book=委托簿|tick=最小变动价位；逐笔|real-time=实时的|delayed=延时的|pre-market=盘前|after-hours=盘后|trading hours=交易时段|halt=停牌；暂停交易|suspend=暂停|resume=恢复"),
+  G("期权","call=认购；看涨|put=认沽；看跌|strike price=行权价|expiry=到期日|premium=权利金|exercise=行权|assign=指派（被行权）|in the money=价内|out of the money=价外|at the money=平价|underlying=标的|contract=合约|multiplier=合约乘数|implied volatility=隐含波动率|open interest=未平仓量|Greeks=希腊字母指标|covered=备兑的|naked=无备兑的"),
+  G("风控、合规与登录","risk=风险|exposure=风险敞口|hedge=对冲|limit=限额；限价|threshold=阈值|breach=突破；违反|liquidate=强制平仓|compliance=合规|regulation=监管|disclosure=披露|statement=结单|confirmation=成交确认|verify=核实|identity=身份|authorize=授权|password=密码|session=会话；交易时段|login=登录|logout=退出登录|insufficient=不足的|exceed=超过|minimum=最小|maximum=最大|valid=有效的|restricted=受限制的")]},
+{id:"mail",name:"客服邮件",desc:"澳洲顾客来信和你回信时最常见的词。拼写按澳洲习惯（apologise、colour）。",
+ pats:[
+  ["Thank you for + 名词 / 动词ing.","回信第一句。for 后面说谢什么。","Thank you for contacting us.","感谢您联系我们。"],
+  ["Sorry for + 名词. / We apologise for ….","道歉。apologise 比 sorry 正式。","We apologise for the inconvenience.","给您带来不便，我们深表歉意。"],
+  ["Your order has been shipped / will arrive in ….","告诉顾客发货和到货。","Your order has been shipped and will arrive in 7 to 10 business days.","您的订单已发货，将在 7 到 10 个工作日内送达。"],
+  ["Here is your ….","给对方东西：单号、链接、退款凭证。","Here is your tracking number: JTAU123456.","这是您的物流单号：JTAU123456。"],
+  ["Could you please + 动词 …?","请对方做事的礼貌说法，比 Please 更客气。","Could you please send us a photo of the damaged item?","能否请您发一张损坏商品的照片给我们？"],
+  ["We will + 动词 ….","承诺我们会做什么：refund 退款、resend 补寄、look into 调查。","We will refund you within 3 business days.","我们会在 3 个工作日内给您退款。"],
+  ["As soon as …, we will ….","一……就……。","As soon as we receive the item, we will send the replacement.","一收到退回的商品，我们就寄出换的新货。"],
+  ["Unfortunately, ….","说坏消息之前的缓冲词。","Unfortunately, this item is out of stock.","很遗憾，这件商品缺货了。"],
+  ["Please let us know if ….","请告诉我们是否……。","Please let us know if you would like a refund or a replacement.","请告诉我们您想退款还是换货。"],
+  ["If you have any questions, please contact us.","结尾的固定句。","If you have any questions, please reply to this email.","如有任何问题，请回复这封邮件。"],
+  ["（顾客）I have not received … yet.","还没收到。not … yet = 还没有。","I have not received my parcel yet.","我还没收到包裹。"],
+  ["（顾客）The X arrived damaged / is not working.","到货损坏 / 不能用。","The kettle arrived damaged.","水壶到货时是坏的。"],
+  ["（顾客）I would like to + return / cancel / change ….","顾客提要求的礼貌说法。would like to = 想要。","I would like to return this item.","我想退这件商品。"],
+  ["（顾客）Can I …? / Is it possible to …?","顾客问能不能。","Is it possible to change the delivery address?","可以改收货地址吗？"],
+  ["（顾客）When will …? / Where is …?","问时间、问包裹在哪。","When will my order arrive?","我的订单什么时候到？"]],
+ groups:[
+  G("订单与付款","order=订单|order number=订单号|purchase=购买|item=商品|product=产品|quantity=数量|price=价格|total=合计|payment=付款|pay=付钱|paid=已付款|charge=扣款|invoice=发票|receipt=收据|discount=折扣|coupon=优惠券|code=优惠码|checkout=结账|cart=购物车|in stock=有货|out of stock=缺货|available=可购买的|pre-order=预订|confirm=确认|confirmation=确认信|cancel=取消|change=更改|account=账户"),
+  G("配送","ship=发货|shipping=配送；运费|delivery=送货|deliver=送达|dispatch=发出|parcel=包裹|package=包裹|tracking number=物流单号|track=追踪|courier=快递公司|carrier=承运商|address=地址|postcode=邮编|suburb=区（澳洲地址里的一级）|arrive=到达|on the way=在路上|in transit=运输中|delay=延误|delayed=被延误的|lost=丢失的|missing=没收到；缺少的|estimated=预计的|business days=工作日|express=极速|standard=标准|free shipping=包邮|signature=签收|collect=自取|customs=海关"),
+  G("退换与售后","return=退货|refund=退款|exchange=换货|replace=更换|replacement=换的新货|damaged=损坏的|broken=坏了的|faulty=有故障的|defective=有缺陷的|wrong=错的|missing part=少了配件|warranty=保修|repair=维修|claim=索赔|complaint=投诉|issue=问题|photo=照片|proof=证明|original=原来的|packaging=包装|condition=状况|unused=未使用的|policy=政策|eligible=符合条件的|within=在……之内|store credit=店铺余额"),
+  G("小家电与配件","kettle=电水壶|rice cooker=电饭煲|pressure cooker=压力锅|slow cooker=炖锅|steamer=蒸锅|blender=破壁机；搅拌机|soy milk maker=豆浆机|air fryer=空气炸锅|toaster=烤面包机|massager=按摩器|foot spa=足浴盆|lid=盖子|pot=锅|inner pot=内胆|plug=插头|cord=电源线|power=电源|switch=开关|button=按钮|light=指示灯|heat=加热|boil=烧开|leak=漏水|noise=噪音|smell=气味|manual=说明书|instructions=使用说明|capacity=容量|size=尺寸|model=型号|accessory=配件|colour=颜色"),
+  G("礼貌用语与常用动词","thank=感谢|sorry=抱歉|apologise=道歉|please=请|help=帮助|assist=协助|contact=联系|reply=回复|respond=回应|let us know=告诉我们|check=检查|look into=调查|arrange=安排|send=发送；寄|resend=补寄|provide=提供|attach=附上|attached=已附上的|receive=收到|resolve=解决|offer=提供（方案）|understand=理解|appreciate=感谢|inconvenience=不便|patience=耐心|happy to=乐意|as soon as possible=尽快|unfortunately=很遗憾|however=不过|regarding=关于|Dear=尊敬的|Kind regards=此致敬礼"),
+  G("时间与数量","today=今天|tomorrow=明天|yesterday=昨天|this week=这周|next week=下周|within 24 hours=24 小时内|already=已经|yet=还（没）|still=仍然|soon=很快|later=稍后|by Friday=周五之前|at the moment=目前|usually=通常|once=一旦|each=每个|both=两个都|another=另一个|full=全额的|partial=部分的|extra=额外的")]}
 ];
 
 /* ---------------- 进度存储（本设备 + 云端同步） ---------------- */
@@ -398,7 +505,7 @@ document.getElementById("nav").addEventListener("click",e=>{const b=e.target.clo
 function go(v){view=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===v||(v==="lesson"&&b.dataset.v==="units")||(v==="review"&&b.dataset.v==="words")||(v==="pg"&&b.dataset.v==="pron"))));render();window.scrollTo(0,0)}
 function render(){
   const s=streak();document.getElementById("streakTop").textContent=s?`已连续学习 ${s} 天`:"今天开始第一天";
-  ({today:renderToday,units:renderUnits,words:renderWords,plan:renderPlan,lesson:renderLesson,review:renderReview,pron:renderPron,pg:renderPG})[view]();
+  ({today:renderToday,units:renderUnits,words:renderWords,bank:renderBank,plan:renderPlan,lesson:renderLesson,review:renderReview,pron:renderPron,pg:renderPG})[view]();
 }
 
 function renderToday(){
@@ -409,11 +516,11 @@ function renderToday(){
     <span class="label" style="color:inherit;opacity:.8">今天的任务 · 约 15 分钟</span>
     ${nu?`<h2>第 ${UNITS.indexOf(nu)+1} 课　${esc(nu.title)}</h2><p class="muted" style="margin:0">${esc(nu.sub)}</p>
     <button class="btn block" id="goLesson">${state.done[nu.id]?"复习这一课":"开始学习"}</button>`
-    :`<h2>14 课全部学完了</h2><p class="muted" style="margin:0">接下来每天用英文写一条提交说明或回一封客户邮件，发给 Claude 帮你改。</p>`}
+    :`<h2>${UNITS.length} 课全部学完了</h2><p class="muted" style="margin:0">接下来每天用英文写一条提交说明或回一封客户邮件，发给 Claude 帮你改。</p>`}
   </section>
   <section class="stats">
     <div class="stat gold"><b>${streak()}</b><span>连续天数</span></div>
-    <div class="stat"><b>${doneN}<small style="font-size:14px;color:var(--muted)">/14</small></b><span>已学课程</span></div>
+    <div class="stat"><b>${doneN}<small style="font-size:14px;color:var(--muted)">/${UNITS.length}</small></b><span>已学课程</span></div>
     <div class="stat"><b>${learned}</b><span>已学单词</span></div>
   </section>
   <section class="card">
@@ -463,6 +570,27 @@ function renderWords(){
   </section>
   <section class="card"><div class="words">${keys.map(k=>{const W=WORDS[k];if(!W)return"";const w=W.w;return `<div class="word">${sayBtn(w[0])}<div class="row" style="gap:8px 12px"><span class="w">${esc(w[0])}</span><span class="z">${esc(w[1])}</span>${state.words[k].box>=5?'<span class="pill good">记牢</span>':""}</div></div>`}).join("")}</div></section>`;
   const rv=document.getElementById("rv");if(rv)rv.onclick=startReview;
+}
+
+let bankCat="qt";
+function renderBank(){
+  const c=BANK.find(x=>x.id===bankCat)||BANK[0], n=c.groups.reduce((a,g)=>a+g.w.length,0);
+  main.innerHTML=`
+  <section class="card">
+    <h2>工作词库</h2>
+    <p class="muted small" style="margin:0">你工作里的英文集中在三类材料，每类的常用词和句型都很固定。这里是查的地方，不用背：读材料时遇到了回来点喇叭听一遍，见得多了自然记住。</p>
+    <div class="cats">${BANK.map(x=>`<button data-c="${x.id}" aria-pressed="${x.id===c.id}">${esc(x.name)}</button>`).join("")}</div>
+    <span class="muted small">${esc(c.desc)}　共 ${n} 个词、${c.pats.length} 个句型</span>
+  </section>
+  <section class="card">
+    <h2>常见句型</h2>
+    ${c.pats.map(p=>`<div class="pat"><span class="p">${esc(p[0])}</span><span class="m">${esc(p[1])}</span><div class="sent">${sayBtn(p[2])}<div class="tx"><span class="${c.id==="qt"&&p[4]?"mono":"en"}" style="font-size:15.5px">${esc(p[2])}</span><span class="zh">${esc(p[3])}</span></div></div></div>`).join("")}
+  </section>
+  <section class="card">
+    <h2>常用词（点分组展开）</h2>
+    ${c.groups.map((g,i)=>`<details class="grp"${i===0?" open":""}><summary>${esc(g.h)}<span>${g.w.length} 个</span></summary><div class="bw">${g.w.map(w=>`<div>${sayBtn(w[0])}<span class="en">${esc(w[0])}</span><span class="zh">${esc(w[1])}</span></div>`).join("")}</div></details>`).join("")}
+  </section>`;
+  main.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{bankCat=b.dataset.c;render()});
 }
 
 function renderPlan(){
